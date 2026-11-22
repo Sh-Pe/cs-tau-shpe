@@ -9,7 +9,9 @@
 \newcommand \nthlec[2]  {\lectext{סוף הרצאה #1, תחילת הרצאה #2}}
 \newcommand \eqs        {\vspace{-13pt}}
 \newcommand \eqsw       {\vspace{-3pt}}
-\newcommand\q   {1}
+\newcommand\q   {\one}
+\newcommand\Lq          {L^{1}}
+\newcommand\Lp          {L^{p}}
 
 
 \author{שחר פרץ}
@@ -861,18 +863,24 @@
 		זו מידה סינגולרית למידת לבג, כלומר היא נתמכת על קבוצה שביחס ללבג היא ממידה אפס. 
 	\end{enumerate}
 	
-	\rmark{כל מידת בורל (כלומר מידה שקבוצות בורל מדידות בה) היא מידת בורל־סטיליטייס של איזושהי $f \co \R \to \R$. }\begin{proof}
-		בהינתן מידת בורל $\mu_f$, נגדיר: 
-		\[ f(t) \cod \mu([-\infty, t)) \]
+	\defi{מידה תקרא \textit{מידת בורל} אם כל הקבוצות ב־\ס־אלגברה של בורל מדידות בה. }
+	\rmark{כל מידת בורל סופית היא מידת בורל־סטיליטייס של איזושהי $f \co \R \to \R$. }\begin{proof}
+		בהינתן מידת בורל $\mu$, נגדיר: 
+		\[ f(t) \cod \mu((-\infty, t)) \]
 		אכן: 
 		\begin{itemize}
-			\item $f$ לא יורדת, שכן $s < t$ גורר $[-\inft, s) \subset[-\inft, t)$ ויש תת־אדטיביות למידה. 
+			\item $f$ לא יורדת, שכן $s < t$ גורר $(-\inft, s) \subset(-\inft, t)$ ויש תת־אדטיביות למידה. 
 			\item $f$ רציפה משמאל כי: 
 			\[ \lim_{n \to \inft, \eg_n \to 0}f(t - \eg_n) = \lim \mu((-\infty, t - \eg_n)) = \mu\cl{(-\infty, t)} = f(t) \]
-%			TODO
+			\item ו־$\mu_f$ מתלכדת עם $\mu$ על אלמנטריות, כי:
+			\begin{align*}
+				\mu_f([a,b)) &= \mu((-\infty, b)) - \mu((-\infty, a)) \\
+				&= \mu((-\infty, a) \uplus [a, b)) - \mu((-\infty, a)) \\
+				&= \cancel{\mu((-\infty, a)) - \mu((-\infty, a))} + \mu([a, b)) = \mu([a,b))
+			\end{align*}
 		\end{itemize}
-		ו־$\mu_f$ מתלכדת עם $\mu$ על אלמנטריות, ולכן שוות. 
 	\end{proof}
+	\exe{הרחיבו את ההוכחה לעיל לכל $\mu$ בורל־סופית־מקומית. }
 	
 	\npage
 	\section[פונקציות ממשיות מדידות]{\en{Real-Valued Lebesgue-Measurable Functions}}
@@ -886,7 +894,7 @@
 	\textbf{דוגמאות. }
 	\begin{itemize}
 		\item אם $A \subset \Og$ מדידה, הפונקציה האופיינית (האינדיקטור $\q_A(x)$) היא פונקציה מדידה. זאת כי: 
-		\[ \{1_A < t\} = \begin{cases}
+		\[ \{\q_A < t\} = \begin{cases}
 			\Og & t > 1 \\
 			A^{c} & 0 < t \le 1 \\
 			\vn & t \le 0
@@ -1148,7 +1156,7 @@
 	\end{enumerate}
 
 	איך נציג פונקציה פשוטה? כצירוף לינארי של אינדיקטורים: 
-	\[ f = \sum_{n = 1}^{\infty}a_n1_{A_n} \]
+	\[ f = \sum_{n = 1}^{\infty}a_n\q_{A_n} \]
 	כאשר $A_1, A_2 \dots \subset \Og$ מדידות וזרות, ו־$a_1, a_2, \dots$ שונים זה מזה (פרט לאפסים). 
 	
 	הטור לעיל מתכנס נקודתית בכל מקום (משום שה־$A_n$־ים זרים). ברור ש־$A_n = f\op(a_n)$, ו־$f(\Og) = \{a_1, a_2 \dots\}$ (קיים מספור כזה כי $f(\Og)$ בת מנייה). 
@@ -1163,7 +1171,7 @@
 		\item אפשר להוסיף/להוציא איבר מהצורה $0 \cdot \q_A$ לטור. 
 	\end{itemize}}
 	\defi{יהי $(\Og, \fc, \mu)$ מרחב מידה, ו־$f = \sum_{n = 1}^{\wg}a_n\q_{A_n}$ פונקציה פשוטה בהצגה. אומרים ש־$f$ אינטגרבילית אם הטור $\sum_{a_n \neq 0}\sof{a_n}\mu(A_n) < \infty$. במקרה זה, נסמן: 
-	\[ \int_\Og f \dmu = \int_{\Og}f(x) \dmu(x) = \sum_{a_n \neq 0}\sof{a_n}\mu(A_n) \]}
+	\[ \int_\Og f \dmu = \int_{\Og}f(x) \dmu(x) = \sum_{a_n \neq 0}\sof{a_n}\mu(A_n) \]\eqsw}
 	\rmark{חשובה לנו מאוד התכנסות בהחלט, כדי שזה יהיה מוגדר היטב (הרי הייצוג כקומבינציה לינארית של אינדיקטורים לא תלוי בסדר סכימה). }
 	\rmark{אם עבור $n$ מסוים, $a_n = 0$ ו־$\mu(A_n) = \infty$, אז אין זה משנה את ערך הטור. לשם כך נגדיר Abuse Of Notion לפיו אם $a_n =0 \land \mu(A_n) =\infty$, אז $a_n\mu(A_n) = 0$. זה יהפוך את הסימונים ליותר אלגנטיים. }
 	\rmark{לעיתים נתיר פונקציות $f \co \Og \to \R \cup \{\pm\infty\}$ מדידות, ואז אם $a_n = \infty$ אך $\mu(A_n) =0$ זניחה, נגדיר שלא תהיה בעיה לדבר על אינטגרביליות שלה ונגדיר Abuse Of Notion של $a_n\mu(A_n) = 0$. }
@@ -1201,10 +1209,10 @@
 		\begin{enumerate}
 			\item אם $\Og'$ הקבוצה עליהן הן מסכימות, ונסמן $f(\Og') = \{a_1, a_2 \dots\}$ (זה אפשרי כי היא פשוטה), ונגדיר $A_n = f\op(a_n), A_n' = g\op(a_n)$. ואז: 
 			\begin{align*}
-				\int_\Og f = \sum \sof{a_n}\mu \cl{1_{A_n}} + &\cancel{\sum \smash{\sof{b_n}\underbrace{\mu\cl{1_{B_n}}}_{\ \!\!\!\text{זניח}}}}\mathclap{{\textcolor{white}{\underbrace{ff}_{}}}} \\
-				\int_\Og g = \sum \sof{a_n}\mu(1_{A_n}) + &\cancel{\sum \sof{c_n}\smash{\overbrace{\mu\cl{1_{C_n}}}}}
+				\int_\Og f = \sum \sof{a_n}\mu \cl{\q_{A_n}} + &\cancel{\sum \smash{\sof{b_n}\underbrace{\mu\cl{\q_{B_n}}}_{\ \!\!\!\text{זניח}}}}\mathclap{{\textcolor{white}{\underbrace{ff}_{}}}} \\
+				\int_\Og g = \sum \sof{a_n}\mu(\q_{A_n}) + &\cancel{\sum \sof{c_n}\smash{\overbrace{\mu\cl{\q_{C_n}}}}}
 			\end{align*}
-			\item כי דרשנו התכנסות בהחלט של הטור. $\sof{f} = \sum {a_n}1_{A_n}$, ותנאי האינטגרביליות הוא זהה (נדרשת התכנסות בהחלט של הטור ולא התכנסות רגילה). 
+			\item כי דרשנו התכנסות בהחלט של הטור. $\sof{f} = \sum {a_n}\q_{A_n}$, ותנאי האינטגרביליות הוא זהה (נדרשת התכנסות בהחלט של הטור ולא התכנסות רגילה). 
 			\item אם $\sum \sof{a_n}\mu(A_n) < \infty$, אז גם $\sum \sof{a_n} \mu(A_n \cap E) < \infty$ (מונוטוניות). 
 			\item אשר לשקילות בתנאים: 
 			\[ \begin{WithArrows}
@@ -1472,7 +1480,7 @@
 	\defi{אומרים ש־$g$ עם \textit{תומך ממידה סופית} אם $\mu(\supp g) < \infty$. }
 	
 	כזכור, לכל $A \subset \R^{d}$, מתקיים ש־$\mu(A) = \sup\{m(K) \mid K \mathrm{\ is\ compact}\}\ $. היא נראית תמימה אך היא לא טרוויאלית בכלל, היא די מפתיע בעבור $m(\R\setminus \Q) = \infty$. גרסה קצת אנלוגית של הטענה הזו היא הטענה הבאה: 
-	\clm{יהי $(\Og, \fc, \mu)$ מרחב מידה \ס־סופי, ו־$f$ אי־שלילית ומדידה. אזי: 
+	\clm{\label{clm:longyclaim}יהי $(\Og, \fc, \mu)$ מרחב מידה \ס־סופי, ו־$f$ אי־שלילית ומדידה. אזי: 
 	\[ \int_\Og \! f \dmu = \sup\ccb{\int_\Og \! g \dmu \ \middle\vert\ 0 \le g \le f \ \mathrm{s.t.\ }g \ \text{\en{is}}\  \substack{\text{\en{measurable, bounded,}}\\ \text{\en{and has a finite-}}\\ \text{\en{measure support}}}} \]\eqsw}\begin{proof}
 		נניח ראשית ש־$I \cod \int_\Og f < \infty$. נגדיר $\nu(A) = \mu_f = \int_A f \dmu$, זו מידה סופית על $\Og$, עם $\nu(\Og) = I < \infty$. נסמן ב־$A_n \cod \{x \in \Og \co \frac{1}{N} \le f(x) \le N\}$, והיא מדידה. נסמן $\Og' = \{x \in \Og \co f(x) < \infty\}$, וזו קבוצה ממידה מלאה (כי $f$ מאינטגרל סופי), אזי $\nu(\Og') = \int_{\Og'}f = \int_\Og f =I$. סה''כ $A_N \nea \Og'$, ולכן $\nu(A_N) \to \nu(\Og') = I$. 
 		
@@ -1496,6 +1504,7 @@
 	\nthlec{7}{8}
 	
 	\subsection{החלפת גבול ואינטגרל}
+	\subsubsection{הלמה של Fatou}
 	התכונה המרכזית לפרק זה היא הרציפות של מידה \ס־אדטיבית: 
 	\[ A_n \nea A \implies \mu(A_n) \toinf \mu(A) \]
 	ובמרחב מידה סופי: 
@@ -1504,6 +1513,195 @@
 	\rmark{במרחב מידה אינסופי, רק ידוע ש־$A_N \sea A$ גורר $\mu(A) \le \lim \mu(A_N)$, כלומר ''מסה יכולה להיעלם בגבול``. }
 	
 	היה משפט אחד שהוכחנו בהקשר של החלפת גבול ואינטגרל, והוא היה משפט ההתכנסות החסומה (\ref{theo:bounded-convergence}). 
+	
+	\textbf{דוגמאות לא חסומות. }
+	\begin{enumerate}
+		\item מסה יכולה להיעלם לאורך ציר $y$: הפונקציות $n \dot \q{(0, \frac{1}{n})}$ מתכנסות כב''מ ל־$0$ אבל אין התכנסות של האינטגרלים: $1 = \int_{[0, 1]}f_n \not\to \int_{[0, 1]} 0 = 0$. 
+		\item מסה יכולה להיעלם גם לאורך ציר $x$: לדוגמה בעבור $g_n(x) = \frac{1}{n} \cdot \q_{(0, n)}$, גם כאן $g_n \to 0$ אז $\int_{\R} g_n = 1$ למרות שהפונקציה הגבולית היא $0$. 
+	\end{enumerate}
+	
+	הרעיון: מסה יכולה רק ''להיעלם בגבול``, ולא להיווצר יש מעין. כלומר יש א''ש: 
+	\begin{Lemma}[Fatou]
+		יהי מרחב מידה $(\Og, \fc, \mu)$ כלשהו. נניח ש־$f_1, f_2 \dots \to f \co \Og \to [0, +\infty]$ מדידות ואי־שליליות ומתכנסות כב''מ. אזי:
+		\[ \int_\Og \!f \dmu \le \liminf_{n \to \infty}\int_\Og \!f_n \dmu \]\eqsw
+	\end{Lemma}
+	\rmark{האי־שליליות חשובה. לדוגמה אם נכפיל ב־$(-1)$ את הדוגמאות הקודמות, נקבל א''ש הפוך. }
+	\begin{proof}
+		נזכר בטענה \ref{clm:longyclaim} ונוכיח באמצעותה את הלמה. מהטענה הזו, מספיק להראות שלכל $g \co \Og \to [0, \infty)$ מדידה, חסומה ועם תומך בעל מידה סופית עם $0 \le g \le f$, מתקיים $\int_\Og g\dmu \le \liminf \int_\Og f_n\dmu$ (מהגדרת הסופרמום). אז התומך $E = \{x \mid g(x) \neq 0\}$ מממידה סופית. נסמן $M = \sup_\Og \sof{g} < \infty$. נגדיר $g_n = \min\{f_n, g\}$ מדידה וחסומה. כב''מ ב־$E$, מתקיים $f_n(x) \to f(x)$ ולכן $g_n(x) = \min\{f_n(x), g(x)\} \to \min\{f(x), g(x)\} = g(x)$ ולכן כב''מ $g_n \to g$ ב־$E$, ו־$\sup g_n$ חסום ולכן ממשפט ההתכנסות החסומה: 
+		\[ \int_\Og \!g \dmu = \int_E\!g \dmu = \lim_{n \to \infty}\int_\Og \!g_n\dmu \le \liminf \int_\Og \!f_n \dmu \]
+		כי $g_n \le f_n$, וסיימנו. 
+	\end{proof}
+	
+	\cola{בהינתן מרחב מידה $(\Og, \fc, \mu)$ עם פונקציות $f_1, f_2 \dots \co \Og \to[0, +\infty]$ מדידות ואי־שליליות, אזי: 
+	\[ \int_\Og\! \cl{\liminf_{k \to \infty}f_k}\dmu \le \liminf\int_\Og \! f_k \dmu \]\eqs}
+	\begin{proof}
+		עם $g_k = \inf_{m \ge k} f_m(x)$ ונסמן $g(x) = \liminf f_k$, אז לכל $x \in \Og$ ישנה התכנסות נקודתית ואז מ־Fatou: 
+		\[ \int \liminf f_k = \int g \le \liminf \int g_k \le \liminf \int f_k \]
+	\end{proof}
+	
+	
+	\textbf{דוגמה: }מעגל היחידה $S^{1}$ ו־$\theta^{+}\cod \{x \in \R \mid x \cdot \theta > 0\}$ (חצי המישור שנחתך ע''י האנך ל־$\theta$). אז: 
+	\clm{תהי $\mu$ מידת בורל כלשהו ב־$\R^{2}$ כך ש־$\forall \theta \in S^{1}\co \mu(\theta^{+}) > 0$. אזי קיים $\eg > 0$ כך ש־$\forall \theta \in S^{1}\co\mu(\theta^{+}) > \eg$. }\begin{proof}
+		עבור $\theta \in S^{1}$ נסמן $f(\theta) = \mu(\theta^{+}) = \int_{\R^{2}}\q_{\theta^{+}}(x)\dmu(x)$. יודעים ש־$f(\theta) > 0$ וכן ש־$S^{1}$ קומפקטי. אילו $f$ הייתה רציפה, היינו מסיימים (יש לה מינימום מקנטור). הבעיה: $f$ לא רציפה בהכרח (למשל אם $\mu$ מורכבת מארבעה אטומים על הצירים). אך $f$ רציפה מלמטה (lower semi-continues), כלומר עבור $\theta_k \to \theta$ מתקיים $f(\theta) \le \liminf f(\theta_k)$. למזלנו, לפונקציה רציפה מלמטה על קומפקט יש מינימום (כל סדרת נקודות ששואפת לאינפימום בעלת ת''ס מתכנסות מקומפקטיות, ואז מרציפות מלמטה קיבלנו את הנדרש). 
+		
+		נוכיח בעזרת Fatou רציפות מלמטה. ניקח $S_1 \ni \theta _k \to \theta$, ואז לכל $x \in \R^{2}$ מתקיים: 
+		\[ \liminf \q_{\theta_k^{+}}(x) \ge \q_{\theta^{+}}(x) \]
+		(כי אם $x \in \theta^{+}$ אז $x \cdot \theta > 0$ ולכן המ''מ $x \theta_k' > 0$). 
+		מהלמה של Fatou, מתקיים: 
+		\[ \int_\Og\! \liminf \q_{\theta_{k}^{+}} \le \liminf_{k \to \infty}\int\q_{\theta^{+}_k} \]
+		ובמילים אחרות, $f(\theta^{+}) = \int \q_{\theta^{+}} \le \int \liminf \q_{\theta_k^{+}} \le \liminf \q_{\theta_k^{+}} = \liminf f(\theta_k)$. 
+	\end{proof}
+	
+	\subsubsection{שוויונות בגבול}
+	יש מקרה אחד בו Fatou נותן שוויון. 
+	\cola{יהי $(\Og, \fc, \mu)$ ו־$f_1, f_2 \dots \co \Og \to [0, \infty]$ מדידות ואי־שליליות. נניח ש־: 
+		\begin{enumerate}[(A)]
+			\item $f_n \to f$ כב''מ. 
+			\item $f_n(x) \le f(x)$ כמעט לכל $x$. 
+		\end{enumerate}
+		אז $\int f\dmu = \lim \int f_n \dmu$. }
+	\begin{proof}
+		משימוש בלמה של פאטו ובתנאי (א) ידוע ש־: 
+		\[ \int f \dmu \le \liminf \int f_n \dmu \]
+		ומשימוש ב־(ב): 
+		\[ \forall n \in \N \co \inf f \dmu \ge \inf f_n \dmu \implies \int f \dmu \ge \limsup \int f_n \dmu \]
+		סה''כ משני הא''שים נקבל את הנדרש. 
+	\end{proof}
+	\noti{מסמנים $f_n \nea f$, אם כמעט לכל $x \in \Og$ מתקיים ש־: 
+	\begin{enumerate}[(A)]
+		\item $f_1(x) \le f_2(x) \le \cdots$
+		\item $\lim_{n \to \infty} f_n(x) = f(x)$
+	\end{enumerate}
+	ולמקרה זה נקרא \textit{התכנסות מונוטונית}. }
+	\begin{Theorem}[התכנסות מונוטונית/Bappo-Levi]
+		יהי $(\Og, \fc, \mu)$ מרחב מידה. נניח ש־$f_1, f_2 \dots \co \Og \to \R \cup \{\pm \infty\}$ אינטגרביליות כך ש־$f_n \nea f$ כב''מ, עבור איזושהי $f$. אזי: 
+		\[ \int_\Og \! f \dmu = \lim_{n \to \infty}\int_\Og \! f_n \dmu \]
+	\end{Theorem}
+	\rmark{ליתר דיוק, צריך להחליף את אגף שמאל ב־$\int f_{+} \dmu - \int f_{-}\dmu$, במקום $\int f \dmu$. מובטח לנו שזה מוגדר היטב, כלומר זה לא יכול לצאת $\infty - \infty$. }
+	\rmark{מתי נכתוב $\int_\Og f \dmu = \infty$ (בעבור $f$ מדידה)?
+	\begin{itemize}
+		\item כאשר $f$ אי־שלילית ולא אינטגרבילית. 
+		\item בעבור $f$ כללית, ניתן לרשום אותה כהפרש של פונקציות אי־שליליות $f_{-} \cod \min\{-f, 0\}$ ו־$f_+ \cod \max \{f, 0\}$ ו־$f = f_+ - f_-$, ואז $\int f = \int f_+ - \int f_-$ (מלינאריות האינטגרל), ונשתמש בזהות זו כהגדרה במקרה שאחד מהביטויים האלו כאשר \textbf{לפחות אחת} מבין $f_-, f_+$ אינטגרביליות. 
+		\end{itemize}}\begin{proof}
+		נסמן $g_n = f_n - f_1, g = f - f_1$. אזי $g_n$ מדידות, אי־שליליות ומתקיים: 
+		\begin{enumerate}
+			\item $g_n \le g$ כב''מ (לכל $n \in \N$)
+			\item הגבול $g_n \toinf g$ כב''מ. 
+		\end{enumerate}
+		מהמסקנה הקודמת $\int g = \lim \int g_n$. 
+		
+		נחזור לטענה המקורית. במקרה ובו $g$ אינטגרבילית, אז גם $g$ אינטגרבילית ומסיקים ש־: 
+		\[ \int_\Og f \! \dmu = \int_\Og \! \cl{g + f_1}\dmu = \lim_{\mathclap{n \to  \infty}}\int_\Og \! g_n + f-1 \]
+		כנדרש. במקרה ובו $g$ לא אינטגרבילית, אז $\int g = +\infty$ (כי היא מדידה ואי־שלילית), ומכיוון ש־$f_1$ אינטגרבילית אז גם $\int f = \int g + f_1 = \int (g + (f_1)_+ - (f_1)_-)  = \infty$. במקרה זה קיבלנו ש־$\int f = \infty$, ו־$\int f_n = \int g_n + \int f_1 \to \infty$ כנדרש. 
+	\end{proof}
+	\exe{אם $\int_\Og f \dmu = +\infty$ ו־$g$ אינטגרבילית, אז גם $\int(f + g)\dmu = \infty$. }
+	\begin{Collary}[]
+		יהיו $u_1, u_2 \dots \co \Og \to [0, \infty]$ אינטגרביליות. אז: 
+		\[ \int_\Og\! \cl{\sum_{k = 1}^{\infty}u_k}\!\dmu = \sumkinf \int_\Og\! u_k\dmu  \]
+		ובפרט, אם $\sum_k \int_\Og u_k < \infty$, אז גם $\sum u_k$ אינטגרבילית, ובפרט סופית כב''מ. 
+	\end{Collary}\begin{proof}
+		פשוט נסמן $f_k = \sum_{m = 1}^{k} u_m$, ונבחין ש־$f_k \nea \sum_{m = 1}^{\infty} u_m$ ונוכל להפעיל התכנסות מונוטונית. 
+	\end{proof}
+	\textbf{דוגמה. }כמעט לכל $x \in \R$, הטור: 
+	\[ \sum_{n = 1}^{\infty}\frac{\frac{1}{n^{2}}}{\sqrt{\sof{\sin(\pi nx)}}} \]
+	מתכנס. (מי שלקח תומ''ס: זה מתכנס לקירובים דיופאנטים או משהו כזה). הפתרון: מספיק להראות ש־$\int \sum \frac{\frac{1}{n^{2}}}{\sqrt{\sin(n\pi x)}}$, ומהמסקנה, מספיק להראות ש־$\sum \frac{1}{n^{2}} \cdot \int_{[0, 1]} \frac{\dx}{\sqrt{\sin(n\pi x)}}$. ואכן:
+	\[ \int_{[0, 1]}\frac{\dx}{\sqrt{\sin(n\pi x)}} = \frac{1}{n}\int_{[0, n]}\frac{\dx}{\sqrt{\sin(\pi x)}} = \int_{[0, 1]}\frac{\dx}{\sqrt{\sof{\sin(n x)}}} \sim \int \frac{1}{\sqrt x} < \infty \]\
+	\ 
+	
+	
+	\begin{Theorem}[ההתכנסות הנשלטת]
+		יהי $(\Og, \fc, \mu)$ מרחב מידה. נניח ש־$f, f_1, f_2 \dots \co \Og \to \R \cup\{\pm \infty\}$ ונניח ש־$f_n \to f$ כב''מ (למעשה מספיק במידה), ונניח שישנה מז'וראנטה אינטגרבילית, כלומר קיימת $g \co \Og \to [0, \infty)$ כך שכמעט לכל $x \in \Og$ מתקיים $\forall n \in \N \co \sof{f_n(x)} \le g(x)$. אזי $\int f_n \to \inf f$, ולמעשה $\int \sof{f_n - f}\dmu \to 0$. 
+%		TODO: לבדוק סדר כמתים
+%TODO
+	\end{Theorem}
+	
+	\begin{proof}
+		נזרוק קבוצה ממידה אפס, ונניח שההתכנסות והחסמים הם בכל מקום. יהי $\eg > 0$. נראה שהמ''מ $\int \sof{f_n -f}\dmu < \eg$. מאינטגרביליות $g$, קיים $M$ כך ש־$E_M = \{x \in \Og \mid \frac{1}{M} < g(x) < M\}$ מקיימת ש־$\int_{E_m^{c}} g < \eg$ (למשל $E_M \nea_{M \to \infty} \Og$ ולכן $\int_{E_m}g \to \int_\Og g$) ומהתכנסות במידה $f_n \rrr{\mu} f$, המ''מ: 
+		\[ \mu(\underbrace{{\{x \mid \sof{f_n(x) - f(x)} > \eg/M\}}}_{A_n}) < \frac{\eg}{M} \]
+		ולכן, המ''מ: 
+		\begin{align*}
+			\int_\Og \! \sof{f_n -f}\dmu &= \int_{E_M^{c}}\dequad \sof{f_n - f}\dmu + \int_{E_M}\dequad\,\sof{f_n -f} \dmu \le \int_{E_{M}^{c}}\dequad 2g + \int_{E_M \cap A_n}\dequadd \sof{f_n -f} + \int_{E_M \cap A_n^{c}}\dequadd \sof{f_n- f} \\ &\le 2\int_{E_M^{c}}\dequad g + \int_{E_M \cap A_n}\dequadd \sof{f_n - f} + \int_{E_M \setminus A_n}\dequadd \sof{f_n - f} \le 2 \eg + 2M\mu(E_M \cap A_n) + \eg \mu(E_M \cap A_n) \\
+			&\le 2 \eg + 2M \cdot \frac{\eg}{M} + \eg \cdot \mu(E_M) \le 4 \eg \le 4 \eg + \frac{\eg}{M}\cl{\int g} \cdot M = \eg \cl{4 + \int g} \le M \int \!g
+		\end{align*}
+		כי: 
+		\[ \mu(E_M) \le \mu\cl{\{x \mid g(x) > 1/M\}} \le M \int \! g \]
+	\end{proof}\begin{proof}[עוד הוכחה כי בועז התעצבן שהקודם יצאה לו מסורבלת]
+		יהי $\eg > 0$. מצאנו $0 >M$ כף ש־: 
+		\[ E_M \cod \ccb{x \in \Og \co \frac{1}{M} < g(x) < M} \]
+		מקיימת $\int_{E_M^{c}}g < \eg$. מתקיים: 
+		\[ \mu(E_M) \le \mu\cl{\ccb{x \mid g(x) > \frac{1}{M}}} \le \frac{\int \! g}{1/M} < \infty \]
+		ממרקוב. וב־$E_M$ מתקיים: (א) מידתה סופית, (ב) $\forall n \in \N\sof{f_n(x)} \le g(x) \le M$, ו־(ג)$f_n \to f$ במידה. ולכן ממשפט ההתכנסות החסומה על $E_M$ קיים $N$ כך ש־: 
+		\[ \forall n > N \co \int_{E_M}\! \sof{f_n - f} \dmu < \eg \]
+		ולכן, עבור $n > N$: 
+		\[ \int_\Og \!\sof{f_n - f} = \int_{E_M}\! \! \sof{f_n - f} + \int_{E_M^{c}}\!\!\! \sof{f_n - f} \le \eg + 2 \int_{E_M^{c}}\!\!\! g \le 3 \eg  \]
+		וסיימנו. 
+	\end{proof}
+	
+	\textbf{דוגמה לשימוש: }רציפות טרנספורם פורייה. נניח $f \co \R \to \R\cup \{\pm \infty\}$ אינטגרבילית וזוגית. נסמן עבור $y \in \R$ ש־: 
+	\[ \hat f(y) = \int_\R \!\cos(yx)f(x) \dx \]
+	אזי $\hat f$ רציפה.  
+	(אם $f$ לא זוגית, מגדירים $\hat f(y) = \int_\R e^{-iyx} f(x) \dx$ ואז עושים אינטגרל לבג על החלק הממשי והמרוכב בנפרד). 
+	
+	למה הטרנספורמציה רציפה? כי נניח ש־$y_n \to y$, ואז צ''ל $\hat f(y_n) \to \hat f(y)$ כלומר: 
+	\[ \int_\R\! \underbrace{\cos(y_x)f(x)}_{h_n(x)}\dx \to \int_\R\! \underbrace{\cos(yx)f(x)}_{h(x)}\dx \]
+	מרציפות $\cos$, ידוע $h_n(x) \to h(x)$ נקודתית. בנוסף, $\sof f$ היא מז'ורנטה אינטגרבילית, כי:
+	\[ \sof{h_n(x)}\sof{\cos(y_nx)f(x)} \le \sof{f(x)} \]
+	וממשפט ההתכנסות הנשלטת $\hat f(y_n) = \int h_n \to \int h(x) = \hat f(y)$. 
+	
+	ישנו חיזוק של משפט ההתכנסות הנשלטת, שנקרא \textit{uniform integrability} (אינטגרביליות במידה אחידה/באופן אחיד). לפיו, במקום מז'ורנטה, מספיק לדעת שלכל $\eg > 0$ ישנה $\dg > 0$ כך ש־: 
+	\[ \forall n \in \N\co \forall A \subset \Og \co \mu(A) < \dg \implies \int_A \!\sof{f_n}<\eg \]
+	אין לזה יישומים בקורס שלנו (יהיו יישומים בהסתברות למתמטיקאים) ולכן נוכיח את זה בתרגול. 
+	
+	\npage
+	\section[מרחבי פונקציות]{\en{Function Spaces}}
+	במקום להסתכל על פונקציה כעל אובייקט בפני עצמו, יהיה נוח לפעמים לחשוב על פונקציה כעל אובייקט בתוך מרחב כלשהו. לדוגמה, בפורייה, נפרק אורתוגונלית פונקציה לפי בסיס אורתוגונלי. נתעסק בעיקר ב־$\Lq$ וב־$\Lp$. נתחיל מהקדמה קצרה שוודאי ראיתם בחדו''א 2א/טופולוגיה/הילברט/חדו''א 3. 
+	\subsection{קצת אנליזה פונקציונלית}\ 
+	\defi{\textit{מרחב נורמי} הוא מרחב $(X, \snorm )$ כך ש־: 
+	\begin{enumerate}
+		\item $X$ מרחב וקטורי
+		\item $\snorm \co X \to [0, \infty)$ אי שלילית ומתאפסת רק על איבר האפס (לא מנוונת)
+		\item הומוגניות: $\forall f \in X, \lg \in \R \co \norm{\lg f} = \sof \lg \norm f$
+		\item א''ש המשולש: $\forall f, g \in X \co \norm{f + g} \le \norm f + \norm g$
+	\end{enumerate}}
+	\cola{כל מרחב נורמי משרה מרחב מטרי עם המטריקה $d(f, g) = \norm{f - g}$. }
+	\rmark{אם נוציא את התנאי של אי־ניוון (כלומר ייתכן שהנורמה מתאפסת על איבר שהוא איננו איבר האפס), נקבל \textit{סמי־נורמה}. }
+	יהי $(\Og, \fc, \mu)$ מרחב מידה. נגדיר: 
+	\[ X = \ccb{f \co \Og \to \R\mid \text{אינטגרבילית } \ f} = \tl \Lq \]
+	עם הנורמה: 
+	\[ \forall f \in X \co \norm f \cod \norm{f}_{\Lq} \cod \int_\Og \! \sof f \dmu \]
+	\lem{$(\tl \Lq, \norm{f})$ הוא מרחב סמי־נורמי. }
+	\begin{proof}
+		\begin{itemize}
+			\item סגירות לפעולות לינאריות: כי $X$ סגור לחיבור וכפל בסקלר מלינאריות האינטגרל. 
+			\item א''ש המשולש: מא''ש המשולש לאינטגרבלים. 
+			\item הומוגניות: מלינאריות האינטגרל. 
+		\end{itemize}
+	\end{proof}
+	נרצה ''לתקן`` את המרחב ולהפוך אותו למרחב נורמי. כרגע, אם $\norm{f}_{\Lq(\mu)} = 0$ אמ''מ $f \equiv 0$ \textbf{כב''מ}, ולא זהותית. לכן נגדיר יחס שקילות $f \sim g $ אמ''מ $f \equiv g$ כב''מ. נסמן ב־$[f]$ את מחלקת השקילות המתאימה. 
+	\defi{עם יחס השקילות שמוגדר לעיל, המרחב הנורמי $\Lq \cod \tl \Lq/_\sim$ עם $\norm{[f]} \cod \norm{f}$ (ברור שזה לא תלוי בנציג כי לאינטגרל לא איכפת מקבוצה זניחה). }
+	
+	למרות שפורמלית $\Lq(\mu)$ הוא אוסף מחלקות שקילות, נהוג לרשום $f \in \Lq$ ולהתעלם מזה. כדאי לזכור שאיברי $\Lq$ הם בעצמם מחלקות שקילות. לכן, לא כדאי לשאול מה זה $f(0)$ בעבור $f \in \Lq$, כי זה כן תלוי בנציג, אך מותר לשאול מה זה $\int_A f \dmu$ (זה לא תלוי בנציג). 
+	
+	\rmark{זו אפילו אלגברה: מותר לנו לכפול שני איברים ב־$\Lq$. }
+	
+	\noti{כאשר כותבים $\Lq(\R^{d})$, הכוונה היא $\Lq(m)$ כאשר $m$ מידת לבג. }
+	
+	שאלה מתבקשת בשביל לעבוד ב־$\Lq$ (שענינו עליה באופן חלקי בחדו''א 2א) היא להכיר כל מיני קבוצות צפופות (ויחסית קטנות) בו. 
+	\theo{תתי המרחבים הבאים צפופים ב־$\Lq(\mu)$: 
+	\begin{enumerate}[(A)]\label{theo:dense}
+		\item אוסף כל הפונקציות הפשוטות (מקבלות מספר בן־מנייה של ערכים). 
+		\item אוסף כל פונקציות המדרגות (צירוף לינארי סופי של אינדיקטורים של מלבנים אלמנטריים). 
+		\item אוסף כל הפונקציות שמקבלות מספר סופי של ערכים. 
+		\item פונקציות רציפות עם תומך קומפקטי. 
+	\end{enumerate}}
+	\begin{proof}
+		את הוכחת (א) (שבבירור גורר את (ב)) ראינו כבר – צ.ל. שבהינתן $f \in \Lq(\mu)$, ו־$\eg > 0$, צ.ל. פשוטה $g \in \Lq(\mu)$ כך ש־$\norm{f - g} < \eg$. מפורשות ראינו את זה ב־\ref{label:1}. 
+		
+		טענה יותר חזקה מ(א) היא הקבוצה האף יותר קטנה (ג). נוכיח ש־(ג) צפופה באמצעות זה שנוכיח שהיא צפופה ב־(א) שאת צפיפותה הוכחנו. בעבור $f \in \Lq(\mu)$ פשוטה ואינטגרבילית היא נתונה ע''י $f = \sumkoinf a_k \q_{A_k}$ ($A_k$ זרות). נתבונן ב־$f_n = \sum_{k = 0}^{n} a_k \q_{A_k}$, ואז:
+		\[ \sof{f - f_n}_{\Lq} = \int \sof{\sum_{k = n + 1}^{\infty}\!\!a_k \q_{A_k}} \le \sum_{\mathclap{k = n + 1}}^{\infty}\sof{a_k}\mu(A_k) \toinf 0 \]
+	\end{proof}
+	אשר להוכחה שקבוצה (ד), קבוצת הפונקציות רציפות עם תומך קומפקטי צפופה – נראה אותה בשיעור הבא. 
+	
 	
 	
 	
