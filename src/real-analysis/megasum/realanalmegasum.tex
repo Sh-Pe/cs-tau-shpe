@@ -1073,10 +1073,10 @@
 	\rmark{באנגלית, Riesz. המון ריז בסקיבידי סיגמה אלגברה (הכותב \en{gen $\ag$}). }\begin{proof}
 		נניח ש־$A_1, A_2 \dots \subset \Og$. נתיידד עם הקבוצות הבאות:
 		\begin{gather*}
-			\ac_G \cod \bigcap_{N = 1}^{\infty}\cl{\bigcup_{n \ge N}A_n} \\
-			\ac_F \cod \bigcup_{N = 1}^{\infty}\cl{\bigcap_{n \ge N}A_n}
+			\liminf_{n \to \infty}A_n \cod \bigcap_{N = 1}^{\infty}\cl{\bigcup_{n \ge N}A_n} \\
+			\limsup_{n \to \infty}A_n \cod \bigcup_{N = 1}^{\infty}\cl{\bigcap_{n \ge N}A_n}
 		\end{gather*}
-		נבחין ש־$\ac_G$ היא קבוצת כל ה־$x$־ים ששייכים לאינסוף קבוצות, ו־$\ac_F$ קבוצת כל ה־$x$־ים שיייכים לכל הקבוצות פרט למספר סופי (המ''מ). נפנה להוכחת המשפט. 
+		נבחין ש־$\liminf_{n \to \infty}^{}A_n$ היא קבוצת כל ה־$x$־ים ששייכים לאינסוף קבוצות, ו־$\limsup_{n \to \infty}^{}A_n$ קבוצת כל ה־$x$־ים שיייכים לכל הקבוצות פרט למספר סופי (המ''מ). נפנה להוכחת המשפט. 
 		
 		נתון ש־$f_n \toinf f$ במידה. עבור $\eg_k = \frac{1}{2^{k}}$ ידוע שהסדרה: 
 		\[ \mu\cl{\ccb{x \in \Og \co \sof{f_n(x) - f(x)} > \eg_k}}\toinf 0 \]
@@ -1084,17 +1084,17 @@
 		\[ \forall n \ge n_k \co \mu\bigg(\underbrace{{\ccb{x \co \sof{f_n(x) - f(x)}> \frac{1}{2^{k}}}} }_{A_k}\bigg) < \frac{1}{2^{k}} \]
 		אזי $\mu(A_k) < \frac{1}{2^{k}}$. הסדרה $A_k$ יוצרת $A_G$ לפי ההגדרה לעיל. נוכיח ש־: 
 		\begin{enumerate}[(A)]
-			\item $\mu(A_G) = 0$ (בורל־קנטלי)
-			\item לכל $x \notin A_G$ מתקיים $f_{n_k}(x) \toinf f(x)$. 
+			\item $\mu(\liminf_{n \to \infty} A_n) = 0$ (בורל־קנטלי)
+			\item לכל $x \notin \liminf_{n \to \infty}A_n$ מתקיים $f_{n_k}(x) \toinf f(x)$. 
 		\end{enumerate}
 		אחרי שנוכיח זאת, מצאנו ת''ס $n_k$ שעבורו $f_{n_k} \toinf f$ כב''מ. 
 		\begin{enumerate}[(A)]
 			\item לכל $n$ ידוע: 
 			\[ \mu\cl{\bigcup_{k \ge n} A_k} \le \sum_{k = n}^{\infty}\mu(A_k) \le \sum_{k = n}^{\infty}\frac{1}{2^{k}} = \frac{1}{2^{k - 1}} \]
 			ולכן: 
-			\[ \mu(A_G) = \mu\Bigg(\bigcap_{n= 1}^{\infty}\underbrace{\csb{\bigcup_{k \ge n}A_k}}_{B_n\sea A_G}\Bigg) \sle \liminf_{n \to \infty}\mu\cl{\bigcup_{k \ge n}A_k} \le \lim_{n \to \infty}\frac{1}{2^{k - 1}} = 0 \]
+			\[ \mu\cl{\liminf_{n \to \infty}A_n} = \mu\Bigg(\bigcap_{n= 1}^{\infty}\underbrace{\csb{\bigcup_{k \ge n}A_k}}_{\mathclap{B_n\sea \liminf_{n \to \infty}A_n}}\Bigg) \sle \liminf_{n \to \infty}\mu\cl{\bigcup_{k \ge n}A_k} \le \lim_{n \to \infty}\frac{1}{2^{k - 1}} = 0 \]
 			(למעשה $\smash{\sle}$ הוא שוויון במרחב מידה סופי, מרציפות המידה (רציפות לסדרה יורדת עובדת רק במרחב מידה סופי))
-			\item נניח ש־$x \notin A_G$. אז קיים $N$ כך ש־$x \notin \bigcup_{k \ge n}A_k$, כלומר לכל $k \ge N$ מתקיים $x \notin A_k$. ואז $\forall k \ge N\co \sof{f_{n_k}(x) - f(x)} \le \frac{1}{2^{k}}$. \envendproof
+			\item נניח ש־$x \notin \liminf_{n \to \infty}A_n$. אז קיים $N$ כך ש־$x \notin \bigcup_{k \ge n}A_k$, כלומר לכל $k \ge N$ מתקיים $x \notin A_k$. ואז $\forall k \ge N\co \sof{f_{n_k}(x) - f(x)} \le \frac{1}{2^{k}}$. \envendproof
 		\end{enumerate}
 	\end{proof}
 	
@@ -1102,7 +1102,7 @@
 	
 	(התכנסות במ''ש מושרית ממטריקת הסופרמום והתכנסות נקודתית מטופולוגיית טיכונוף. התכנסות כב''מ היא ייצור מוזר בהקשר הזה). 
 	
-	\begin{Theorem}[Egorov]
+	\begin{Theorem}[Egorov]\label{theo:egorov}
 		יהי $(\Og, \fc, \mu)$ מרחב מידה סופי. נניח ש־$f_n \toae f$ (כב''מ). יהי $\eg > 0$, אזי קיימת $A \subset \Og$ עם $\mu(\Og \setminus A) < \eg$ כך ש־: 
 		\[ \sup_{x \in A}\sof{f_n(x) - f(x)} \toinf 0 \]
 		במילים אחרות, $f_n|_A \tou f|_A$ במ''ש. 
@@ -1130,7 +1130,7 @@
 		(זה שקול להתכנסות במ''ש) כי $x \in E_k$. 
 	\end{proof}
 	
-	\begin{Theorem}[Luzin, ניסוח חלש]
+	\begin{Theorem}[Luzin, ניסוח חלש]\label{theo:luzin}
 		תהי $f \co \R\to \R$ מדידה. אז לכל $\eg  >0$ קיימת $A \subset \R$ סגורה כך ש־$\mu(\R \setminus A) < \eg$, ו־$f|_A$ רציפה. 
 	\end{Theorem}
 	הוכחה של משפט לוזים נראה בהמשך. 
@@ -1143,7 +1143,7 @@
 	
 	\section[אינטגרל לבג]{\en{Lebesgue Integral}}
 	יהי $(\Og, \fc, \mu)$ מרחב מידה. מה נצפה מאינטגרל? אנו כבר יודעים לעשות אינטגרציה לאינדנקטורים, ונצפה ש־: 
-	\[ \int_\Og \q_A \dmu = \mu(A) \]
+	\[ \int_\Og \!\q_A \dmu = \mu(A) \]
 	זהו מושג האינטגרל הכי רחב שמשמש מתמטיקאים, לפחות לפונקציות חיוביות. הבנייה שלנו של אינטגרל לבג תהיה דו־שלבית: ראשית נגדיר אינטגרל לפונקציות פשוטות, ולאחר מכן לפונקציות כלליות.
 	
 	\subsection{אינטגרל לבג של פונקציות פשוטות} \ 
@@ -1171,7 +1171,7 @@
 		\item אפשר להוסיף/להוציא איבר מהצורה $0 \cdot \q_A$ לטור. 
 	\end{itemize}}
 	\defi{יהי $(\Og, \fc, \mu)$ מרחב מידה, ו־$f = \sum_{n = 1}^{\wg}a_n\q_{A_n}$ פונקציה פשוטה בהצגה. אומרים ש־$f$ אינטגרבילית אם הטור $\sum_{a_n \neq 0}\sof{a_n}\mu(A_n) < \infty$. במקרה זה, נסמן: 
-	\[ \int_\Og f \dmu = \int_{\Og}f(x) \dmu(x) = \sum_{a_n \neq 0}\sof{a_n}\mu(A_n) \]\eqsw}
+	\[ \int_\Og \!f \dmu = \int_{\Og}\!f(x) \dmu(x) = \sum_{a_n \neq 0}\sof{a_n}\mu(A_n) \]\eqsw}
 	\rmark{חשובה לנו מאוד התכנסות בהחלט, כדי שזה יהיה מוגדר היטב (הרי הייצוג כקומבינציה לינארית של אינדיקטורים לא תלוי בסדר סכימה). }
 	\rmark{אם עבור $n$ מסוים, $a_n = 0$ ו־$\mu(A_n) = \infty$, אז אין זה משנה את ערך הטור. לשם כך נגדיר Abuse Of Notion לפיו אם $a_n =0 \land \mu(A_n) =\infty$, אז $a_n\mu(A_n) = 0$. זה יהפוך את הסימונים ליותר אלגנטיים. }
 	\rmark{לעיתים נתיר פונקציות $f \co \Og \to \R \cup \{\pm\infty\}$ מדידות, ואז אם $a_n = \infty$ אך $\mu(A_n) =0$ זניחה, נגדיר שלא תהיה בעיה לדבר על אינטגרביליות שלה ונגדיר Abuse Of Notion של $a_n\mu(A_n) = 0$. }
@@ -1201,7 +1201,7 @@
 		\item אם $f$ פשוטה, אז $f$ אינטגרבילית אמ''מ $\sof f$ אינטגרבילית. 
 		\item אם $f$ אינטגרבילית ב־$\Og$, ו־$E \subset \Og$ מדידה, אז $f|_E$ אינטגרבילית ב־$E$ (אפשר לכתוב גם ``$f$ אינטגרבילית ב־$E$'')
 		\item \ס־אדטיביות האינטגרל: תהא $f \co \Og \to \E$ פונקציה פשוטה, ונניח ש־$E = \biguplus_{k = 1}^{\infty}E_k$ איחוז זר של מדידות. אזי $f$ אינטגרבילית על $E$ אמ''מ $\sum_{k = 1}^{\infty}\int_{E_k}\sof f < \infty$, ובמקרה זה: 
-		\[ \int_E f = \sum_{k = 1}^{\infty}\int_{E_k}f \]
+		\[ \int_E \!f = \sum_{k = 1}^{\infty}\int_{E_k}f \]
 		\item נניח ש־$f, g \co \Og \to \R$ פשוטות ואינטגרביליות, אז גם $\ag f + \bg g$ גם היא פשוטה ואינטגרבילית וכן: 
 		\[ \int_\Og (\ag f + \bg g) = \ag \int_\Og f + \bg \int_\Og g \]
 		\item מונוטוניות: יהיו $f, g$ פשוטות. אם $\sof f \le g$ ו־$g$ אינטגרבילית, אז $f$ אינטגרבילית, ואם $f, g$ אינטגרביליות ו־$f \le g$ אז $\int f \le \int g$. 
@@ -1209,25 +1209,25 @@
 		\begin{enumerate}
 			\item אם $\Og'$ הקבוצה עליהן הן מסכימות, ונסמן $f(\Og') = \{a_1, a_2 \dots\}$ (זה אפשרי כי היא פשוטה), ונגדיר $A_n = f\op(a_n), A_n' = g\op(a_n)$. ואז: 
 			\begin{align*}
-				\int_\Og f = \sum \sof{a_n}\mu \cl{\q_{A_n}} + &\cancel{\sum \smash{\sof{b_n}\underbrace{\mu\cl{\q_{B_n}}}_{\ \!\!\!\text{זניח}}}}\mathclap{{\textcolor{white}{\underbrace{ff}_{}}}} \\
-				\int_\Og g = \sum \sof{a_n}\mu(\q_{A_n}) + &\cancel{\sum \sof{c_n}\smash{\overbrace{\mu\cl{\q_{C_n}}}}}
+				\int_\Og \!f = \sum \sof{a_n}\mu \cl{\q_{A_n}} + &\cancel{\sum \smash{\sof{b_n}\underbrace{\mu\cl{\q_{B_n}}}_{\ \!\!\!\text{זניח}}}}\mathclap{{\textcolor{white}{\underbrace{ff}_{}}}} \\
+				\int_\Og \!g = \sum \sof{a_n}\mu(\q_{A_n}) + &\cancel{\sum \sof{c_n}\smash{\overbrace{\mu\cl{\q_{C_n}}}}}
 			\end{align*}
 			\item כי דרשנו התכנסות בהחלט של הטור. $\sof{f} = \sum {a_n}\q_{A_n}$, ותנאי האינטגרביליות הוא זהה (נדרשת התכנסות בהחלט של הטור ולא התכנסות רגילה). 
 			\item אם $\sum \sof{a_n}\mu(A_n) < \infty$, אז גם $\sum \sof{a_n} \mu(A_n \cap E) < \infty$ (מונוטוניות). 
 			\item אשר לשקילות בתנאים: 
 			\[ \begin{WithArrows}
-				\sum_{k = 1}^{\infty}\int_{E_k} \sof{f} &= \sum_{k = 1}^{\infty}\cl{\sum_{n = 1}^{\infty}\sof{a_n} \mu(A_n \cap E_k)}\Arrow{הכל חיובי, וניתן לשנות סדר סכימה} \\
+				\sum_{k = 1}^{\infty}\int_{E_k} \dequad \ \sof{f} &= \sum_{k = 1}^{\infty}\cl{\sum_{n = 1}^{\infty}\sof{a_n} \mu(A_n \cap E_k)}\Arrow{הכל חיובי, וניתן לשנות סדר סכימה} \\
 				&= \sum_{n = 1}^{\infty}\sof{a_n} \cl{\sum_{k = 1}^{\infty}\mu(A_n \cap E_k)} \Arrow{\ס־אדטיביות של מידה}\\
 				&= \sum_{n = 1}^{\infty}\sof{a_n} \mu\cl{A_n \cap E}
 			\end{WithArrows} \]
 			נותר להוכיח שהאינטגרל והסכום מתכנסים לאותו הערך: 
 			\[ \begin{WithArrows}
-				\sum_{k = 1}^{\infty}\int_{E_k} f &= \sum_{k = 1}^{\infty}\cl{\sum_{n = 1}^{\infty}{a_n} \mu(A_n \cap E_k)}\Arrow{הכל מתכנס בהחלט, \\ניתן לשנות סדר סכימה} \\
+				\sum_{k = 1}^{\infty}\int_{E_k} \dequad \ f &= \sum_{k = 1}^{\infty}\cl{\sum_{n = 1}^{\infty}{a_n} \mu(A_n \cap E_k)}\Arrow{הכל מתכנס בהחלט, \\ניתן לשנות סדר סכימה} \\
 				&= \sum_{n = 1}^{\infty}{a_n} \cl{\sum_{k = 1}^{\infty}\mu(A_n \cap E_k)} \Arrow{\ס־אדטיביות של מידה}\\
-				&= \sum_{n = 1}^{\infty}{a_n} \mu\cl{A_n \cap E} = \int_E f
+				&= \sum_{n = 1}^{\infty}{a_n} \mu\cl{A_n \cap E} = \int_E \! f
 			\end{WithArrows} \]
 			\item נכתוב $f = \sum a_i \q_{A_i}$ ו־$g = \sum b_n \q_{B_n}$ כאשר $A_n, B_n$ זרות. ניקח עידון משותף $\{A_i \cap B_j\}_{i, j = 1}^{\infty}$, ונמספרם $E_1, E_2 \dots$. אז $f, g$ קבועות על $E_k$ לכל $k$ וכן: 
-			\[ \forall k \co \ag \int_{E_k}f  +\bg \int_{E_k}g = \int_{E_k}\cl{\ag f + \bg g} = \cdots \]
+			\[ \forall k \co \ag \int_{E_k}\dequad \ f  +\bg \int_{E_k}\dequad \ g = \int_{E_k}\cl{\ag f + \bg g} = \cdots \]
 			ומ־\ס־אדטיביות: 
 			\[ \cdots = \!\int_{\bigcup_{k = 1}^{\infty} E_k}\!\dequadd\cl{\ag f + \bg g} = \sum_{k = 1}^{\infty}\int_{E_k}\!\!\cl{\ag f + \bg g} = \sum_{k = 1}^{\infty}\csb{\ag \int_{E_k}\!\!f + \bg\int_{E_k}\!\!g} = \ag \sum_{k = 1}^{\infty}\int_{E_k}\! f + \bg \sum_{k = 1}^{\infty}\int_{E_k}g = \ag \int_{\Og}f + \bg \int_{\Og}g \]
 			כדי להוכיח אינטגרביליות, חוזרים על התהליך הזה עם ערך מוחלט בכל מקום. 
@@ -1241,7 +1241,7 @@
 	
 	\exe{אם $f, g$ פושטות, אז גם $\max\{f, g\}$ פשוטה}
 	\exe{אם $f, g$ פשוטות במרחב מידה סופי, $f$ אינטגרבילית, ו־$\sup\sof{f - g} < \infty$, אז גם $g$ אינטגרבילית, ומתקיים: 
-	\[ \sof{\int_\Og f\dmu - \int_\Og g\dmu} \le \mu(\Og) \cdot \sup_\Og\sof{f - g} \]} 
+	\[ \sof{\int_\Og \! f\dmu - \int_\Og \! g\dmu} \le \mu(\Og) \cdot \sup_\Og\sof{f - g} \]} 
 	
 	\subsection{אינטגרל לבג של פונקציה מדידה}
 	אינטגרל של פונקציה פשוטה הוא פשוט טור מספרים. עתה נרצה לעבור לפונקציות ממשיות. איך נגדיר אינטגרל של פונקציה מדידה כללית? באינטגרל רימן, קירבנו את הפונקציה ע''י פונקציות מדרגות (לדוגמה אינטגרלי דרבו עליונים/תחתונים) באמצעות חלוקת התחום. הרעיון עכשיו יהיה לחלק את הטווח במקום לחלק את התחום, ולקרב במ''ש (!) ע''י פונקציות פשוטות. החלוקה אפילו לא מאוד רלוונטית, אפשר להניח שהיא רגולרית (במרווחים שווים). 
@@ -1257,7 +1257,7 @@
 	\end{proof}
 	\cola{\label{cola:equiinter}לכל $f$ מדידה, קיימת סדרת פשוטות $f_1, f_2 \dots \co \Og \to \R$ שמתכנסת עליה $f_n \tou f$ במ''ש. }
 	\defi{נניח ש־$(\Og, \fc, \mu)$ מרחב מידה סופי, ו־$f \co \Og \to \R$ פונקציה מדידה. נאמר ש־$f$ \textit{אינטגרבילית} אם קיימת סדרת $f_n \tou u$ פשוטות ואינטגרביליות. במקרה כזה נגדיר: 
-	\[ \int_\Og f \dmu \cod \lim_{n \to \infty}\int_\Og f_n \dmu \]\eqsw}
+	\[ \int_\Og \! f \dmu \cod \lim_{n \to \infty}\int_\Og \! f_n \dmu \]\eqsw}
 	\noti{במקרה ש־$f$ אינטגרבילית, נסמן $f \in L^{1}(\mu)$. }
 	\clm{\label{label:1}הגבול לעיל תמיד קיים ולא תלוי בבחירת $f_n$ סדרת הפונקציות הפשוטות. }
 	\rmark{\begin{enumerate}
@@ -1702,13 +1702,87 @@
 	\end{proof}
 	אשר להוכחה שקבוצה (ד), קבוצת הפונקציות רציפות עם תומך קומפקטי צפופה – נראה אותה בשיעור הבא. 
 	
+	\nthlec{8}{9}
+	\begin{proof}[הוכחה ש־(ד) צפופה]
+		ממספיק להראות שאפשר לקרב פונ' מדרגות ע''י רציפות עם תומך קומפקט. מספיק לקרב $\q_{R} $ של מלבן אלמנטרי ע''י פונ' רציפות עם תומך קומפקטי (שכן מדרגות הן סכום של כאלו). במקרה ש־$d = 1$  נגדיר: 
+		\[ f_\eg^{a, b}(t) = \begin{cases}
+			1 - (a-t)/\eg & 0 - \eg < t \le a \\
+			1 & a < t < b \\
+			1 - (t-b)/\eg & b \le t < t + \eg \\
+			0 & t \ge b + \eg
+		\end{cases} \]
+		כקירוב של $\q_{R}$ עם $R = [a, b]$. מתקיים ש־$\int \sof{\q_\R - f_\eg } = \eg$. ב־$\R^{d}$ בעבור $R = \prod [a_i, b_i)$ נגדיר $f(x) = \prod_{i = 1}^{d}f^{a_i, b_i}_\eg(x)$ ונקבל קירוב עד כדי $d \eg$ כנדרש. 
+	\end{proof}
+	\cola{תהי $f \in \Lq(\R^{d})$. אז קיימות $f_1, f_2 \dots$ רציפות עם תומך קומפקטי כך ש־$\norm{f_n - f}_{\Lq(\R^{n})} \toinf 0$. }
+	\noti{את מרחב הפונקציות הרציפות עם תומך קומפקטי נסמן ב־$C_{00}$. }
+	\rmark{התכנסות ב־$\Lq$ חזקה מהתכנסות במידה. זאת כי ממרקוב, לכל $\eg$ (קבוע ביחס ל־$n$): 
+	\[ \mu\cl{\ccb{x \co \sof{f_n(x) - f(x)} > \eg}} \le \frac{\norm{f_n - f}_{\Lq}}{\eg}\toinf 0 \]\eqs}
+	
+	\exe{נניח $A \subset \R^{d}$ מדידה. נניח $f \co A \to \R$ מדידה. אז קיימת סדרת פונקציות $C_{00}$ שמתכנסות כב''מ ל־$f$. }\begin{proof}
+		נניח ש־$f$ אינטגרבילית. ניקח ת''ס מתכנסת כב''מ של הסדרה (שמצאנו במסקנה הקודמת) שמתכנסת במידה. אחרת, נביט ב־$f_n = f|_{A_n}$ עם $A_n \{\sof f < n\} \cap [-n, n]$ ותהליך לכסון. 
+%		TODO [important!]: understand this
+	\end{proof}
+	נזכר במשפט אגורוב \ref{theo:egorov} ובלוזין \ref{theo:luzin}. עתה ננסח את לוזין קצת יותר בכלליות: 
+	\begin{Theorem}[לוזין]\label{theo:fullluzin}
+		נניח $A \subset \R^{d}$ מדידה עם $m(A) < \infty$, ו־$f \co A \to \R$ מדידה. יהי $\eg > 0$. אז קיימת $F_\eg \subset A$ סגורה כך ש־$m(A \setminus F_\eg) < \eg$ כך ש־$f|_{F_\eg}$ רציפה. 
+	\end{Theorem}
+	
+	נזכר בהערה שכבר ראינו בנושא. יש הבדל בין פונק' שרציפה בקבוצה לבין פונק' שהצמצום שלה על קבוצה, רציף. 
+	\rmark{$g|_A$ אם לכל $A \in x_n \to x \in A$ גורר $g(x_n) \to g(x)$. לעומת זאת, אם $g \co \R^{d} \to \R$ רציפה ב־$A$ אם לכל $\R^{d} \ni x_n \to x$ גורר $g(x_n) \to g(x)$. לדוגמה, $\q_\Q$ דיריכלה לא רציפה באף נקודה, אבל $\q_{\Q}|_{\R \setminus \Q}$ קבועה ורציפה. }
+	
+	נתבונן במשפט ההרחבה של Tietze מטופולוגיה: 
+	\begin{Theorem}[טיזה]
+		בהינתן $F \subset X$ סגורה ו־$X$ מרחב נורמלי (בפרט כל מרחב מטרי) ו־$g \co F \to \R$ רציפה, אז ישנה הרחבה רציפה $f \co X \to \R$ כך ש־$f|_F = g$. 
+	\end{Theorem}
+	\cola{נסיק ממשפט לוזין, שבהינתן פונקציה מדידה כלשהי, יש פונקציה רציפה בכל $\R^{d}$ שמזדהה איתה עד כדי קבוצה ממידה קטנה כרצוננו. }
+	
+	תזכורת: בכל מרחב מטרי, גבול במ''ש של רציפות רציף. 
+	
+	\begin{proof}[הוכחת לוזין \ref{theo:fullluzin}]
+		נתונה $A \subset \R^{d}$ ממידה סופית ו־$f \co A \to \R$ מדידה. אז קיימות $f_n \co  \R^{d} \to \R$ רציפות עם תומך קומפקטי כך ש־$f_n \to f$ כב''מ (למעשה, מספיק לזרוק קבוצה ממידה $\frac{\eg}{2}$ כך ש־$f$ חסומה על מה שנשאר. ההוכחה של זה פשוטה, כי הקבוצות $\{\sof f < n\} \nea A$ מיצוי מבפנים). מעל $\Og' \subset A$ בעלת מידה סופית, $f$ מדידה וחסומה ולכן אינטגרבילית. עתה מהטענה הקודמת ניתן לקחת $f_1, f_2 \dots$ בעלות תומך קומפקטי $\norm{f_n - f}_{\Lq(A)} \to 0$. בפרט $f_n \to f$ במידה ויש ת''ס מתכנסת כב''מ. 
+		
+		לסיכום, מצאנו סדרת פונקציות רציפות המתכנסות כב''מ ל־$f$. נשתמש באגורוב, ''ונזרוק עוד קבוצה קטנה`` ממידה $\frac{\eg}{2}$ ו''נשדרג`` את ההתכנסות להתכנסות במ''ש על $\Og '' \subset \Og'$ כך ש־$m(\Og'' \setminus A) < \eg$. סה''כ על $\Og''$ הפונ' $f$ היא גבול במ''ש של רציפות ולכן רציפה עליה. רק נותר להפוך את $\Og''$ לסגורה. כזכור, $\mu(\Og'') = \sup\{m(K) \mid K \ \mathrm{compact}\}$. בפרט יש סגורה $F \subset \Og''$ כך ש־$m(\Og'' \setminus F) = 0$. ולסיום, $f$ רציפה ב־$F$ ו־$m(A \setminus F) < \eg$. 
+	\end{proof}
+	
+	\clm{$\Lq(\mu)$ מרחב מטרי שלם. }
+	למה זה כזה חשוב? כי נוכל למעשה לבנות את מידת לבג בצורה הזו! היינו יכולים להתחיל מאינטגרל רימן על פונקציות מתומך קומפקטי $C_{00}(\R^{d})$, יכולנו להגדיר מרחב נורמי עם $\norm f = \int_{\R^{d}}\sof f$ ולהבחין שהוא לא שלם. $\Lq(\R^{d})$ זה פשוט ההשלמה שלו! כך היינו יכולים לקבל את כל הפונקציות האינטגרביליות. 
+	
+	\begin{proof}
+		נראה ש־$\Lq(\mu)$ אכן שלם. נרצה להראות שכל סדרת קושי מתכנסת. נזכר מחדו''א 2א שבכל מרחב מטרי, אם לסדרת קושי יש ת''ס מתכנסת, אז סדרת הקושי מתכנסת אליה. ניקח $f_1, f_2 \dots \in \Lq(\mu)$ קושי, נראה קיום ת''ס מתכנסת. מהגדרת קושי: 
+		\[ \forall \eg > 0 .\,\exists n_\eg .\, \forall k, \ml \ge n_\eg \co \norm{f_k - f_\ml}_{\Lq(\mu)} < \eg \]
+		בעבור $\eg = \frac{1}{2^{j}}$, נגדיר $n_j \cod n_{\frac{1}{2^{j}}}$. ואז:
+		\[ \norm{f_{n_{j + 1}} - f_{n_j}}_{\Lq(\mu)} < \frac{1}{2^{j}} \]
+		כלומר: 
+		\[ \sum_{j = 1}^{\infty}\int_\Og \! \sof{f_{n_{j + 1}} - f_{n_j}}\dmu \le \sum_{j = 1}^{\infty} \frac{1}{2^{j}} < \infty \]
+		כל הפונקציות חיוביות, ולכן נוכל להיעזר במשפט ההתכנסות המונוטונית ולהסיק ש־$\int_\Og \cl{\sum_{j = 1}^{\infty}\sof{f_{n_{j + 1}} - f_{n_j}} }\dmu < \infty$. לכן האינטגרנד סופי כב''מ, כלומר כמעט לכל $x \in \Og$, הסכום $\sum_{j = 1}^{\infty}\sof{f_{n_{j + 1}}(x)- f_{n_j}(x)}$ מתכנס. עתה נוכל להגדיר: 
+		\[ f(x) = f_{n_1}(x) + \sum_{j = 1}^{\infty}\csb{f_{n_{j + 1}}(x) -f_{n_j}(x)} \]
+		זה מוגדר היטב כב''מ כי הראינו שהטור מתכנס בהחלט כב''מ. למעשה, אם נסמן: 
+		\[ f_{n_{m + 1}}(x) \cod f_{n_1} + \sum_{j =1}^{m}\csb{f_{n_{j + 1}} - f_{n_j}(x)} \rrr{m \to \infty} f(x) \]
+		כלומר מצאנו ת''ס של $f_n$ שמתכנסת כב''מ ב־$\Og$. אנחנו צריכים התכנסות ב־$\Lq$, כלומר ש־$\int_\Og \sof{f_{n_j} - f}\dmu \rrr{j \to \infty} 0$. זה נכון ישירות ממשפט ההתכנסות הנשלטת עם $g$ מז'וראנטה המוגדרת ע''י:
+		\[ g = \sof{f_{n_1}} + \sum_{i = 1}^{\infty} \sof{f_{n_{j + 1}} - f-{n_j}} \]
+		היא מוגדר היטב כב''מ ואינטגרבילית ו־$\forall n \in \N \co \sof{f_n} \le g$. 
+	\end{proof}
+	
+	\defi{המרחב $\Lp$ עבור $p \in [1, \infty)$ להגדיר: 
+	\[ \Lp(\Og) = \ccb{f \co \Og \to \R\ \middle \vert \  f \ \mathrm{measurable \ and} \ \int_\Og \! \sof{f}^{p}\dmu < \infty} \]
+	עם הנורמה: 
+	\[ \norm{f}_p = \norm{f}_{\Lp(\mu)} = \cl{\int_\Og \! \sof{f}^{p}\dmu}^{\frac{1}{p}} \]\eqsw}
+	\rmark{המרחב $\Lp$ מרחב נורמי שלם (מרחב בנך), ועבור $p = 2$ הוא אפילו מרחב הילברט. אנחנו לא נדבר על מרחבי $\Lp$ בקורס, אלא רק על $\Lq$. }
+	
+	נראה עוד שימוש לצפיפות הרציפות ב־$\Lq$: 
+	\begin{Theorem}[הזזה רציפה ב־$\Lq(\R^{d})$]
+		עבור פונקציה $f \co \R^{d} \to \R$ וקטור $h \in \R^{d}$, נסמן $T_hf(x) = f(x - h)$ (אופרטור ההזזה בציר $x$). אז מתקיים: 
+		\[ \norm{T_hf - f}_{\Lq(\R^{d})} \rrr{h \to 0} 0 \]
+	\end{Theorem}
+	\begin{proof}
+		content
+	\end{proof}
 	
 	
 	
-	\textbf{ההמשך יבוא} $\sim$ \nthlec{8}{9}
 	
 	
-	
+	\textbf{ההמשך יבוא} $\sim$ \nthlec{9}{10}
 	
 	
 	
