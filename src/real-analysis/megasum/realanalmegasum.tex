@@ -992,9 +992,9 @@
 	בעצם, אנחנו מוכנים לוותר על התכנסות בחלק קטן מהנקודות (פרט לקבוצה במידה אפס). 
 	
 	\defi{במרחב $(\Og, \fc, \mu)$ מרחב מידה שלם. אומרים שתכונה מסוימת מתקיימת \textit{כמעט בכל מקום} אם היא מתקיימת לכל $x \in \Og$ פרט לקבוצה ממידה אפס. פורמלית $P \co \R \times X \to \{0, 1\}$ מקיימת $\pi_1\cl{P\op (0)}$ זניחה. }
-	\rmark{בלעז, Almost Everywhere או AE. }
-	\noti{$f, g \co \Og \to \R$ מסמנים $f \equiv g$ כב''מ (כמעט בכל מקום) אם $\{x \in \Og \co f(x) \neq g(x)\}$ זניחה, ון נקראות \textit{שקולות}. }
-	\lem{שקילות כב''מ היא יסח שקילות. }
+	\rmark{בלעז, Almost Everywhere או AE. נסמן $f_n \toae f$. }
+	\noti{$f, g \co \Og \to \R$ מסמנים $f \equiv g$ כב''מ (כמעט בכל מקום) אם $\{x \in \Og \co f(x) \neq g(x)\}$ זניחה, הן נקראות \textit{שקולות}. }
+	\lem{שקילות כב''מ היא יחס שקילות. }
 	
 	\clm{תהא $f \co \Og \to \R$ מדידה, ונניח ש־$g \co \Og \to \R$ שווה ל־$f$ כב''מ. אזי גם $g$ מדידה. }\begin{proof}
 		נסמן ב־$A$ את קבוצת הנקודות ש־$f, g$ לא מסכימות עליהן. $A$ זניחה. אזי לכל $t \in \R$: 
@@ -1033,7 +1033,7 @@
 	
 	\defi{נניח ש־$(\Og, \fc, \mu)$ מרחב מידה סופי. יהיו $f, f_1, f_2 \dots \co \Og \to \R$ מדידות. אז מסמנים $f_n \overset{\mu}{\to} f$ \textit{מתכנסות במידה} אם לכל $\eg > 0$: 
 	\[ \mu\cl{\ccb{x \in \Og \co \sof{f_n(x)} - f(x)} > \eg}\toinf 0 \]}
-	\rmark{בלעז, Convergence In Measurement}
+	\rmark{בלעז, Convergence In Measurement. }
 	
 	למה מרחב מידה סופי? בהתבוננות על: 
 	\[ f(x) = \begin{cases}
@@ -1044,7 +1044,7 @@
 	
 	\textbf{דוגמה. }הגבנונים: בעבור הסדרה $I_1 =[0, 1/2], I_2 = [1/2, 1], \ I_3 = [0, 1/3], I_4 = [1/3, 2/3], I_5 = [2/3, 1], \ I_6 = [0, 1/4], I_7 = [1/4, 2/4]$ וכו'. נגדיר $f_n$ האינדיקטור על $I_n$. אז $f_n \toinf 0$ במידה. 
 	
-	צ''ל לכל $\eg > 0$ ש־$\{x \mid \sof{f_n(x) - 0} > \eg \} \doc A_n$ (בה''כ $0 < \eg < 1$) ממידה ששואפת לאפס כש־$n$ שואף לאינסוף. במקרה שלנו, משום שאורכי הקטעים שואפים ל־$0$, אז $\mu(A_n) = \eg_n$ ו־$\eg_n \to 0$. ולכן לכל $\eg \in (0, 1)$ הסדרה $\mu(A_n)$ שואפת ל־$0$ ולכן יש התכנסות למדיה בבירור. 
+	צ''ל לכל $\eg > 0$ ש־$\{x \co \sof{f_n(x) - 0} > \eg \} \doc A_n$ (בה''כ $0 < \eg < 1$) ממידה ששואפת לאפס כש־$n$ שואף לאינסוף. במקרה שלנו, משום שאורכי הקטעים שואפים ל־$0$, אז $\mu(A_n) = \eg_n$ ו־$\eg_n \to 0$. ולכן לכל $\eg \in (0, 1)$ הסדרה $\mu(A_n)$ שואפת ל־$0$ ולכן יש התכנסות למדיה בבירור. 
 	
 	האם יש התכנסות כמעט בכל מקום? לא – למעשה, אין התכנסות בשום נקודה $x$ ב־$[0, 1]$, כי הגבול העליון הוא הפונקציה $1$, כי לכל $x \in [0, 1]$ יש אינסוף ערכי $n$ שמכילים את $0$ ואינסוף ערכי $1$. 
 	
@@ -1055,8 +1055,8 @@
 		\[ A_N = \ccb{x \in \Og \co \forall n \ge N \co \sof{f_n(x) - f(x)} \le \eg} \]
 		מספיק להוכיח ש־$\mu(A_N^{c}) \to 0$. זאת כי: 
 		\begin{align*}
-			A_N^{c} = &\ \{x \in \Og \mid \exists n \ge \N\co \sof{f_N(x) - f(x)} > \eg\} \\
-			\supset &\ \{x \in \Og \co \sof{f_N(x) - f(x) > \eg}\} \doc \ac_N
+			A_N^{c} = &\ \{x \in \Og \co \exists n \ge N\co \sof{f_N(x) - f(x)} > \eg\} \\
+			\supset &\ \{x \in \Og \co \sof{f_N(x) - f(x)} > \eg\} \doc \ac_N
 		\end{align*}
 		לכן אם $\mu(A_N^{c}) \rrr{N \to \infty} 0$ אז גם $\ac_N \rrr{N \to \infty} 0$ (למעשה, $\mu(\ac_N) \tou 0$ במ''ש. זכרו זאת להמשך ההרצאה). נותר להראות שאכן $\mu(A_N^{c}) \rrr{N \to \infty} 0$. 
 		
@@ -1100,7 +1100,7 @@
 	
 	\textbf{סוד כמוס לפרה ולסוס. }התכנסות כב''מ היא לא מטרית ואפילו לא טופולוגית. למה הכוונה? אין שום טופולוגיה שמשרה התכנסות כב''מ. למה? בגלל משפט ריס. אילו הייתה טופולוגיה שמשרה את מושג ההתכנסות, אז היינו יכולים לקחת $f_n \to f$ שמתכנסת במידה ולא כב''מ, ואז הייתה איזושהי סביבה $U$ של $f$ כך שאינסוף פונקציות מחוץ ל־$U$ (שכן $f_n \not\to f$ כב''מ), נאמר $f_{n_1}, f_{n_2} \dots$. אך הן עדיין מתכנסות במידה, ולכן ישנה ת''ס $f_{n_{k_j}}$ שכן מתכנסת כב''מ אך זה לא מתאשר שכן $f_{n_{k_j}}$ לא בסביבה. 
 	
-	(התכנסות במ''ש מושרית ממטריקת הסופרמום והתכנסות נקודתית מטופולוגיית טיכונוף. התכנסות כב''מ היא ייצור מוזר בהקשר הזה). 
+	(התכנסות במ''ש מושרית ממטריקת הסופרמום והתכנסות נקודתית מטופולוגיית טיכונוף. אפילו התכנסות במידה היא פסאודו־מטרית. התכנסות כב''מ היא ייצור מוזר בהקשר הזה). 
 	
 	\begin{Theorem}[Egorov]\label{theo:egorov}
 		יהי $(\Og, \fc, \mu)$ מרחב מידה סופי. נניח ש־$f_n \toae f$ (כב''מ). יהי $\eg > 0$, אזי קיימת $A \subset \Og$ עם $\mu(\Og \setminus A) < \eg$ כך ש־: 
@@ -1575,7 +1575,7 @@
 	ולמקרה זה נקרא \textit{התכנסות מונוטונית}. }
 	\begin{Theorem}[התכנסות מונוטונית/Bappo-Levi]
 		יהי $(\Og, \fc, \mu)$ מרחב מידה. נניח ש־$f_1, f_2 \dots \co \Og \to \R \cup \{\pm \infty\}$ אינטגרביליות כך ש־$f_n \nea f$ כב''מ, עבור איזושהי $f$. אזי: 
-		\[ \int_\Og \! f \dmu = \lim_{n \to \infty}\int_\Og \! f_n \dmu \]
+		\[ \int_\Og \! f \dmu = \lim_{n \to \infty}\int_\Og \! f_n \dmu \]\eqsw
 	\end{Theorem}
 	\rmark{ליתר דיוק, צריך להחליף את אגף שמאל ב־$\int f_{+} \dmu - \int f_{-}\dmu$, במקום $\int f \dmu$. מובטח לנו שזה מוגדר היטב, כלומר זה לא יכול לצאת $\infty - \infty$. }
 	\rmark{מתי נכתוב $\int_\Og f \dmu = \infty$ (בעבור $f$ מדידה)?
@@ -1772,14 +1772,161 @@
 	נראה עוד שימוש לצפיפות הרציפות ב־$\Lq$: 
 	\begin{Theorem}[הזזה רציפה ב־$\Lq(\R^{d})$]
 		עבור פונקציה $f \co \R^{d} \to \R$ וקטור $h \in \R^{d}$, נסמן $T_hf(x) = f(x - h)$ (אופרטור ההזזה בציר $x$). אז מתקיים: 
-		\[ \norm{T_hf - f}_{\Lq(\R^{d})} \rrr{h \to 0} 0 \]
+		\[ \norm{T_hf - f}_{\Lq(\R^{d})} \rrr{h \to 0} 0 \]\eqsw
 	\end{Theorem}
 	\begin{proof}
-		content
+		נתחיל מהמקרה של פונקציות $f \in C_{00}$ רציפות עם תומך קומפקטי. אזי $f$ רציפה במ''ש. כלומר, לכל $\eg > 0$, ישנו $\dg$ כך שאם $\sof h < \dg$, מתקיים: 
+		\[ \sup_{x \in \R^{d}}|{\underbrace{T_hf(x)}_{f(x - h)} - f(x)}| < \eg \]
+		$f$ נחתכת בקובייה מהצורה $[-R, R]^{d}$ (תומך קומפקטי). קיבלנו שלכל $\eg > 0$, יש $\dg > 0$, כך ש־: 
+		\[ \forall \sof h < \dg \co \int_{\R^{d}}\!\!\sof{T_hf - f} = \int_{[-(R + 1), R+1]^{d}}\dequadd\dequadd \sof{T_hf - f} \le (2(R+  1))^{d}\sup\sof{T_h f - f} \le (2(R + 1))^{d}\eg \]
+		כלומר אכן $\norm{T_hf - f}_{\Lq(\R^{d})} \rrr{h \to 0}0$. 
+		
+		נמשיך להוכיח לכל $f \in \Lq(\R^{d})$. יהי $\eg > 0$. מצפיפות הרציפות, קיימת $g \co \R^{d} \to \R$ רציפה עם תומך קומפקטי כך ש־$\norm{f - g} < \frac{\eg}{3}$. מכיוון ש־$\lim_{h \to 0} \norm{T_h g - g} =0$, קיימת $\dg > 0$ כך ש־: 
+		\[ \forall \sof h < \dg \co \norm{T_h g -g} < \frac{\eg}{3} \]
+		עתה, לכל $h \in \R^{d}$: 
+		\[ \sof h < \dg \implies \norm{T_hf - f} \le 
+		\underbrace{\norm{f - g}}_{{(1)}{\le} \frac{\eg}{3}}
+		 + \underbrace{\norm{g - T_hg}}_{{(1)}{\le} \frac{\eg}{3}}
+		  + \underbrace{\norm{T_h f - T_hg}}_{{(3)}{\le} \frac{\eg}{3}} \]
+					כאשר $(1)$ נכון מהגדרת $g$, $(2)$ נכון מהגדרת $\dg$, ו־$(3)$ נכון כי הזזה שומרת על אינטגרל: 
+		\[ \forall h \co \int_{\R^{d}}\!\! f(x + h)\dx = \int_{\R^{d}}\!\! f(x)\dx \]
+		וקיבלנו ש־$T_hf \to f$ ב־$\Lq(\R^{d})$. 
 	\end{proof}
 	
 	
+%	\npage
 	
+	\subsection{משפט פוביני}
+%	\section[משפט פוביני]{\en{Fubini's theorem}}
+	מידת לבג ב־$\R^{2}$ היא מידת מכפלה. כלומר, בהינתן מלבן $R =[a, b) \times [c, d)$ ניתן לחשב את מידת $R$ המלבן באמצעות: 
+	\[ m_2(R) = m_1([a, b))m_1([c, d)) \]
+	זה נכון לא רק למלבן אלמנטרי, אלא באופן כללי יותר: המידה של פונ' החתך (פונ'ההיטל) היא מידת הקבוצה. זהו משפט פוביני: 
+	\begin{Theorem}[Fubini]\label{theo:fubini}
+		תהי $f \co \R^{2} \to \R$ אינטגרבילית. אז מתקיים הדבר הבא: 
+		\begin{enumerate}
+			\item כמעט לכל $y \in \R^{2}$, הפונקציה $f^{y}(x) \cod f(x, y)$ אינטגרבילית (כפונקציה $\R \to \R$). 
+			\item הפונקציה $y \mapsto \int_\R f^{y}(x)\dx$ מדידה ואינטגרבילית. 
+			\item מתקיים: 
+			\[ \int_\R\!\cl{\int_{\R}\!f^{y}(x)\dd m(x)}\dd m(y) = \int_{\R^{2}}\!f \]
+		\end{enumerate}
+	\end{Theorem}
+	\rmark{הניסוח נכון באופן יותר כללי, מעבר ל־$\R^{2}$. }
+	ניתן לרשום את המשפט בדרכים נוספות. לדוגמה: 
+	\[ \int_\R \!\cl{\int_\R \! f(x, y)\dx}\dy = \int_{\R^{2}}\! f = \int_\R \!\cl{\int_\R \! f(x, y)\dy}\dx \]
+	בחדו''א 3 רואים את זה לפונקציות רציפות. אם $f$ הייתה מדידה בורל, $f^{y}(x)$ הייתה אינטגרבילית לכל $x \in \R$, ולא רק כמעט לכל. 
+	
+	נוכיח את המשפט ל־$\R^{2}$, אך הוא נכון (עם אותה ההוכחה) במרחבי מכפלה כלליים אחרים. בפרט, ב־$\R^{n + m} = \R^{n} \times \R^{m}$, מתקיים:
+	\[ \int_{\R^{n \times m}}\dequad f = \int_{\R^{n}}\! \cl{\int_{\R^{m}}\!f(x, y)\dy}\dx \]
+	
+	\subsubsection{הוכחת משפט פוביני}
+	ראשית, נוכיח תכונה מסוימת על אוסף הפונקציות שמקיימות את משפט פוביני, ואז לאחר מכן נראה שהוא כל מרחב הפונקציות (האינטגרביליות לבג). 
+	\lem{נסמן ב־$\fc$ את אוסף הפונקציות האינטגרביליות ב־$\R^{2}$ שעבורן שלושת מסקנות משפט פוביני מתקיימות. אז $\fc$ מרחב לינארי, שמכיל את המלבנים האלמנטריים, וסגור להתכנסות מונוטונית (עולה ויורדת). }
+	\begin{proof}\label{lem:fubini1}
+		 נוכיח את התכונות הנדרשות: 
+		\begin{enumerate}
+			\item $\fc$ מרחב לינארי, מלינאריות האינטגרל. 
+			\item $\fc$ סגור להתכנסות מונוטונית: בעבור $f_1, f_2 \dots \in \fc$ ו־$f$ אינטגרבילית, כך ש־$f_n \nea f$, אז גם $f \in \fc$. 
+			
+			זאת כי אם $f_n \nea f$ אז גם $f_n^{y} \nea f^{y}$ לכל $y \in \R$. מכיוון ש־$f_n \in \fc$, הפרוסות $f_n^{y}$ אינטגרביליות כמעט לכל $y$, ו־$f_n^{y} \nea f_n^{y}$, ממשפט ההתכנסות המונוטונית, כמעט לכל $y \in \R$, האינטגרל: 
+			\[ g_n(y) \cod \!\int_{\R}\! f_n^{y}(x) \dd m(x) \nea_{n \to \infty} \int_\R \! f^{y}(x)\dx \doc g(y) \]
+			מכיוון ש־$f_n \in \fc$, הפונקציה $g_n = \int f_n^{y}\dx$ אינטגרבילית, ובנוסף $g_n \nea g$. שימוש נוסף במשפט ההתכנסות המונוטונית יוביל אותנו למסקנה: 
+			\[ \int_\R g_n(y) \dy \nea \int_\R g(y) \dy \]
+			סה''כ, קיבלנו ש־: 
+			\[ \int_\R\! \cl{\int_\R \! f_n(x, y)\dd m(x)\!}\!\dd m(y) \toinf \int_\R \!\cl{\int_\R f(x, y) \dd m(x)}\! \dd m(y) \]
+			תכונה (3) של $\fc$ גוררת: 
+			\[ \int_\R\! \cl{\int_\R \! f_n(x, y)\dd m(x)\!}\!\dd m(y) = \int_{\R^{2}}\!f \nea \int_{\R^{2}}\!f \in \R \]
+			כלומר מצאנו סדרה מתכנסת ששואפת גם ל־$\int_{\R^{2}} f$ וגם ל־$\int \int f(x, y)\dx\, \dy$, ולכן האינטגרלים זהים. 
+			
+			מאותה הסיבה, $\fc$ סגור גם לגבולות יורדים. 
+			\item לכל מלבן אלמנטרי $R \subset \R^{2}$, $\q_R \in \fc$. זה ישירות מהיות $\R^{2}$ מרחב מכפלה. 
+		\end{enumerate}
+	\end{proof}
+	\lem{אוסף $\fc$ שמקיים את שלושת התכונות לעיל: מרחב לינארי, סגור להתכנסות מונוטונית ומכיל מלבנים אלמנטריים, מקיים $\fc = \Lq(\R^{2})$. }\begin{proof}\label{lem:fubini2}
+		גם כאן נוכיח בשלבים. 
+		\begin{enumerate}
+			\skipitems{3}
+			\item תהי $A \subset \R^{2}$ עם $m(A)$, שהיא איחוד בן מנייה של מלבנים אלמנטריים. אז $\q_A\in \fc$: 
+			
+			איחוד סופי ניתן להפוך לאיחוד זר, כלומר אם $A = R_1 \cup \cdots \cup R_T$ נוכל להחליפם ב־$A = \tl R_1 \uplus \cdots \uplus \tl R_{\tl T}$ ולכן $\q_A = \sum_{i = 1}^{\tl T} \q_{\tl R_i} \in \fc$. 
+			
+			אם $A = \bigcup_{n = 1}^{\infty} R_n$ איחוד מלבנים אלמנטריים, אז $A_N = \bigcup_{n = 1}^{N} R_n$ כבר הראנו ש־$A_N \in \fc$, ו־$\q_{A_N} \nea \q_A$ ומסגירות להתכנסות מונוטונית סיימנו. 
+			\item אם $A$ פתוחה ממידה סופית, אז $\q_A \in \fc$: ישירות כי $A$ איחוד בן־מנייה של מלבנים אלמנטריים. 
+			\item אם $A$ סגורה וחסומה, אז $\q_A\in \fc$: ידוע $A \subset (-N, N)^{2}$, ולכן: 
+			\[ \q_A = \q_{\underbrace{(-N, N)^{2}}_{\mathrm{open}}} - \q_{\underbrace{(-N, N)^{2} \setminus A}_{\mathrm{open}}} \]
+			\item אם $A$ סגורה ממידה סופית, אז $\q_A \in \fc$: כי $\q_{A \cap [-N, N]} \nea \q_A$. 
+			\item אם $A$ מדידה ממידה סופית, אז $\q_A \in \fc$: 
+			
+			מקריטריון המדידות של לבג, יש סדרות $G_1 \supset G_2 \supset \cdots$ פתוחות כך ש־$A \subset G_n$, ו־$F_1 \subset F_2 \subset \cdots$ כך ש־$A \supset F_n$ סגורות, המקיימות $m(G_n \setminus F_n) < \frac{1}{n}$. 
+			
+			נסמן ב־$\ol A \cod \bigcap_{n = 1}^{\infty} G_n$ (זוהי $G_\dg$) ו־$\underline{A} \cod \bigcup_{i = 1}^{\infty} F_n$ (זוהי $F_\sg$). אזי $\q_{G_n} \sea \q_{\ol A} \in \fc$ ו־$\q_{F_n} \nea \q_{\underline A} \in \fc$, דהיינו האינדיקטורים של $\ol A, \underline A$ ב־$\fc$, ו־$\underline A \subset A \subset \ol A$. נסמן: 
+			\begin{gather*}
+				\underline \ml(y) \cod \int_\R \! \q_{\underline A}(x, y) \dd m(x) \\
+				\overline  \ml(y) \cod \int_\R \! \q_{\overline  A}(x, y) \dd m(x)
+			\end{gather*}
+			וכן: 
+			\[ m(\underline A) = m(A) = m(\ol A) \]
+			(כי $\forall n \in \N\co \ol A \setminus A \subset G_N \setminus A$ ולכן $m(\ol A \setminus A) = 0$
+			
+			מכיוון ש־$\q_{\ol A}, \q_{\underline A} \in \fc$ (הוכחנו קודם עם התכנסות מונוטונית) ומשום ש־$\ol \ml, \underline \ml$ אינטגרביליות: 
+			\[ \int_\R \underline \ml = \int_{\R^{2}}\q_{\underline A} = m(\underline A) = m(A) = m(\overline A) = \int_{\R^{2}}\! \q_{\ol A} = \int_\R\! \ol \ml \]
+			מהגדרתן, ברור ש־$\underline \ml \le \ol \ml$ כב''מ, אך שתיהן אינטגרביליות עם אינטגרל זהה כלומר $\int_\R \cl{\ol \ml - \underline \ml}(y) = 0$. זוהי פונקציה עם אינטגרנד אי־שלילי שמתאפס, וסה''כ $\underline \ml (y) = \overline \ml (y)$ כמעט לכל $y$. נסמן $A^{y} = \{x \in \R \co (x, y) \in A\}$, אזי כמעט לכל $y$, מתקיים: 
+			\begin{align*}
+				\underline A^{y} \subset A^{y} \subset \underline \ml(y) = m(\underline A^{y}) = m(\overline A^{y}) = \overline \ml(y) < \infty
+			\end{align*}
+			קירבנו את $A^{y}$ עם מדידות עד כדי מידה אפס, ולכן $A^{y}$ מדידה עם מידה $m(A^{y}) = m(\underline A^{y}) = m(\overline A^{y})$. סה''כ, נוכל להגדיר: 
+			\[ \ml(y) \cod \int_\R \q_A(x, y) \dd m (x) \]
+			זה אכן מוגדר היטב כמעט לכל $y$, ו־$\ml$ מוגדרת היטב וסופית כמעט לכל $y$. 
+			
+			בנוסף, $\ml = \overline \ml$ כב''מ, ולכן: 
+			\[ \int\!\cl{\int \q_{A}(x, y)\dx}\!\dy = \int_\R\! \ml = \int \overline \ml = \int \! \q_{\overline A} = \int \q_A \]
+			ולכן $\q_A \in \fc$. 
+			\item תהי $f$ פונקציה פשוטה וחיובית. אז $f \in \fc$: 
+			
+			נציג את $f$ כ־$f = \sum_{n = 1}^{\infty} a_n\q_{A_n}$. באופן דומה למה שעשינו מקודם: 
+			\[ \fc \ni \sum_{n= 1}^{N}a_n\q_{A_n} \nea_{N \to \infty} f \]
+			מסגירות להתכנסות מונוטונית וסגירות לחיבור וכפל במרחב וקטורי, סה''כ $f \in \fc$. 
+			\item אם $f$ אינטגרבילית ואי־שלילית: 
+			
+			אזי $f$ היא גבול עולה (שם אחר להתכנסות מונוטונית) של פשוטות ואי־שליליות, ולכן ב־$\fc$. 
+			\item $\fc$ אינטגרבילית כלשהי: 
+			
+			מתקיים: 
+			\[ f =\underbrace{\sof f}_{\ge 0} - \underbrace{({\sof f} - f)}_{\ge 0} \in \fc \]
+			חיסור אי־שליליות במרחב וקטורי סגור לחיסור, כנדרש. 
+		\end{enumerate}
+		סה''כ כל $f$ אינטגרבילית כללית ב־$\fc$. 
+	\end{proof}
+	\cola{מ־\ref{lem:fubini1} ומ־\ref{lem:fubini2}, משפט פוביני \ref{theo:fubini} הוכח. }
+	''הטוש הלך אבל המשפט הוכח``
+	
+	\subsubsection{תוצאות מפוביני}\,
+	
+	\cola{אם $f \co \R^{2} \to \R$ מדידה ואי־שלילית, אז: 
+	\[ \int_{\R^{2}}\! f = \int_\R \!\cl{\int_\R f(x, y) \dd m(x)}\!\dd m(y) \]\eqs}
+	\begin{proof}
+		אפשר להניח ש־$f$ נתמכת על קומפקט כלשהו מ־\ס־אדטיביות (ואז לעשות רדוקציה), בה''כ $I^{2}$. ממשפט פוביני עבור $f_n(x) = \min\{f(x), n\}$ האינטגרבילית, ישנה התכנסות מונוטונית $f_n \nea f$ ונקבל את הנדרש. 
+	\end{proof}
+	\rmark{עבור $f$ לאו דווקא אי־שלילית, לא אינטגרבילית עם סימן מתחלף, יש דוגמאות ש־: 
+	\[ \int_\R \!\cl{\int_\R\! f(x, y)\dx}\!\dy \neq \int_\R \!\cl{\int_\R\! f(x, y)\dy}\!\dx \]
+	למשל: 
+	\[ f(x, y) = \frac{x^{2} - y^{2}}{(x^{2} + y^{2})^{2}} \]}
+	\begin{Collary}[אינטגרל הוא שטח מתחת לגרף]
+		נניח $f \co \R\to [0, \infty)$ מדידה, ונסמן: 
+		\[ A \cod \ccb{(x, y) \co 0 \le y \le f(x)} \]
+		אזי $A$ מדידה, ו־$m_2(A) = \int_{\R^{2}} f$. 
+	\end{Collary}\begin{proof}
+		את מדידות $A$ כבר ראינו כתרגיל, והמסקנה ממשפט פוביני: 
+		\[ m(A) = \int_{\R^{2}}\! \q_A = \int_\R \! \cl{\int_\R \! \q_A^{x}(y)\dd m(y)}\dd m(x) = \int_\R\!\cl{\int_\R \! \q_{[0, f(x))}(y) \dd m(y)} \! \dd m(x) = \int_\R \! f(x) \dd m(x) \]
+	\end{proof}
+	
+	\defi{נניח שקיימים $(\Og_1, \fc_1, \mu_1)$ ו־$(\Og_2, \fc_2, \mu_2)$ מרחבי מידה. נניח ש־$\fc$ היא \ס־אלגברה ו־$\mu$ מידה על $\Og_1 \times \Og_2$. נאמר ש־$(\Og_1 \times \Og_2, \fc, \mu)$ \textit{מרחב מכפלה} אם:
+	\begin{enumerate}
+		\item $\forall A \in \fc_1, B \in \fc_2 \implies A \times B \in \fc$
+		\item $\forall A \in \fc_1, B \in \fc_2 \implies \mu(A \times B) = \mu(A)\mu(B)$
+	\end{enumerate}}
+	
+	\npage
+	\section[אינטגרל ונגזרת]{\en{Integration and Differentiation}}
 	
 	
 	\textbf{ההמשך יבוא} $\sim$ \nthlec{9}{10}

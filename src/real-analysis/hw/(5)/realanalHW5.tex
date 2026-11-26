@@ -1,0 +1,74 @@
+\documentclass[]{../../../../tex/classes/homework}
+\usepackage{../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/theoremsSupport}
+
+\newcommand\q{\one}
+
+\author{שחר פרץ}
+\title{פונקציות ממשיות $\sim$ תרגיל בית 5}
+\begin{document}
+	\maketitle
+	\section{}
+	תהי $(\R, \bc(\R), \mu)$ מידת בורל סופית מקומית. נוכיח שקיימת $f \co \R \to \R$ מונוטונית עולה חלש כך ש־$\mu = \mu_f$. 
+	\begin{proof}
+		נגדיר פונקציה באופן הבא: 
+		\[ f(x) = \begin{cases}
+			\mu((0, x)) & x > 0 \\
+			-\mu((x, 0)) & \other
+		\end{cases} \]
+		נבחין ש־$f$ פונקציה ממשית, שמקיימת את התנאים של לבג־סטלטייס: 
+		\begin{itemize}
+			\item $f$ לא יורדת, שכן במקרה החיובי $0< s < t$ אז $(0, s) \subset (0, t)$ ויש תת־אדטיביות למידה, במקרה השלילי $(0, t) \subset (0, s)$ ואז $-f(s) = \mu((0, s)) \ge \mu((0, t)) = -f(t)$ גורר $f(s) \le f(t)$ כנדרש. אם $s < 0 \land t > 0$ אז $\mu(s) \le 0, \mu(t)\ge 0$ וגם כאן סיימנו. 
+			\item $f$ רציפה משמאל כי: 
+			\[ \lim_{\mathclap{n \to \inft, \eg_n \to 0}}f(t - \eg_n) = \lim \mu((0, \ t - \eg_n)) = \mu\cl{(-, t)} = f(t) \]
+			המקרה השלילי בדומה (עם סימן מינוס), וב־$t = 0$ יש לנו רציפות משני הצדדים מטיעונים זהים. 
+			\item ו־$\mu_f$ מתלכדת עם $\mu$ על אלמנטריות, כי מאדטיביות סופית: 
+			\begin{align*}
+				\mu_f([a,b)) &= \mu((0, b)) - \mu((0, a)) \\
+				&= \mu((0, a) \uplus [a, b)) - \mu((0, a)) \\
+				&= \cancel{\mu((0, a)) - \mu((0, a))} + \mu([a, b)) = \mu([a, b))
+			\end{align*}
+			זה למקרה בו $a > 0$. המקרה בו $a = 0$ טרוויאלי, והמקרה בו $a < 0$ מתפצל לשני מקרים: אם $b < 0$ אז בדומה (פשוט נפצל $(b, 0) = (a, 0) \uplus (b, a]$), ובמקרה בו $b > 0$ לא באמת צריך להתעסק כי כיסינו את כל הקטעים הפתוחים עם $0 \notin(a, b)$ והם יוצרים את כל הקטעים הפתוחים באשר הם באמצעות פעולות של \ס־אלגברה. 
+		\end{itemize}
+		סה''כ $\mu_f$ מידת לבג־סטלטייס שמסכימה עם $\mu$ על ת''ק שיוצרת את ה־\ס־אלגברה (``אלמנטריות'') ולכן הן שוות. 
+	\end{proof}
+	
+	\section{}
+	נגדיר $f \co \R \to \R$ ע''י: 
+	\[ f(x) = \begin{cases}
+		0 & x \le 0 \\
+		x + 1 & 0 < x \le 1 \\
+		(x + 1)^{2} & x > 1
+	\end{cases} \]
+	\begin{enumerate}[(A)]
+		\item נחשב את $\mu_f\cl{\cl{\frac{1}{2}, \frac{3}{2}}}$. נבחין ש־: 
+		\[ \mu_f\cl{\cl{\frac{1}{2}, \frac{3}{2}}} = \sum_{n = 1}^{\infty}\mu_f \cl{} \]
+	\end{enumerate}
+	
+	\section{}
+	יהי $(X, \Sg)$ מרחב מדיד. נוכיח שכל פונקציה מדידה $f \co X \to \R_{\ge 0}$ ניתן להצגה כסכום $\sum \frac{1}{n} \q_{A_n}$. 
+	\begin{proof}
+		content
+	\end{proof}
+	
+	\section{}
+	יהי $(X, \Sg)$ מרחב מדיד ותהי $\{f_n\}_{n \ge 1}$ סדרת פונ' מדידות $f_n \co X \to [-\infty, \infty]$. נוכיח שהקבוצה הבאה מדידה: 
+	\[ A \cod \ccb{x \in X \ \middle \vert \ \exists \lim_{\mathclap{n \to \infty}} f_n(x) \in [-\infty, \infty]} \]
+	\begin{proof}
+		נבטא אותה כאיחוד/חיתוך בן־מנייה של מדידות. נבחין שהגבול $\lim f_n(x) = \ml$ קיים במובן הצר, אמ''מ: 
+		\[ x \in \bigcap_{n = 1}^{\infty}\ccb{\sof{f_n(x)- \ml} \le \frac{1}{n}} \doc A_\ml \]
+		זו כמובן קבוצה מדידה מהיות $f_n$ מדידות, ומשום שאנו ב־\ס־אלגברה. לכן, מהגדרת $A$: 
+		\[ A = \bigcup_{\ml \in \R}A_\ml \]
+		איחוד מדידות ולכן מדידה. 
+	\end{proof}
+	
+	\section{}
+	תהיינה $\mu, \nu$ מדיות בורל \ס־סופיות על $\R$. נוכיח ונפריך את הטענות הבאות. 
+	\begin{enumerate}[(A)]
+		\item \hfil $\cl{\forall a, b \in \Q\co \mu([a, b]) = \nu([a, b])} \implies \mu \equiv v$
+		\item \hfil $\cl{\forall t \in \R\co \mu([t, t + 1]) = \mu([t, t + 1])} \implies \mu \equiv v$
+	\end{enumerate}
+	
+	\ndoc
+\end{document}

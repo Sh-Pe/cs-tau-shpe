@@ -1,0 +1,112 @@
+\documentclass[]{../../../../../tex/classes/homework}
+\usepackage{../../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../../tex/packages/theoremsSupport}
+
+\newcommand\I{{\mathrm{Q}_8}}
+
+\author{שחר פרץ}
+\title{תורת החבורות $\sim$ \textit{תרגיל בית 3}}
+\begin{document}
+	\maketitle
+	
+	\section{}
+	יהי $a$ איבר פיתול. 
+	\begin{enumerate}[(A)]
+		\item יהי $1 \le n$ כך ש־$a^{n} = 1$. נוכיח $\ord(a) \mid n$. \begin{proof}
+			ידוע ש־$\ord a$ הוא ה־$m$ הלא טרוויאלי המינימלי כך ש־$a^{m} = 1$. לכן $m \le n$. ב־$\Z$ חוג אוקלידי ולכן אפשר לכתוב $n = qm + r$ עם $r < n$, ונבחין ש־: 
+			\[ 1 = a^{n} = a^{qm + r} = (a^{m})^{q}\cdot a^{r} = 1^{q}\cdot a^{r} = a^{r} \]
+			ולכן או ש־$r = 0$ או ש־$r \ge n$, אך ידוע $r < n$ ולכן משלישי נמנע $r = 0$. סה''כ $n = qm$ כלומר $m \mid n$ כנדרש. 
+		\end{proof}
+		\item נוכיח שהומומורפיזם משמר פיתול. 
+		\begin{proof}
+			נניח ש־$\phi \co G \to H$ הומומורפיזם. משום ש־$a$ פיתול אז קיים $n$ כך ש־$a^{n} = 1$. לכן: 
+			\[ \phi(a)^{n} = \underbrace{\phi(a) \cdots \phi(a)}_{n \ \mathrm{times}} = \phi(a^{n}) = \phi(1_G) = 1_H \]
+			כלומר $\phi(a)$ פיתול. 
+			
+			עתה נניח ש־$\phi$ חח''ע ונוכיח ש־$\ord(a) = \ord(\phi(a))$. כבר הראנו ש־$\phi(a)^{n} = 1$ ועתה רק נותר להראות מינימליות. אם $m = \ord(\phi(a))$ אז $\phi(a)^{m} = 1$ ו־$m \le n$. נבחין ש־:
+			\[ \phi(a^{m}) = \phi(a)^{m} = 1 = \phi(a)^{n} = \phi(a^{n}) \]
+			ומחח''ע $a^{n} = a^{m}$, וידוע ש־$a^{n} = 1$ ומשום ש־$\ord a = n$ ב־$G$ אז $m \ge n$. סה''כ $m \le n \land m \ge n$ כלומר $m = n$ ואכן $n$ המינימלי בעבורו $\phi(a)^{n} = 1$, סה''כ $\ord a = \ord \phi(a)$ כנדרש. 
+		\end{proof}
+	\end{enumerate}
+	
+	\section{}
+	תהי $A$ חבורה אבלית. נראה שאוסף איברי הפיתול הוא תת־חבורה. 
+	
+	\begin{proof}
+		נוכיח: 
+		\begin{itemize}
+			\item \textbf{סגירות לכפל: }יהיו $a, b$ פיתול. לכן קיימים$m, n \in \N$  כך ש־$a^{m} = b^{n} = 1$. אז גם $ab^{nm} = a^{nm}b^{nm} = (a^{m})^{n}(a^{n})^{m} = 1^{n}1^{m} =1$ כלומר $ab$ פיתול. 
+			\item \textbf{סגירות להופכי: }אם $a$ פיתול, אז $a^{n} =1$ עבור $n$ כלשהו, ואז: 
+			\[ (a\op)^{n} = a^{-n} = (a^{n})\op = 1\op = 1 \]
+			לכן $a\op$ פיתול. 
+		\end{itemize}
+	\end{proof}
+	
+	\section{}
+	נתבונן ב־$b = \binom{0\ \ 1}{-1 \ -1}$ ו־$a = \binom{0 \ -1}{1\ \ \ 0}$ של $\gSL(2, \Z)$. 
+	\begin{enumerate}
+		\item נכפיל את $a, b$ בעצמן לחישוב $\ord(a), \ord(b)$: 
+		\[ a = \pms{0 & -1 \\ 1 & 0} \rrr{\cdot a} \pms{-1 & 0 \\ 0 & -1} \rrr{\cdot a} \pms{0 & 1 \\ -1 & 0} \rrr{\cdot a} \pms{1 & 0 \\ 0 & 1} = a^{4} = e \]
+		לכן $\ord(a) = 4$. באופן דומה:
+		\[ b = \pms{0 & 1 \\ -1 & -1} \rrr{\cdot b}\pms{-1 & -1 \\ 1 & 0} \rrr{\cdot b} \pms{1 & 0 \\ 0 & 1} = b^{3} = e \]
+		לכן $\ord(b) = 3$. 
+		\item נחשב את $\ord(ab)$. נבחין ש־$ab = \binom{1 \  1}{0 \ 1}$. באינדוקציה $(ab)^{n} = \binom{1 \  n}{0 \ 1}$: הבסיס שוויון, וצעד $\binom{1 \  n - 1}{0 \ \ 1\ \ }\binom{1 \  1}{0 \ 1} = \binom{1 \  n}{0 \ 1}$. לכן $\ord(ab) = \infty$, שכן $(ab)^{n} = I$ אמ''מ $1 < n = 0$. 
+	\end{enumerate}
+	
+	\section{}
+	תהי $G$ חבורה סופית עם $\sof{G} = p$ סדר ראשוני. 
+	\begin{enumerate}
+		\item נוכיח שלכל איבר לא טרוויאלי $a \neq 1$ מתקיים $\la a \ra = G$. \begin{proof}
+			נבחין ש־$\la a \ra$ ת''ח של $G$ ולכן $p = \ord a \cdot [G : H]$. לכן $\ord a = 1 \lor [G : H] = 1$ (כי $p$ ראשוני). אך $\la a \ra$ לא טרוויאלית שכן אחרת $a^{1} = 1$ והנחנו $a \neq 1$. סה''כ $\ord a \cdot [G : H] = \ord G = p$ כנדרש. 
+		\end{proof}
+		\item נוכיח ש־$G$ איזומורפית ל־$\Z/p\Z$. \begin{proof}
+			משום ש־$p \neq 1$ נוכל לבחור $a \neq 1$ כלשהו ב־$G$. נגדיר $\phi([k]) = a^{k}$ בעבור $[k] \in \Z/p\Z$ מחלקת שקילות. זה לא תלוי בנציגים שכן כל $z \in [k]$ מקיים $pz = k$, ואז $a^{k} = a^{pz} = a^{p}a^{z} = 1 a^{z} = a^{z}$ (כי $a^{p} = 1$ מפרמה הקטן). זה איזומורפיזם של חבורות, שכן זה בבירור על מהסעיף הקודם (כל איברי $G$ ניתנים ע''י כפולות של $a$ בעצמו במספרים מ־$0$ עד $p - 1$, לפי הגדרת החבורה הנוצרת ציקלית) וכן משמר את הפעולות: 
+			\[ \phi([k])\phi([m]) = a^{k}a^{m} = a^{k + m}  = \phi([k + m]) \]
+			וכן: 
+			\[ \phi([k]\op) = \phi([p - k]) = a^{p - k} = (a^{k})\op \]
+		\end{proof}
+	\end{enumerate}
+	
+	\section{}
+	תהי $\I$ חבורת הקוורטרניונים. 
+	\begin{enumerate}
+		\item נוכיח ש־$\I = \{\pm 1, \pm i, \pm j, \pm k\}\doc Q$. \begin{proof}
+			נכפיל כל אחד מאיברי $Q$ באחר כדי להראות שהם מותירים אותנו בתוך $Q$: 
+			\begin{align*}
+				ij = k && ji = -k && ki = j && ik = -j && jk = i && kj = -i && i^2 = j^2 = k^2 = -1
+			\end{align*}\vspace{-25pt}
+			\begin{align*}
+				1i = i && (-1)i = -i && 1j = j && (-1)j = -j && 1k = k && (-1)k = -k && 1^{2} = 1
+			\end{align*}
+			כנדרש. 
+		\end{proof}
+		\item נחשב את סדר איברי $\I$. 
+		\begin{itemize}
+			\item נבחין ש־$1 \cdot 1 = 1$ ולכן $\ord 1 = \{1\}$. 
+			\item בעבור $-1$ נבחין ש־$(-1)^{2} = 1$ ולכן $\ord(-1) = 2$
+			\item בעבור $p \in \{i, j, k\}$: 
+			\[ p \rrr{\cdot p} -1 \rrr{\cdot p} -p \rrr{\cdot p} 1 \rrr{\cdot p} p \]
+			לכן $\ord p = 4$. 
+			\item בעבור $-p \in \{-i, -j, -k\}$: 
+			\[ -p \rrr{\cdot (-p)} -1 \rrr{\cdot (-p)} p \rrr{\cdot (-p)} 1 \rrr{\cdot (-p)} -p \]
+			לכן $\ord (-p) = 4$. 
+			
+		\end{itemize}
+		\item נמצא את תתי־החבורות של $\I$. 
+		
+		ניקח $H \le \I$ כלשהי. נבחין שממשפט לגראנג': 
+		\[ 8 = \ord \I = \ord H \cdot [G : H] \]
+		לכן $\ord H \mid 8$, והמספרים שמחלקים את שמונה הם $\{1, 2, 4, 8\}$. סה''כ $\ord H = \{1, 2, 4, 8\}$. אין לי מושג למה זה עוזר לתרגיל – אני עכשיו עומד להוכיח ש־$H$ נוצרת ציקלית ע''י אחד מהאיברים לעיל, או שהיא $\I$ כולה, בלי להשתמש בכך ש־$\ord H$ חזקה של $2$. נניח בשלילה שקבוצת היוצרים המינימלית שלה כוללת שני איברים $\{p, \ml\}$ שונים, למרות ש־$H \neq \I$. אז: 
+		\begin{itemize}
+			\item משום ש־$\{-1, 1\} \in H$ לכל תת־חבורה (היחידה וההופכי ליחידה) אז אם $p = -1$ או $p = 1$ נקבל ש־$\la \ml, p \ra = \la \ml \ra$ נוצרת ציקלית. באופן דומה אם $\ml \in \{-1, 1\}$. 
+			\item משום ש־$-p$ ההופכי ל־$p$ בעבור $p \in \{i, j, k\}$, מספיק בה''כ לטפל במקרה בו $p, \ml \in \{i, j, k\}$. 
+			\item אם $p = \ml$ אז $\la p, \ml \ra = \la p, \ml \ra$ נוצרת ציקלית וסיימנו. 
+			\item סה''כ נותר לטפל במקרה בו $p \neq \ml \land p, \ml \in \{i, j, k\}$. אך משום ש־$ij = k, ki = j, jk = i$ נבחין שאם בתנאים אלו $p, \ml \in H$ אז גם $\{i, j, k\} \subset H$ ולכן גם ההופכיים $\{-i, -j, -k\} \subset H$ מסגירות להופכי. כבר הסברנו ש־$1, -1 \in H$ ולכן סה''כ במקרה זה $H= \I$ ת''ח טרוויאלית. 
+		\end{itemize}
+		סה''כ או ש־$H$ נוצרת ציקלית, או ש־$H = \I$. את תתי־החבורות הציקליות מצאנו בסעיף (ב), ואת $\I$ מצאנו בסעיף (א). 
+	\end{enumerate}
+	
+	
+	\ndoc
+\end{document}

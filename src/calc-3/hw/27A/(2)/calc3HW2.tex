@@ -1,0 +1,141 @@
+\documentclass[]{../../../../../tex/classes/homework}
+\usepackage{../../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../../tex/packages/theoremsSupport}
+
+
+\newcommand\diam{\mathrm{diam}}
+\author{שחר פרץ}
+\title{חדו''א 3 $\sim$ תרגיל בית 2}
+\begin{document}
+	\maketitle
+	\section{}
+	\begin{enumerate}[(A)]
+		\item יהי $(X, d)$ מרחב מטרי. נוכיח שהוא קומפקטי אמ''מ לכל סדרת קבוצות סגורות ולא ריקות $K_j$ מקוננות מתקיים $\bigcap K_j \neq \vn$. 
+		
+		\begin{proof}
+			\begin{itemize}
+				\item[$\implies$]אם $X$ מטרי אז לכל כיסוי פתוח קיים תת־כיסוי סופי. נבחין ש־$U_j \cod X \setminus K_j$ סדרת קבוצות פתוחות. משום ש־$K_{j + 1} \subset K_j$ אז $U_{j + 1} \supset U_j$ סדרה עולה של קבוצות. אם בשלילה $\bigcap K_j = \vn$ אז $\bigcup U_j = X$, ומקומפקטיות קיים תת־כיסוי פתוח $U_1 \dots U_n$ כך ש־$\bigcup U_i = X$. אך $U_1 \dots U_{n - 1} \subset U_n$ כלומר $U_n = \bigcup U_n = X$ וזו סתירה לכך ש־$K_n$ לא ריקה. 
+				\item[$\impliedby$]אם כל סדרת יורדת של קבוצות סגורות לא־ריקות בעלת חיתוך לא־ריק, נראה ש־$X$ קומפקטי. לשם כך נוכיח שהוא קומפקטי סדרתית, כלומר לכל סדרה $x_n$ יש ת''ס מתכנסת. נתבונן ב־$F_n = \Cl\{x_i\}_{i = n}^{\infty}$. קל לראות שזו סדרה מקוננת, והיא סגורה מהיותה סגור של קבוצה אחרת. לכן קיים חיתוך לא ריק $x \in \bigcap F_n$. נראה ש־$x$ ג''ח של $x_n$. אכן, לכל $N \in \N$ מתקיים $x \in F_N$ כלומר $x$ במרחק $\eg$ מ־$x_n$ כלשהו כך ש־$n \ge N$. פורמלית $\forall \eg > 0.\,\forall N\in \N.\,\exists n \ge N \co d(x_n, x) < \eg$, ומהגדרה $x$ ג''ח של $x_n$. לכן ישנה ת''ס מתכנסת כנדרש. 
+			\end{itemize}\envendproof
+		\end{proof}
+		\item יהי $(X, d)$ מרחב מטרי קומפקטי וסדרת קבוצות סגורות מקוננות יורדת לא ריקות $K_j$. נניח בנוסף ש־$\diam K_j \to 0$. נראה שקיים $x$ כך ש־$\bigcap K_j = \{x\}$. \begin{proof}
+			מהיות $X$ קומפקטי, החיתוך לא ריק (קיום). עתה נוכיח את יחידות האיבר $x \in \bigcap K_j$. אם בשלילה קיים $x \neq y \in \bigcap K_j$, אז $y, x \in K_j$ לכל $j$, ולכן $\diam(K_j) \ge d(y, x)$ מהגדרה. נסיק ש־$\diam(K_j)$ הוא bounded away from zero ע''י $d(x, y)$ וזו סתירה. סה''כ קיים ויחיד איבר ב־$\bigcap K_j$ ולכן סינגילטון. 
+		\end{proof}
+	\end{enumerate}
+	
+	\section{}
+	תהא $G \subset\R^{n}$ פתוחה ו־$K \subset G$ קומפקטית. נראה קיום $r > 0$ כך ש־$\forall x \in K \co B(x, r) \subset G$. \begin{proof}
+		
+		נבחין ש־$K$ סגורה וחסומה מהיינה־בורל. נוכיח ש־$r = d(K,  G^{c}) > 0$. נניח בשלילה אחרת, ומשום ש־$G$ פתוחה אז $G^{c}$ סגורה, ומשום שבשלילה $d(K, G^{c}) = 0$ ושתיהן סגורות בהכרח $K \cap G^{c} \neq 0$, וזו סתירה לכך ש־$K \subset G^{c}$. דהיינו ישנו $r > 0$ כך ש־$d(K, G^{c}) > r$. יהי $x \in K$. אז כל $y \in B(x, \frac{r}{2})$ מקיים $B(x, y) \le \frac{r}{2}$ ומשום ש־$x \in K$ אז $y \notin G^{c}$ דהיינו $y \in C$ ו־$B(x, \frac{r}{2}) \subset G$ כנדרש. 
+%		לכל $x \in K$ קיים $r_x$ כך ש־$B(x, r_x) \subset G$, שכן $x \in G$ פתוחה. עתה נתבונן בכדורים הפתוחים $B(x, r_x)$ ונבחין שהם כיסוי פתוח של $K$ שכן לכל $x \in K$ ישנו כדור פתוח שהוא נמצא בו (ספציפית, $x \in B(x, r_x)$). מקומפקטיות $K$ קיים כיסוי סופי של $x_1 \dots x_n \in K$ כך ש־$B(x_i, r_{x_i})$ כיסוי פתוח של $K$. נסמן $r = \min\{r_{x_1} \dots r_{x_n}\}$ מוגדר היטב וחיובי על קבוצה סופית של מספרים חיוביים, ונטען שהוא מתאים. 
+	\end{proof}
+	
+	\section{}
+	יהיו $A, B \subset \R^{n}$ קומפקטיות זרות ולא ריקות. נוכיח ש־$d(A, B) > 0$. 
+	\begin{proof}
+		נניח בשלילה ש־$d(A, B) = 0$. מהגדרת האינפימום לכל $\eg$ קיים $b \in B$ כך ש־$d(b, A) < \eg$. לכן קיימת סדרה $b_n \in B$ כך ש־$d(b_n, A) < \frac{1}{n}$. מ־BW, קיימת ת''ס מתכנסת $b_{n_k} \to b$, ו־$b \in B$ מקומפקטיות סדרתית. אך $d(b, A) < \frac{1}{n}$ לכל $n \in \N$ ולכן $d(b, A) = 0$, ו־$b \in A$ מהיות המטריקה לא־מנוונת. זו סתירה לזרות, כנדרש. 
+	\end{proof}
+	
+	\section{}
+	נפתור את הסעיפים הבאים: 
+	\begin{enumerate}[(A)]
+		\item תהי $\snorm \co \R^{n} \to [0, \infty]$ נורמה כלשהי. נוודא שכדור היחידה הסגור $K_0$ מקיים תכונות מסוימות. 
+		\begin{proof}
+			\begin{enumerate}[i.]
+				\item קומפקטיות: הוא חסום בבירור ע''י $B(0_{\R^{n}}, 2)$, וסגור כי אם $d(x_n, 0) \le 1$ אז $x_n \to x$ כך ש־$d(x, 0) \le 1$ כלומר $x \in K_0$. כלומר הוא סגור וחסום ומהיינה בורל סיימנו. 
+				\item הוא קמור, כי בהינתן $x, y \in K_0$ מתקיים לכל $y \in [0, 1]$: 
+				\[ \norm{(1 - t)x + ty} \le \norm{(1 - t)x} + \norm{ty} = \sof{1 - t}\norm{x} + \sof{t}\norm{y} \le 1 - t + t = 1 \]
+				כאשר הא''ש האחרון נכון כי $\norm x, \norm y \le 1$ מהיות $x, y \in K_0$, וכי כי $\sof{1 -t} = 1-t$ ו־$\sof{t} = t$ עבור $t \in [0, 1]$. 
+				\item $K_0$ סימטרית: כי אם $\norm{x} \le 1$ אז $\norm{-x} = \sof{-1}\norm{x} = \norm x \le 1$. 
+				\item $K_0$ מכילה כדור פתוח ביחס לנורמה האוקלידית $\snorm_E$, כי הוכחנו בהרצאה (בחדו''א 2א) שכל הנורמות שקולות. 
+			\end{enumerate}
+		\end{proof}
+%		\item בהינתן קבוצה $K_1$ המקיימת את הנכונות הנ''ל, נראה שקיימת ויחידה נורמה על $\R^{n}$ כך ש־$K_1$ כדור היחידה הסגור בנורמה הזו. 
+%		\begin{proof}
+%			נסמן את הנורמה שאנחנו מחפשים ב־$\snorm$. נגדיר אותה באופן הבא: 
+%			\[ \norm{x} =  \]
+%%			TODO
+%		\end{proof}
+	\end{enumerate}
+	
+	\section{}
+	נגדיר $f \co (0, \infty)^{2} \to \R$ ע''י: 
+	\[ f(x, y) = y\sin \frac{1}{x} \]
+	נבדוק אם קיום הגבולות הבאים: 
+	\begin{enumerate}[(A)]
+		\item נתבונן בגבול $\lim_{(x, y) \to (0^{+}, 0^{+})}f(x, y)$. גבול בטופולוגיית המכפלה תנאי הכרחי הוא קיום הגבולות של ההיטלים, בפרט $\lim_{x \to 0^{+}}(\pi_1 \circ f)(x, y)$. אך $\pi_1 \circ f = \sin \frac{1}{x}$ שאינו מתכנס. 
+		\item נבחין שהגבול $\lim_{y \to 0^{+}}f(x, y) = 0 \sin\frac{1}{x} = 0$, ולכן $\lim_{x \to 0^{+}}\lim_{y \to 0^{+}}f(x, y) = \lim_{x \to 0^{+}}0 = 0$. 
+		\item נבחין שהגבול $\lim_{x \to 0^{+}}f(x, y)$ (גבול של פונקציות) אינו מתכנס בעבור $y = 1$ ולכן גם $\lim_{y \to 0^{+}}\lim_{x \to 0^{+}}f(x, y)$ לא מתכנס. 
+	\end{enumerate}
+	\stepcounter{section}
+%	\section{}
+%	תהא $f \co \R^{2}\setminus \{(0, 0)\} \to \R$ פונקציה ויהי $L \in \R$. נוכיח ש־: 
+%	\[ \lim_{(x, y) \to (0, 0)} f(x, y) = L \iff \lim_{r \to 0^{+}}\sup_{\theta \in \R}\sof{f(r \cos \theta, r \sin \theta) - L} = 0 \]
+%	\begin{proof}
+%		מקריטריון היינה: 
+%		\begin{align*}
+%			\lim_{(x, y) \to (0, 0)} f(x, y) = L &\iff \forall 0 \neq (x_n, y_n) \to 0 \co \lim_{n \to \infty}d\cl{f(x_n, y_n)-L} = 0
+%		\end{align*}
+%		
+%		\begin{enumerate}
+%			\item אם $\lim_{(x, y) \to (0, 0)} = L$, נסמן $\theta_r \cod \sup_{\theta \in \R}d\cl{f(r \cos \theta, r \sin \theta) - L}$. בעבור $\R \ni r_n \to 0$ נבחין שהסדרה $(r\cos \theta_{r_n}, r_n\sin\theta r_n) = p_n$ מתכנסת שכן $d\cl{p_n} \le r_n$. לכן משקילות לעיל גם $d(f(p_n) - L) \to 0$ מתכנס, וסה''כ מהגדרת הגבול והגדרת $p_n, \theta_r$ קיבלנו ש־: 
+%			\[ \forall r_n \to 0 \co  \]
+%		\end{enumerate}
+%	\end{proof}
+%	
+	\section{}
+	נחקור רציפות של הפונקציות הבאות: 
+	\begin{enumerate}[(A)]
+		\item נתבונן ב־: 
+		\[ f(x, y) = \begin{cases}
+			\frac{xy}{\sqrt{x^{2} + y^{2}}} & (x, y) \neq (0, 0 ) \\
+			0 & \other
+		\end{cases} \]
+		בעבור $(x, y) \neq (0, 0)$, היא הרכבה של פונקציות רציפות ולכן רציפה. בעבור $(x, y) = (0, 0)$ היא איננה רציפה, שכן אם בשלילה היא רציפה אז כל הגבולות בכל כיוון מתכנסים לאותו הערך, בפרט הגבול בכיוון $v = (1, 1)$, למרות ש־: 
+		\[ \lim_{t \to 0}f(vt) = \lim_{t \to 0}\frac{t^{2}}{2t^{2}} = \frac{1}{2} \]
+		ו־$\frac{1}{2} \neq 0$. 
+		\item בעבור: 
+		\[ f(x, y) = \begin{cases}
+			\frac{ax + by}{\sqrt{x^{2} + y^{2}}} & (x, y) \neq (0, 0) \\
+			0 & (x, y) = (0, 0)
+		\end{cases} \]
+		נטען שהיא איננה רציפה ב־$0, 0$. 
+		\begin{itemize}
+			\item נניח $a, b \neq 0$, בה''כ $b \neq 0$. אז אכן בעבור $v = (0, 1)$: 
+			\[ \lim_{t \to 0^{+}}f(tv) = \lim_{t \to 0^{+}}\frac{a \cdot 0 + b \cdot t}{\sqrt{0^{2} + t^{2}}} = \lim_{t \to 0^{+}}\frac{a \cdot \cancel{t}}{\cancel{\sqrt{t^{2}}}} = b \neq 0 \]
+			וסיימנו. 
+			\item אם $a, b = 0$, אז נקבל את הפונקציה $\frac{1}{\sqrt{x^{2} + y^{2}}}$, אך הגבול בכיוון $(1, 0)$ הוא מהצורה $\frac{1}{\sqrt{x^{2}}} = \frac{1}{x} \to \infty \neq 0$. 
+		\end{itemize}
+	\end{enumerate}
+	
+	\section{}
+	יהי $n \ge 2$ ותהי $f \co \R^{n} \setminus \{(0, 0)\}$ רציפה. נניח כי קיימות סדרות $v_k, u_k \in\R^{n}$ כך ש־$u_k, v_k \to 0 \in \R$ ו־$f(u_k) \to a, f(v_k) \to b$ ונניח $a < b$. נוכיח כי לכל $c \in (a, b)$ קיימת סדרה $w_k \in \R^{n}$ כך ש־$f(w_k) \to c$, ונבדוק את נכונות הטענה בעבור $n = 1$. 
+	
+	\begin{proof}
+		לכל $k \in \N$ נוכל להגדיר פונקציה $f_k \co [0, 1] \to \R^{n} \setminus \{(0, 0)\}$ רציפה כך ש־$f_k(0) = u_k \land f_k(1) = v_k$, זאת כי $\R^{n} \setminus \{(0, 0)\}$ קשיר פוליגונלית (כי $n \ge 2$). עתה, נבחין ש־: 
+		\begin{align*}
+			f \circ f_k \co [0, 1] \to \R && (f \circ f_k)(0) = f(f_k(0)) = f(u_k) \doc a_k && (f \circ f_k)(1) = f(f_k(1)) = f(v_k) \doc b_k
+		\end{align*}
+		פונקציה רציפה שכן היא הרכבה של רציפות. בקטע $[a_k, b_k]$, אם $c \in [a_k, b_k]$ נבחר $c_k = c$, אחרת נבחר את הקצה שהכי קרוב ל־$c$ (או $a_k$ או $b_k$). מערך הביניים ישנה $p$ כך ש־$(f \circ f_k)(p) = c_k$. נסמן $w_k= f_k(p)$ (הגדרת סדרה זו נעזרת ב־AoC). 
+		
+		נותר רק להראות של־$f(w_k) = c_k$ יש ת''ס שמתכנסת ל־$c$. משום ש־$f(u_k) \to a$ ו־$f(v_k) \to b$, לכל $n \in \N$, ישנו $K_n$ כך ש־$\sof{f(u_k) - a} \le \frac{1}{n}$ ו־$\sof{f(v_k) - b} \le \frac{1}{n}$ לכל $k \ge K_n$. לכן גם לכל $k \ge K_n$, מהגדרת $c_k$, בהכרח $\sof{c_k - c} \le \frac{1}{n}$ (שכן או ש־$c_k = c$, או ש־$c_k$ יהיה אחד מהקצוות $a_k, b_k$, וכן ידוע $c \in (a, b)$, וביחד עם א''ש המשולש סיימנו). לכן:
+		\[ \sof{f(w_{K_n}) - c} = \sof{c_{K_n} - c} \le \frac{1}{n} \toinf 0  \]
+		דהיינו $f(w_{K_n}) \to c$ ת''ס מתכנסת. סה''כ $w_{K_n}$ סדרה המקיימת את הנדרש. 
+	\end{proof}
+	
+	אשר ל־$n = 1$, נבחין שהנחנו ש־$\R \setminus \{(0, 0)\}$ קשירה פוליגונלית, מה שלא מתקיים ב־$n = 1$. נפריך מקרה זה. 
+	\begin{proof}
+		נתבונן בפונקציה הבאה: 
+		\begin{align*}
+			f \co \R^{1} \setminus \{(0, 0)\}\to \R && f(x) = \begin{cases}
+				a \cod 1 & x < 0 \\
+				b \cod -1 & x > 0
+			\end{cases}
+		\end{align*}
+		נבחין ש־$v_n = \frac{1}{n}$ ו־$u_k = -\frac{1}{n}$ מקיימת את הנדרש, אך הגבול מצד ימין הוא $a$ והגבול מצד ימין הוא $b$, דהיינו כל סדרה מתכנסת $w_k \to 0$ בהכרח מקיימת או $f(w_k) \to a \lor f(w_k) \to b$, לכן אף $w_k$ לא מקיימת את הנדרש ל־$c = 0 \in (-1, 1)$. 
+	\end{proof}
+	
+	
+	\ndoc
+\end{document}

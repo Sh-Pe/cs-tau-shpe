@@ -1,0 +1,90 @@
+\documentclass[]{../../../../../tex/classes/homework}
+\usepackage{../../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../../tex/packages/theoremsSupport}
+
+\newcommand\I{{\mathrm{Q}_8}}
+\DeclareMathOperator{\Aff}{Aff}
+
+\author{שחר פרץ}
+\title{תורת החבורות $\sim$ \textit{תרגיל בית 4}}
+\begin{document}
+	\maketitle
+	
+	\section{}
+	תהי חבורה $G$ ופונקציה $\phi \co G \to G$. נראה ש־$\phi$ אוטומורפיזם, אבל לא אינראוטומורפיזם. 
+	\begin{enumerate}[(A)]
+		\item נתבונן ב־$\phi(x) = -x , G = \Z$. קל לראות ש־$\phi$ אוטומורפיזם שכן: 
+		\[ \phi(x + y) = -(x + y) = -x -y = \phi(x) + \phi(y) \quad\quad \phi(-x)= -(-x) = -\phi(x) \]
+		אך נבחין שזהו לא אינראוטומורפיזם, שכן $\Z$ אבלית ולכן האינראוטומורפיזמים כולם הם רק הזהות, ו־$\phi$ לא הזהות. 
+		\item נתבונן ב־$\phi(g) = (g\op)^{T}$, $G = \gGL_2(\R)$. נבחין ש־$\phi$ אוטומורפיזם כי הראנו שהפיכת מטריצה ו־transpose של מטריצה הם הומומורפיזמים, וחבורת האוטומורפיזמים סגורה להרכבה. אך הוא לא פנימי, שכן אחרת קיימת $P$ כך שלכל $A \in \gGL_2(\R)$: 
+		\[ PAP\op = \phi(A) = (A\op)^{T}  \]
+		ואז, בעבור $A = 2I$ נקבל: 
+		\[ \frac{1}{\det(A)} = \det(A\op) = \det((A\op)^{T}) = \det(PAP\op) = \det\cancel{(P P\op)}\det(A) \]
+		כלומר $2= \frac{1}{2}$ וזו סתירה. 
+	\end{enumerate}
+	
+	\section{}
+	תהי $G$ חבורה. נניח $S$ ת''ק המקיימת $gSg\op = S$ לכל $g \in G$. נראה ש־$\la S \ra $ ת''ח נורמלית. 
+	\begin{proof}
+		היותה ת''ח ברור. נותר להוכיח נורמליות. יהי $s \in S$, נבחין שניתן לבטאו ככפל של איברי $S$ עם מקדמים, נאמר $e_1 \dots e_n$, בעבור $s_1 \dots s_n \in S$ כלשהם. 
+		נבחין ש־$gs^{e_i}g\op \in \la S \ra$, כי: 
+		\[ gs^{e_i}g\op = gs^{e_i - 1}\cancel{g\op g} s g\op = \cdots = gs\cancel{g\op g}s\cancel{g\op} \cdots \cancel{g}sg\op = \prod_{i = 1}^{e_i}\underbrace{gsg\op}_{\in S} \]
+		כלומר $gs^{e_i}g\op$ הוא מכפלת איברים ב־$S \subset \la S \ra$. ואז: 
+		\[ gsg\op = g\cl{\prod_{i = 1}^{n}s^{e_i}}g\op = \prod_{i = 1}^{n} gs^{e_i}g\op \in \la S\ra \]
+		כי $gsg\op$ הוא מכפלת איברים מ־$\la S \ra$ הסגורה לכפל. סה''כ $gSg\op \subset S$ ולכן $S$ נורמלית כנדרש. 
+	\end{proof}
+	
+	\section{}
+	תהי $G$ חבורה, $H$ ת''ח ו־$N$ ת''ח נורמלית. נוכיח ש־$HN = NH$ ונסיק ש־$HN$ ת''ח. 
+	\begin{proof}
+		משום ש־$N$ נורמלית, לכל $g \in G$ ובפרט לכל $h \in H$ מתקיים $hNh\op = N$. לכן $HNH\op = N$, דהיינו $HN = NH$. נפנה להראות ש־$HN$ ת''ח: אכן לכל $g_1, g_2 \in HN$, ניתן לבטאם כ־$g_i = h_in_i$ (כאשר $h_i \in H, n_i \in N$), ואז: 
+		\[ g_1g_2 = h_1\underbrace{n_1h_2}_{\mathclap{\in NH = HN}}n_2 \in H \cdot HN \cdot N = (H^{2})(N^{2}) \subset HN \]
+		כאשר השוויון האחרון נובע כי לכל חבורה (או ת''ח) $K$ מתקיים $K^{2} \subset K$ מסגירות לכפל. באופן דומה $g_1\op \in HN$ כי $g_1\op = (n_1h_1)\op = h_1\op n_1\op \in HN = NH$ (כי $H, N$ סגורות להופכי). 
+	\end{proof}
+	
+	\section{}
+	תהי $G$ חבורה. נסמן את מרכזה ב־$\zc(G)$. 
+	\begin{enumerate}
+		\item נוכיח ש־$\zc(G)\strio G$. \begin{proof}
+			לכל $g \in G$ ולכל $z \in \zc(G)$ מתקיים $gz = zg$ ולכן $gzg\op = z$. בפרט $gZg\op = Z$ כלומר $\zc(G) \strio G$ כנדרש. 
+		\end{proof}
+		\item נוכיח ש־$G/Z \cong \Inn(G)$. \begin{proof}
+			נתבונן במורפיזם $f \co G \to \Inn(G)$ המוגדר ע''י $f(g) = \phi_g$ כאשר $\phi_g(x) = gxg\op$. נבחין שגרעינו הוא $\zc(G)$, שכן $f(g) = 0$ אמ''מ $\phi_g = \mathrm{Id}$ אמ''מ לכל $x \in G$ מתקיים $gxg\op = x$ אמ''מ $gx = xg$ אמ''מ $g \in \zc(G)$ כנדרש. משום ש־$\ker f = \zc(G)$ ו־$\Img f = \Inn(G)$ (הוא בבירור על), ממשפט האיזומורפיזמים הראשון $G/\zc(G) \cong \Inn(G)$. 
+		\end{proof}
+		\item נניח ש־$G/Z$ ציקלית, ונוכיח ש־$G$ אבלית. \begin{proof}
+			יהיו $g, h \in G$. צ''ל $gh= hg$. נבחין שמשום ש־$G/\zc(G)$ ציקלית, אז גם $\Inn(G)$ ציקלית מהמשפט הקודם, כלומר קיים מורפיזם $\phi_g$ כך שלכל $h \in G$ מתקיים $\phi_h = (\phi_g)^{n}$ עבור $n \in \N$ כלשהו. דהיינו לכל $x \in G$
+			\[ hxh\op = \phi_h(x) = (\phi_g(x))^{n} = \prod_{i = 1}^{n}gxg\op = gx\cancel{g\op \cdot g}x\cancel{g\op} \cdots \cancel{g}xg\op = gxg\op = \phi_g(x) \]
+			סה''כ $\forall x \in G \co \phi_g(x) = \phi_h(x)$ דהיינו $\Inn(G) = \{\phi_e\}$ טרוויאלית. אזי $G/\zc(G) \cong \Inn(G) \cong \{1\} = G/G$, אזי $G \cong \zc(G)$ ובגלל ש־$\zc(G) \subset G$ אז $\zc(G) = G$. מהגדרת המרכז $G$ אבלית. 
+		\end{proof}
+	\end{enumerate}
+	
+	\section{}
+	נמצא את הת''ח הנורמליות של $\I$. 
+	
+	\textbf{תשובה. }לשם כך, נתבונן בתתי־החבורות שמצאנו בתרגיל בית קודם. החבורות $\{1\}, \{1, -1\}$ בבירור נורמליות שכן הן במרכז הקבוצה. כל שאר החבורות מגודל 4 אינן נורמליות, כי הן ציקליות שנוצרות ע''י $p \in \{i, j, k\}$ או $-p$, ולכן כפל ב־$\I \supset \{i, j, k\}\ni p' \neq p$ יוציא אותנו מחוץ לחבורה. סה''כ רק $\I, \{-1, 1\}, \{1\}$ ת''ח נורמליות. 
+	
+	\section{}
+	נתבונן בחבורה $\Aff(\R^{n})$. 
+	\begin{enumerate}[(A)]
+		\item נראה ש־$\Aff(\R^{n})$ היא חבורה. \begin{proof}
+			נתבונן ב־$T_{A_1, b_1}, T_{A_2, b_2} \in \Aff(\R^{n})$. נבחין ש־: 
+			\[ T_{A_1, b_1} \circ T_{A_2, b_2} = (A_1(A_2x + b_2) + b_1) = \underbrace{A_1A_2}_{\cod A_3}x + \underbrace{A_2b_2 + b_1}_{\cod b_3} = A_3x + b_3 \in \Aff(\R^{n}) \]
+			ולגבי הופכי: 
+			\[ T_{A_1, b_1} \circ \underbrace{(A_1\op - A_1\op b_1)}_{\in \Aff(\R^{n})} = (A_1(A_1\op x - A_1\op b_1) + b_1) = \cancel{A_1A_1\op} x - \cancel{A_1A_1\op} b_1 + b_1 = x \cancel{- b_1 + b_1} = x \]
+		\end{proof}
+		\item נסמן $L \cod \{T_{A, 0} \mid A \in \gGL_n(\R)\}, \ V = \{T_{1, b} \mid b \in \R^{n}\}$. נוכיח $L \le \Aff(\R^{n}) \land V \strio \Aff(\R^{n})$. \begin{proof}
+			אשר ל־$L$, נבחין ש־$T_{A_1, 0} \mapsto A_1$ איזומורפיזם $L \to \gGL_n(\R)$ ולכן $L \cong \gGL_n(\R)$ חבורה. באשר ל־$V$, בבירור $T_{1, b}\mapsto \R^{n}$ (חבורת החיבור של המ''ו) איזומורפיזם $V \to \R^{n}$ (שכן הרכבת $T_{1, b} \circ T_{1, c} = T_{1, b +c}$) ולכן חבורה. נותר להראות נורמליות: לכל $T_{A, b} \in \Aff(\R^{n}), T_{1, \tl b} \in V$ מתקיים: 
+			\[ T_{A, b} \circ T_{1, \tl b} \circ \underbrace{(T_{A, b})\op}_{\mathclap{T_{A\op, -A\op b}}} = A(1(A\op x - A\op b) + \tl b) + b = AA\op x - AA\op b + A \tl b + b = Ix + A \tl b \in V \]
+			ובעבור $g = T_{A, b}$ הראנו ש־$gVg\op \subset V$ וסיימנו. 
+		\end{proof}
+		\item נניח $m \ge 2$. נסמן $V_m =\{T_{1, b} \mid b_1 = \cdots = b_{n - 1} = 0\}$. נוכיח ש־$V_n \strio V$ אבל $V_m \not\strio \Aff(\R^{n})$. \begin{proof}
+			זו בבירור חבורה כי $V_m \cong \R^{n - m + 1}$. היא איננה נורמלית ביחס ל־$\Aff(\R^{n})$ כי הראנו שבעבור $T_{A, b} \in \Aff(\R^{n})$, מתקיים ש־$T_{A, b} \circ T_{1, \tl b} \circ T_{A, b}\op = x + A \tl b$ ולכן עבור: 
+			\[ A = \pms{ & & 1 \\ & \iddots &  \\ 1} \]
+			נקבל ש־$T_{1, b} \circ T_{A, b} \notin V_m$ לכל $m \ge 2$. אך מתקיים $V_m \trio B$ כי בעבור $T_{1,b } \in V, T_{1, \tl b} \in V_m$ בהכרח 
+			$T_{1, \tl b} \circ T_{1, b} \circ T_{1, \tl b}\op = x+ I \tl b = T_{1, \tl b}$ כלומר הצמדה באיברי $V$ לא משנה את אברי $V_m$. 
+		\end{proof}
+	\end{enumerate}
+	
+	\ndoc
+\end{document}

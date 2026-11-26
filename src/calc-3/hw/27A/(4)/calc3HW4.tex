@@ -1,0 +1,92 @@
+\documentclass[]{../../../../../tex/classes/homework}
+\usepackage{../../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../../tex/packages/theoremsSupport}
+
+
+\newcommand\diam{\mathrm{diam}}
+\newcommand\Df  {\mathrm{D}_f}
+\newcommand\DD  {\mathrm{D}}
+\newcommand\Dfx {\mathrm{D}_{f(x)}}
+
+\author{שחר פרץ}
+\title{חדו''א 3 $\sim$ תרגיל בית 4}
+\begin{document}
+	\maketitle
+	\section{}
+	נגדיר $f \co \R^{3} \to \R$ ע''י: 
+	\[ f(x, y, z) = \begin{cases}
+		x^{2}y^{2}z^{2}\sin\cl{\frac{1}{xyz}} & xyz \neq 0 \\
+		0 & \other
+	\end{cases} \]
+	בכל הנקודות שהיא דיפרנציאבילית, נמצא את הדיפרנציאל. 
+	
+	\section{}
+	\section{}
+	תהיינה $\cg \co \R \to \R^{n}$ שתי מסילות גזירות. נוכיח ש־: 
+	\[ \frac{\dd}{\dt }\la \cg(t), \eta(t) \ra = \la\cg'(t), \eta(t)\ra + \la \cg(t), \eta'(t)\ra \]
+	\begin{proof}
+		נגדיר $p(t) = \cg(t)^{T}\eta(t)$ המכפלה הפנימית בינהן. ואז: 
+		\begin{align*}
+			p(t + h) - p(t) &= \la \cg(t + h), \eta(t + h) \ra - \la \cg(t), \eta(t) \ra \\
+			&= \la \cg(t + h),\  \eta(t + h) \ra  - \la \cg(t + h),\  \eta(t)\ra - \la\cg(t), \ \eta(t + h) \ra + \la \cg(t + h),\  \eta(t)\ra \\
+			&= \la\cg(t + h) , \ \eta(t + h) - \eta(t) \ra + \la \cg(t + h) - \cg(g),\  \eta(t) \ra
+		\end{align*}
+		לכן, מהגדרת הגבול: 
+		\[ \begin{WithArrows}
+			\frac{\dd}{\dt } \la \cg(t), \eta(t) \ra &= \frac{\dd}{\dt }p(t) = \limh \frac{p(t + h) - p(t)}{p} = \lim_{h \to 0} \frac{\la\cg(t + h) , \ \eta(t + h) - \eta(t) \ra + \la \cg(t + h) - \cg(g),\  \eta(t) \ra}{h} \Arrow[down]{הגדרת מכפלה פנימית} \\
+			&= \cl{\limh \cg(t + s)}^{T}\cl{\limh \frac{\eta(t + h) - \eta(t)}{h}} + ^{T}\cl{\limh \frac{\cg(t + h) - \cg(t)}{h}}\cl{\limh \eta(t + h)} \Arrow[down]{הגדרת נגזרת מ־$\R$} \\
+			&= \cg(t)^{T}\eta'(t) + \cg'(t)\eta(t) = \la \cg(t), \ \eta'(t) \ra + \la \cg'(t), \ \eta(t) \ra
+		\end{WithArrows} \]
+		ולכן: 
+		\begin{align*}
+			\norm{\cg(t)} \ \mathrm{const.} &\iff \la \cg(t), \cg(t) \ra = \la \cg(t), \ \cg'(t) \ra + \la \cg'(t), \ \cg(t) \ra = 0 \iff 0 = 2 \la \cg(t), \ \cg'(t) \ra \\
+			&\iff \la \cg(t), \ \cg'(t) \ra = 0 \iff \cg(t) \perp \cg'(t)
+		\end{align*}
+		כנדרש. 
+	\end{proof}
+	
+	\section{}
+	תהי $f \co \R^{n} \to \R^{m}$ דיפרנציאבילית. נניח $W$ תמ''ו לינארי $f$־שמור. נוכיח שהוא גם $\Dfx$־שמור. 
+	\begin{proof}
+		אם בשלילה זה לא המצב, אז קיימים $x, y \in \R^{n}$ כך ש־$\Dfx(y) \notin W$. בפרט נוכל לקחת $w_1 \dots \to w_n$ כך ש־$\Dfx(w_n) \to \Dfx(y)$ (שכן $\Dfx$ לינארית ולכן כל ה־Span של $\Dfx(y)$ נמצא בתמונת $\Dfx$, ובפרט $ $)
+	\end{proof}
+	
+	\section{}
+	תהי $L \co \R^{n} \to \R^{m}$ לינארית. נוכיח ש־$L$ דיפנרציאבילית ברציפות ונמצא את הדיפרנציאל של $L$. \begin{proof}
+		קל לראות ש־$\DD_{L(x_0)} = L$ כי: 
+		\[ \lim_{\mathclap{x \to x_0}}\frac{\norm{L(x) - L(x_0) - L(x - x_0)}}{\norm{x - x_0}} = \lim_{\mathclap{x \to x_0}}\frac{\norm{L(x) - L(x_0) - L(x) + L(x_0)}}{\norm{x - x_0}} = \lim_{\mathclap{x \to x_0}} \frac{0}{\norm{x - x_0}}  = 0\]
+		כלומר $\lim_{x \to x_0} \frac{{L(x) - L(x_0)}}{\norm{x - x_0}} = L$ כנדרש מהגדרת הדיפרנציאל. הפונקציה $x \mapsto \DD_{L(x)} = L$ קבועה ולכן רציפה כפונקציה $\R^{n} \to \R^{n \times m}$, וסיימנו. 
+	\end{proof}
+	
+	\section{}
+	תהי $f \co \R^{n} \to \R$ סקלרית ו־$G \co \R^{n} \to \R^{m}$ שתיהן דיפרנציאביליות, ונגדיר $H(x) = f(x)G(x)$. נוכיח ש־$H$ דיפרנציאבילית. 
+	
+	\begin{proof}
+		נבחין ש־: 
+		\[ \Dfx \DD_{G(x)} = \lim_{x \to x_0} \frac{\cl{f(x) - f(x_0)}(G(x) - G(x_0))}{\norm{x -x_0}} = \lim_{x \to x_0} \frac{f(x)G(x) + f(x_0)G(x_0) - f(x)G(x_0) - f(x_0)G(x)}{\norm{x - x_0}} \]
+		נתבונן בשבר: 
+		\[ \frac{f(x_0)G(x_0) - f(x)G(x) - \Dfx \DD_{G(x)}}{\norm{x_0 - x}} = \frac{f(x_0)G(x_0) - f(x)G(x) - \cl{\lim \frac{\cl{f(x_0) - f(x)}(G(x_0) - g(x))}{\norm{x- x_0}}}}{\norm{x_0 - x}} \]
+	\end{proof}
+	
+	\section{}
+	נגדיר $f(A) = A\op$ כהעתקה ב־$\gGL_n(\R)$. 
+	\begin{enumerate}[(A)]
+		\item נוכיח ש־$\DD_{f(I)}(A) = -A$ לכל $A$ במרחב הלינארי כולו. \begin{proof}
+			ראשית נוכיח: 
+			\[ \lim_{\eg \to 0}\frac{(I + \eg A)\op - I + \eg A}{\eg} = 0 \]
+			נוכיח התכנסות במובן הנורמה האופרטורית. נבחין ש־$\frac{1}{\norm{I}_{\mathrm{op}}} = \frac{1}{1} = 1$. נסמן $\norm{A}_{\mathrm{op}} = \bg$. אזי $\norm{I + \eg A - I}_{\mathrm{op}} = \eg \bg$ קטן כרצוננו, ובפרט קטן מ־$1$ בעבור $\eg $ קטן מספיק (באופן ספציפי, $\eg = \frac{1}{1 + \bg}$). לכן מהמשפט מרשימות ההרצאה, $I + \eg A$ הפיכה (כלומר ב־$\gGL_n(\R)$) וכן $\norm{(I + \eg A)\op}_{\mathrm{op}} \le \frac{1}{1 - \eg \bg}$. נסמן $X = (1 + \eg A)\op - I$. נבחין ש־$X = (1+ \eg A)\op(I - (I + \eg A)) = -\eg A(1 + \eg A)\op$. לכן: 
+			\[ (1 + \eg A)\op - I + \eg A = X + \eg A = \eg A((1 + \eg A)\op - I) = -\eg AX = \eg A \cdot \eg A(1 + \eg A\op) = \eg^{2}A^{1}(1 + \eg A)\op \]
+			ועתה, מתת־כפליות הנוכמה האופרטורית: 
+			\[ \frac{\nop{(I + \eg A)\op - I + A}}{\eg} \le \frac{\nop{\eg^{2} A^{2}}\nop{(I + \eg A)\op}}{\eg} \le \frac{\frac{\eg^{2} \bg^{2}}{1 - \eg \bg}}{\eg} = \frac{\eg \bg}{1 - \eg \bg} \rrr{\eg \to 0} \frac{0}{1} = 0 \]
+			ובכך סיימנו להוכיח את השוויון לעיל. למעשה, מהגדרת הדיפרנציאל, הוכחנו את הטענה הנדרשת, שכן: 
+			\[ \DD_{f(I)}(A) = \lim_{B \to I}\frac{f(I + B) - f(I)}{\norm{B}} = \lim_{\eg \to 0}\frac{f(I + \eg A) - f(I)}{\eg} = \frac{(I + \eg A)\op - I}{\eg}  \]
+%			TODO
+		\end{proof}
+		\item נסיק שלכל $H \in \gGL_n(\R)$ ולכל $A \in \lin(\R^{n}, \R^{n})$ מתקיים $\DD_{f(H)}(A) = -H\op AH\op$. \begin{proof}
+			יהי $H \in \lin(\R^{n}, \R^{n})$. 
+		\end{proof}
+	\end{enumerate}
+	
+	\ndoc
+\end{document}

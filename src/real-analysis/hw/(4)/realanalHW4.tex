@@ -1,0 +1,114 @@
+\documentclass[]{../../../../tex/classes/homework}
+\usepackage{../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/theoremsSupport}
+
+
+\author{שחר פרץ}
+\title{פונקציות ממשיות $\sim$ תרגיל בית 4}
+\begin{document}
+	\maketitle
+	\section{}
+	יהי $(X, \Sg)$ מרחב מדיד, ותהי $\mu \co \Sg \to \R$ פונקציה אדטיבית כך שכל $\{A_j\} \subset \Sg$ מקיימת $A_j \sea \vn \implies \mu(A_j) \to 0$. נוכיח ש־$\mu$ מידה. 
+	
+	\begin{proof}
+		למה: אם $A_j \sea A$ ו־$A \in \Sg$, אז $\mu(A_j) \to A$. ההוכחה של הלמה פשוטה: נתבונן ב־$A_j' = A_j \setminus A$, ואז נבחין ש־$A_j' \sea \vn$ ולכן $\mu(A_j') \to 0$. ומאדטיביות $\mu(A_j) = \mu(A_j') + \mu(A)$ ומהעברת אגפים $\mu(A_j) \to \mu(A)$. 
+		
+		נפנה להוכיח ש־$\mu$ היא מידה. לשם כך, ראשית יש להראות: 
+		\begin{itemize}
+			\item אי־ניוון: נבחין ש־$\mu(X) = \mu(X \cup \vn) = \mu(X) + \mu(\vn)$, נחסר אגפים ונקבל $\mu(\vn) = 0$. זה מוגדר היטב כי $X \in \Sg$ בהכרח. 
+%			\item אי־שליליות: 
+			\item \ס־אדטיביות: תהי $A_n \in \Sg$ סדרה של קבוצות זרות. אז גם $A \cod \biguplus_{n = 1}^{\infty} A_n$ מדידה מהיות $\Sg$ \ס־אלגברה. נגדיר את האיחודים החלקיים $\ac_N = \bigcup_{n = 1}^{N}A_n$. נבחין ש־$\ac_N \nea A$. ידוע ש־$\mu$ סופית (שכן $\range \mu = \R$ ולכן $\mu(X) \in \R$) ולכן הרציפות מבפנים שהוכחנו בלמה גוררת רציפות מבחוץ. דהיינו $\mu(\ac_N) \to \mu(A)$, ולכן: 
+			\[ \sum_{n =1}^{N}\mu(A_n) = \mu\!\cl{\biguplus_{n = 1}^{N}A_n} = \mu(\ac_N) \to \mu(A) \implies \sum_{n = 1}^{\infty}\mu(A_n) = \mu(A) \]
+			
+		\end{itemize}\envendproof
+	\end{proof}
+	
+	\section{}
+	יהי $(X, \Sg, \mu)$ מרחב מידה ותהיינה $(A_n) \subset \Sg$. נגדיר: 
+	\begin{align*}
+		\liminf A_n \cod \bigcup^{\infty}_{n = 1}\bigcap_{k \ge n}A_k && \limsup A_n \cod \bigcap_{n = 1}^{\infty}\bigcup_{k \ge n}A_k
+	\end{align*}
+	\begin{enumerate}[(A)]
+		\item נוכיח כי $\mu(\liminf A_n) \le \liminf \mu(A_n)$. \begin{proof}
+			נסמן $\ac_n = \bigcap_{k \ge n}A_k$. נבחין ש־$\ac_n \subset \ac_{n + 1}$ סדרה עולה של קבוצות ולכן שואפת לאיחודן $\ac_n \nea \liminf A_n$. מרציפות המידה מתקיים: 
+			\[ \mu(A_n) \ge \mu(\ac_n) \toinf \mu(\liminf A_n) \]
+			כאשר הא''ש נכון כי $A_n \supset \ac_n$ (מהגדרת חיתוך מוכלל) ולכן $\mu(A_n) \ge \mu(\ac_n)$. סה''כ לכל $n$ מתקיים ש־$\mu(\liminf A_n) \le \mu(A_n)$, ולכן גם ה־$\liminf$ של הסדרה $\mu(A_n)$ מקיים $\mu(\liminf A_n) \le \liminf \mu(A_n)$. 
+		\end{proof}
+		\item נניח שמרחב המידה סופי. נוכיח כי $\mu(\limsup A_n) \le \limsup \mu(A_n)$. \begin{proof}
+			נסמן $\ac_n = \bigcup_{k \ge n}A_k$. נבחין ש־$\ac_n \supset \ac_{n + 1}$ סדרה עולה של קבוצות ולכן שואפת לאיחודן $\ac_n \sea \limsup A_n$. מרציפות מלמטה של מידה במרחב מידה סופי מתקיים: 
+			\[ \mu(A_n) \ge \mu(\ac_n) \toinf \mu(\limsup A_n) \]
+			כאשר הא''ש נכון כי $A_n \subset \ac_n$ (מהגדרת איחוד מוכלל) ולכן $\mu(A_n) \le \mu(\ac_n)$. סה''כ לכל $n$ מתקיים ש־$\mu(\liminf A_n) \ge \mu(A_n)$, ולכן גם ה־$\limsup$ של הסדרה $\mu(A_n)$ מקיים $\mu(\limsup A_n) \ge \limsup \mu(A_n)$. 
+		\end{proof}
+	\end{enumerate}
+	
+	\section{}
+	יהי $(X, \Sg, \mu)$ מרחב מידה סופי, ונניח ש־$\{x\} \in \Sg$ לכל $x \in X$. נוכיח ש־: 
+	\[ A = \{x \in X \mid \mu(\{x\}) > 0\} \]
+	לכל היותר בת־מנייה. 
+	
+	\textbf{לא הצלחתי לפתור את השאלה. }
+%	\begin{proof}
+%%		נסמן ב־$\xc$ את קבוצת הסינגלטונים של $X$. נוכיח ש־$f(\xc)$ בדידה. 
+%		נבחין שלכל $I \subset A$ כך ש־$\sof{I} = \az$ מתקיים מתת־אדטיביות ש־$\mu(X) > \sum_{x \in I}\mu(x)$ (הסכום מוגדר היטב כי מידה היא אי־שלילית). נניח בשלילה ש־$A$ איננה בת מנייה. נתבונן בקבוצות $R\\_k = \{r \in \R \mid r > \frac{1}{k}\}$ עבור $k \in \N$. נבחין שזו סדרה בת מנייה של קבוצות שמכסה את $\R_+$. משום ש־$A \subset \mu\op(\R_+)$ אז גם ישנו שיכון $f \co A \to \bigcup \mu\op(R_k)$. 
+%	\end{proof}
+	
+	\section{}
+	יהי $(X, \Sg, \mu)$ מרחב מידה ותהיינה $E_k \subset \Sg$ כך ש־$\sum \mu(E_k) < \infty$. נוכיח שכפי ש־$A_n, B_n$ מוגדרים בשאלה, מתקיים: 
+	\[ \sumninf n \mu(A_n) \overset{(2)}{=} \sumninf \mu(B_n) \overset{(1)}{=} \sumninf \mu(E_n) \]
+	\begin{proof}
+		נבחין ש־: 
+		\begin{align*}
+			A_n = \bigcup_{\substack{I \subset \N \\ \sof{I} = n}}^{\infty}\cl{\bigcap_{i \in I}E_i \setminus \bigcup_{i \notin I}E_i} && B_n = \bigcup_{\substack{I \subset \N\\ \sof{I} = n}}{\bigcap_{i \in I}E_i}
+		\end{align*}
+		
+		את המשך השאלה לא פתרתי. 
+%		איחוד וחיתוך בן־מנייה של מדידות, ולכן מדיד. נבנה להוכיח את השוויון הראשון. נגדיר $E_n' = E_n \times \{n\}$, ונגדיר $\mu(E_n') = \mu(E_n)$ (נבחין שזו מידה \ס־אדטיבית על $\bigcup E_n'$). נבחין ש־: 
+%		\[ \sum_{k = 1}^{N}\mu(E_k) = \sum_{k = 1}^{N}\mu\cl{} \]
+		
+%		כדי להוכיח ש־$\sumninf \mu(B_n) = \sumninf \mu(E_n)$, נראה ש־$B_n \nea \bigcup E_n$
+		
+		
+	\end{proof}
+	
+	\section{}
+	\begin{enumerate}[(A)]
+		\item תהי $\mu$ מידה על $(\R, \bc(\R))$ כך שלכל קבוצת בורל $E \subset \R$ מתקיים $\mu(E) \in \{0, 1\}$. נוכיח ש־$\mu \equiv 0$ או ש־$\mu$ מידה אטומית. \begin{proof}
+%			נניח בשלילה אחרת. אז קיימים $x_1, x_2 \in \R$ שונים כך ש־$\mu(\{x_1\}) = \mu(\{x_2\}) = 1$. אז $\mu(\{x_1\} \cup \{x_2\}) = \mu(\{x_1\}) + \mu(\{x_2\}) = 1 + 1 = 2 \notin \{0, 1\}$ וזו סתירה. 
+			נניח בשלילה אחרת. משום ש־$\mu$ לא אטומית, אחד משני מקרים מתקיים: 
+			\begin{itemize}
+				\item אם קיימים שני סינגלטונים כך שהמידה עליהם היא $1$, בהכרח $\mu(\{x_1\} \cup\{x_2\}) = 2$ וזו סתירה. 
+				\item אחרת, משום ש־$\mu \not\equiv 0$, בהכרח $\mu(\R) = 1$ מתת־אדטיביות, וכן לא קיים אף סינגילטון עם $\mu(\{x\}) = 1$, אחרת או שהיא אטומית או שזה סתירה למקרה (1). 
+				
+				נבצע חיפוש בצורת ''אריה במדבר`` עם קטעים קומפקטיים: נתחיל מ־$A_1 \subset \R$ קומפקטית (ואף קטע סגור) כך ש־$\mu(A_1) = 1$ (קיימת בהכרח כזו כי $\R$ הוא \ס־קומפקטי) ונגדיר את $A_{n + 1}$ להיות תת־קטע (סגור/קומפקטי) של $A_n$ כך ש־$\mu(A_n) = 1$ (קיים כזה כי תמיד נוכל להחסיר קטע פתוח מ־$A_n$, ולדרוש שאו הסגור של הקטע הפתוח שהחסרנו, או $A_n$ לאחר שהחסרנו קטע פתוח – אחד מהם ממידה $1$ מתת־אדטיביות ומשום ש־$\Img \mu = \{0, 1\}$). סה''כ $\bigcap A_n = \{x\}$ שכן אלו קטעים מקוננים (+הלמה של קנטור), ולכן $\mu(\{x\}) = 1$ מרציפות המידה במרחב מידה סופי, וזו סתירה. 
+			\end{itemize}
+		\end{proof}
+		\item נפריך. נגדיר את $\Sg$ להיות הבורל שנוצר מהטופולוגיה הקו־סופית. 
+	\end{enumerate}
+	
+	\section{}
+	\begin{enumerate}[(A)]
+		\item יהי $(X, \Sg, \mu)$ מרחב מידה. נוכיח ש־$\mu$ שלמה אמ''מ לכל $A \subset B \in \Sg$ אם $\mu(A) = \mu(B) \in \R$ ולכל $A \subset Z \subset B$ מתקיים $Z \in \Sg$. \begin{proof}
+			\begin{itemize}
+				\item[$\implies$]נניח שהתכונה מתקיימת. אז לכל $A \in \Sg$ ממידה $\mu(A) = 0$, ולכל $N \subset A$ צ.ל. $\mu(N) = 0$, וזה טרוויאלי שכן $\vn \subset N \subset A$ ו־$\mu(A) = \mu(\vn) = 0$ ולכן $N \in \Sg$ מההנחה, ומתת־אדטיביות אפילו $\mu(N) \le \mu(A) = 0$. 
+				\item[$\impliedby$]נניח ש־$\mu$ שלמה. נוכיח את התכונה. יהיו $A, B$ מתאימות ותהי $A \subset Z \subset B$. נגדיר $Z' = Z \setminus A, B' = B \setminus A$. ואז נבחין ש־$Z' \subset B'$ וכן בהכרח $\mu(B') = 0$ כי $\mu(A) = \mu(B) = \mu(B' \uplus A) = \mu(B') + \mu(A)$. לכן משלמות $Z' \in \Sg$. ידוע ש־$A \in \Sg$ ולכן מסגירות לאיחוד ה־\ס־אלגברה בהכרח גם $Z = Z' \cup A \in \Sg$ כנדרש. 
+			\end{itemize}
+		\end{proof}
+		\item יהי $(X, \Sg, \mu)$ מרחב מידה שלם ותהי $E \subset X$. נניח שלכל $\eg > 0$ קיימות $A,B \in \Sg$ כך ש־$A \subset E \subset B$ ו־$\mu(B \setminus A) < \eg$. נוכיח ש־$E \in \Sg$. \begin{proof}
+			לכל $n \in \N$ נגדיר את $A_n, B_n$ להיות המתאימות בעבור $\eg = \frac{1}{n}$, וכן נגדיר $B_n' = B_n \setminus A_n$. נבחין ש־$\mu(B_n') \le \frac{1}{n}$. לכן בעבור $B \cod \bigcap_{n = 1}^{\infty} B_n$ ו־$A \cod \bigcup_{n = 1}^{\infty}A_n$ מתקיים: 
+			\[ \forall n \in \N \co \mu(B \setminus A) \le \mu(B_n \setminus A_n) \le \frac{1}{n} \implies \mu(B \setminus A) = 0 \]
+			דהיינו $E' \cod E \setminus A$ המקיימת מדה־מורדן $E' \subset B \setminus A$, בהכרח מדידה משלמות המרחב. אך גם $A$ מדידה מהיות $\Sg$ \ס־אלגברה (וסגורה למשלים ולאיחוד בן־מנייה, ולכן גם לחיתוך בן־מנייה) וסה''כ $E = E' \cup A$ מדידה גם כן כנדרש. 
+		\end{proof}
+	\end{enumerate}
+	
+	\section{}
+	נבנה קבוצה מדידה לבג $A \subset \R^{2}$ כך שקיים $x \in \R$ שעבורו $A_x \{y \in A \mid (x, y) \in A\}$ אינה מדידה לבג כתת־קבוצה ב־$\R$. 
+	\begin{proof}
+		ניקח כל קבוצה לא־מדידה־לבג ב־$\R$ (קיום הוכחנו בהרצאה), נסמנה $A'$. נבחין ששיכונה ל־$\R^{2}$, לדוגמה: 
+		\[ A = \ccb{(0, x) \mid x \in A} \]
+		זניחה, שכן $A \subset \{(0, y) \mid y \in \R\}$ ו־$\R$ מרחב שלם ולכן גם $A$ מדידה לבג (עם מידה $0$). אך $A_0 = A$ איננה מדידה לבג ב־$\R$ כנדרש. 
+	\end{proof}
+	
+	
+	\ndoc
+\end{document}

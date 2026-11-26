@@ -1,0 +1,151 @@
+\documentclass[]{../../../../../tex/classes/homework}
+\usepackage{../../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../../tex/packages/theoremsSupport}
+\usepackage{float}
+
+\newcommand\tpd    {\mathrm{t_{pd}}}
+\newcommand\tcd    {\mathrm{t_{cd}}}
+\newcommand\thold  {\mathrm{t_{hold}}}
+\newcommand\tsetup {\mathrm{t_{setup}}}
+\newcommand\tccq   {\mathrm{t_{ccq}}}
+\newcommand\tpcq   {\mathrm{t_{pcq}}}
+\newcommand\tmc    {\mathit{T}_{\text{\en{min-clock}}}}
+
+\author{שחר פרץ}
+\title{מבנה מחשבים $\sim$ \textit{תרגיל בית 3}}
+\begin{document}
+	\maketitle
+	\section{}
+	נתבונן במעגלים הבאים: 
+	\begin{multicols}{2}
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.8\linewidth]{../images/q1a}
+			\caption*{מעגל ראשון}
+		\end{figure}
+		
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.8\linewidth]{../images/q1b}
+			\caption*{מעגל שני}
+		\end{figure}
+	\end{multicols}
+	
+	\begin{enumerate}
+		\item נחשב את ה־$\tpd$ של שני המעגלים. 
+		\begin{enumerate}
+			\item בעבור המעגל הראשון: נתבונן במסלולים הבאים: 
+			\begin{align*}
+				\rm x/y &\rm\to B \to O_1 & \rm \tpd(B) &= \rm 30ns \\
+				\rm x/y &\rm\to B \to E \to O_2 & \rm \tpd(B) + \tpd(E) &= \rm 10ns + 30ns \\
+				\rm y   &\rm\to C \to D \to E \to O_2 & \rm \tpd(C) + \tpd(D) + \tpd(E) &= \rm 10ns + 7ns + 10ns \\
+				\rm z   &\rm\to A \to C \to D \to E \to O_2 & \rm \tpd(A) + \tpd(C) + \tpd(D) + \tpd(E) &= \rm 7ns + 10ns + 7ns + 10ns
+			\end{align*}
+			סה''כ המקסימום הוא $40\mathrm{ns}$ וזהו ה־$\tpd$ של המעגל. 
+			\item בעבור המעגל השני: נתבונן במסלולים הבאים: 
+			\begin{align*}
+				\rm z & \rm \to G \to O \tpd(G) &\rm \tpd(B) & =\rm 10ns \\
+				\rm z/x & \rm \to B \to E \to F \to G \to O & \rm \tpd(B) + \tpd(E) + \tpd(F) + \tpd(G) &= \rm 10ns + 30ns + 30ns + 10ns  \\
+				\rm x & \rm \to C \to D \to F \to G \to O &\rm \tpd(C) +\tpd(D) + \tpd(F) + \tpd(G) &=\rm 10ns + 2ns + 30ns + 10ns \\
+				\rm y & \rm \to A \to C \to D \to F \to G \to O &\rm \tpd(A) + \tpd(C) +\tpd(D) + \tpd(F) + \tpd(G) &=\rm 2ns + 10ns + 2ns + 30ns + 10ns
+			\end{align*}
+			סה''כ המקסימום הוא $80\mathrm{ns}$ וזהו ה־$\tpd$ של המעגל. 
+		\end{enumerate}
+		\item נמצא את ה־$\tcd$ של המעגלים. 
+		\begin{enumerate}
+			\item בעבור המעגל הראשון: נתבונן במסלולים הבאים: 
+			\begin{align*}
+				\rm x/y &\rm\to B \to O_1 & \rm \tcd(B) &= \rm 8ns \\
+				\rm x/y &\rm\to B \to E \to O_2 & \rm \tcd(B) + \tcd(E) &= \rm 8ns + 2ns \\
+				\rm y   &\rm\to C \to D \to E \to O_2 & \rm \tcd(C) + \tcd(D) + \tcd(E) &= \rm 2ns + 1ns + 2ns \\
+				\rm z   &\rm\to A \to C \to D \to E \to O_2 & \rm \tcd(A) + \tcd(C) + \tcd(D) + \tcd(E) &= \rm 1ns + 2ns + 1ns + 2ns 
+			\end{align*}
+			סה''כ המינימום הוא $5\mathrm{ns}$ וזהו ה־$\tcd$ של המעגל. 
+			\item בעבור המעגל השני: נבחין שכל המסלולים מסתיימים ב־$\rm G$ וכן שיש מסלול ($\rm z \to G \to O$) שעובר רק דרך $\rm G$, ולכן המינימום של ה־$\tcd$ של כל המעגלים הוא $\tcd(\rm G) = 2\mathrm{ns}$. 
+		\end{enumerate}
+	\end{enumerate}
+	
+	\npage
+	\section{}
+	נתבונן במעגל לעיל. 
+	\newcommand\DFF{\mathrm{DFF}}
+	\newcommand\Log{\mathrm{Logic}}
+	\begin{enumerate}
+		\item נמצא את הערך הגדול ביותר של $\thold(\DFF)$ שמאפשר למעגל לעבוד. 
+		
+		\textbf{תשובה. }נבחין ש־$\thold(\DFF) \le \tccq(\DFF) + \tcd(\Log) = \rm 8ns + 10ns = \bm{18ns}$. 
+		\item נמצא את זמן המחזור המינימלי של המעגל לעיל שמאפשר פעולה תקינה של המעגל. 
+		
+		\textbf{תשובה. }$\tmc = \tpcq + \tpd(\Log) + \tsetup = \rm 25ns + 70ns + 17ns = \bm{112ns}$. 
+		
+		\item נניח ש־$\thold(\DFF) = \rm 8ns$. לכמה זמן צריך להחזיק את הקלט In קבוע לפני ואחרי ירידת השעון? 
+		
+		\textbf{תשובה. }לפני מעבר השעון, צריך להמתין מספיק זמן כדי שה־In יעשה propagate דרך המעגלים ואל תוך ה־FF, כלומר $\tpd(\Log) + \tsetup(\DFF)$. אחרי מעבר השעון, נצטרך שהכניסה ל־FF תמתין $\thold(\DFF)$, אך נוכל להחסיר מזה את $\tcd(\Log)$ שכן היא תשאר קבועה במהלך פרק זמן של $\tcd(\Log)$ גם לאחרי ש־In תשתנה. כלומר סה''כ: 
+		\[ \tpd(\Log) + \tsetup(\DFF) + \min\{\thold(\DFF) - \tcd(\Log), 0\} = \rm 70ns + 17ns + \min\{8ns - 10ns, 0ns\} = \bm{87ns} \]
+		 כנדרש. 
+		
+		\item אם $\thold(\DFF) = \rm 12 ns$, נציב ונקבל $\tpd$ גבוה יותר: 
+		\[ \tpd(\Log) + \tsetup(\DFF) + \min\{\thold(\DFF) - \tcd(\Log), 0\} = \rm 70ns + 17ns + \min\{12ns - 10ns, 0ns\} = \bm{89ns} \]
+	\end{enumerate}
+	
+	\npage
+	
+	\section{}
+	נחפש את המסלול הארוך ביותר במעגל. נבחין שהוא מהצורה $\rm AND_3 \to NOT \to AND_4$ (המספר ב־subscript מציין את מספר הקלטים). לכן ה־$\tpd$ הוא: 
+	\[ \tpd(\Log) = \tpd(\rm AND_3) + \tpd(NOT) + \tpd(AND_4) = 3 + 1 + 4 = 8ns \]
+	וסה''כ: 
+	\[ F_{\rm max} = \frac{1}{T_{\text{\en{min-clock}}}} = \frac{1}{\rm \tpcq + \tpd(\Log) + \tsetup} = \frac{1}{\cl{5 + 8 + 7}\rm ns} = \frac{1}{2}\cdot 10^{8}\rm \, Hz \]
+	
+	
+	אשר ליציבות: המסלול הכי קצר יכלול רק שער AND אחד, ואז: 
+	\[ \rm 3.5ns = \thold \not\le \tccq + \tcd(\Log) = 2ns + 1ns =3ns \]
+	כלומר המעגל איננו יציב בתדר זה. 
+	
+	
+	\npage
+	
+	\section{}
+	\begin{enumerate}[(A)]
+		\item נחפש את ה־$\tpd$. נבחין במספר במעגלים שאינם מקוננים אחד בשני: 
+		\begin{align*}
+			\rm XOR \to AND \to NOT \to XOR &&26 =&\ 8 + 7 + 3 + 8 \\
+			\rm XOR \to AND \to BOR \to AND \to XOR/NOT &&39 = &\ 8 + 7 + 9 + 7 + \max\{8, 3\} \\
+			\rm XOR \to AND \to XOR/NOT && 23=&\ 8 + 7 + \max\{8, 3\} \\
+			\rm BOR &&9 = &\ 9
+		\end{align*}
+		סה''כ $\tpd(\Log) = \rm 39 ns$ המקסימום. אז נציב ב־: 
+		\[ F_{\rm max} = \frac{1}{\tmc} = \frac{1}{\rm \tpcq + \tpd(\Log) + \tsetup} = \frac{1}{\cl{15 + 39 + 5}\rm ns} = \frac{1}{59}\cdot 10^{9}\rm \, Hz \]
+		כנדרש. 
+		\item נבקש להקטין את זמן המחזור של השעונים (כך שהמעגל עדיין יציב), באמצעות הכנסת דרגה נוספת של דלגלגים, בלי להוסיף/להוריד לוגיקה ויש את אותו המספר של הדלגלגים בכל מסלול. 
+		
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=0.8\linewidth]{../images/q4b}
+		\end{figure}
+		(הדברים שהוספתי בצבע כחלחל כדי להבדיל אותם מהשאר). במקרה זה, קל לראות שהמסלול הארוך ביותר הוא $\rm BOR \to AND \to XOR$ ולכן ה־$\tpd(\Log) = \rm 9ns + 7ns + 8ns = 24ns$ ואז זמן המחזור המינימלי: 
+		\[ \tmc = \rm \tpcq + \tpd(\Log) + \tsetup = \cl{15 + 24 + 5}ns = 44ns \]
+		ולמעשה, המעגל אפילו יציב: 
+		\[ \rm 7ns =\thold \le \tccq + \tcd(\Log) = \rm 5ns + 2ns = 7ns  \]
+		כאשר $\tcd(\Log) = 2\rm ns$ כי ברור שהמסלול הקל ביותר הוא $\rm NOT \to NOT$. 
+		
+		
+	\end{enumerate}
+	
+	\npage
+	
+	\section{}
+	השאלה ממומשת ב־Logisim בקובץ המצורף לתרגיל בית זה, אבל להלן תמונה של המימוש: 
+	\begin{center}
+		\begin{figure}[H]
+			\centering
+			\includegraphics[width=1\linewidth]{../images/q5}
+			\caption*{מימוש איקס־עיגול}
+		\end{figure}
+	\end{center}
+	
+	
+	
+	
+	\ndoc
+\end{document}
