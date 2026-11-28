@@ -1,0 +1,172 @@
+\documentclass[]{../../../../tex/classes/styledArticle}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/theoremsSupport}
+
+
+
+\newcommand\gl {\mathfrak{gl}}
+\newcommand\g  {\mathfrak{g}}
+\newcommand\ad {\mathrm{ad}}
+\newcommand\Sl {\mathfrak{sl}}
+\newcommand\gr {\mathrm{gr}}
+\newcommand\End{\mathrm{End}}
+\newcommand\Fi {\mathfrak{h}}
+\newcommand\Fh {\mathfrak{h}}
+\newcommand\af {\mathfrak{a}}
+
+\newcommand\asc{\mathscr{A}}
+\newcommand\sinf{\frac{\inft}{2}}
+
+\author{Shahar Perets}
+\title{Infinite Dimensional Lie Algebras $\sim$ \textit{Lecture 3}}
+\begin{document}
+	\maketitle
+	
+	\textbf{Lectures by Prof. Evgeney Feigin}
+	
+	\textbf{Claim. }as defined in the previous lecture, $\bar r_m \co \af_\infty$ is a well-defined reps.
+	\begin{proof}
+		Let us check whether $\hat r_m([E_{ij}, E_{k\ml}]) = [\hat r_m(E_{ij}), \hat r_m(E_{k\ml})]$. Notice that: 
+		\[ \hat r_m([E_{ij}, E_{k\ml}]) = \hat r_m(\dg_{jk}E_{i\ml} - \dg_{i \ml}E_{kj}) = \dg_{jk}\hat r_m(E_{ik}) - \dg_{i \ml}\hat r_m(E_{k \ml}) \]
+		The only suspicious case it $i = \ml, j = k$, otherwise ``by some very simple reason we don't have any problem'' (one of the terms vanishes and everything is fine: If either $i \neq \ml \lor j \neq k$ then the term above does not contain any shift), and $[\hat r_m(E_{ij} \hat r_m(E_{k\ml}))] = [ r_m(E_{ij} r_m(E_{k\ml}))]$
+		
+		Let $i = \ml, j =  k$. Then $\hat r_m([E_{ij}, E_{ji}]) = \hat r_m(E_{ii}) - \hat r_m(E_{jj})$ and $[\hat r_m(E_{ij}), \hat r_m(E_ji)] = [r_m(E_{ij}, r_m(E_{ji}))] = r_m(E_{ii}) -r_m(E_{jj})$. 
+		
+		Finally: 
+		\[ \hat r_m([E_{ij}, E_{ji}]) = \hat r_m(E_{ii} - E_{jj}) = \hat r_m(E_{ii}) - \hat r_m(E_{jj})  = [\hat r_m(E_{ij}), \hat r_m(E_{ji})] - \begin{cases}
+			0 & i \le 0 \land j \le 0 \\
+			I & i \le 0 \land j > 0 \\
+			-I & i < 0 \land j \le 0 \\
+			0 & i > 0 \land j > 0
+		\end{cases} \]
+		\textbf{Conclusion. }we have the following equalities for operators $\hat r_m(E_{ij})$: $\hat r_m = [\hat r_m(E_{ij}), \hat r_m(E_{ji})] + \ag(E_{ij}, E_{k\ml})$ where: 
+		\[ \ag(E_{ij}, E_{k\ml}) = \begin{cases}
+			+1 & i = \ml , j =k, i > 0, j \le 0 \\
+			0 & \text{otherwise} \\
+			-1 & - = \ml, j = k \land i \le 0, j > 0
+		\end{cases} \]
+		Hence we need the change the algebra to make it as reps.
+	\end{proof}
+	
+	\textbf{Definition. }Let $\af_\infty = \{(a_{ij})_{j \in \Z} \mid a_{ij} \, \forall \sof{i, j} \gg 0\} \oplus \C C$ with $C$-centeral and: $\csb{\tl E_{ij}, E_{k \ml}} = \dg_{jk}\tl E_{i\ml} - \dg_{i \ml}\tl E_{jk} + \ag(\tl E_{ij}, \tl E_{k \ml}) C$. That algebra is called \textit{the central expansion of $\bar \af_\infty$. }
+	
+	\textbf{Theorem. }the map $\hat r_m \co \af_\infty\to \gl(\fc^{(m)}),\  C \to Id$ is a reps. of $\ag_\infty$. 
+	
+	\textbf{Computation. }
+	\[ \csb{\hat r_m(\Lg_l), \hat r_m(\Lg_\ml)} = \csb{\hat r_m\cl{\sum \tl E_{i, i + \ml}}, r_m\cl{\sum \tl E_{j, j + k}}} = \sum_{i, j}\csb{\hat r_m(E_{i, i + k}, \hat r_m(E_{j, j + \ml}))} \]
+	If $k + \ml \neq 0$, Then $\csb{\tl E_{i, i + k}, \tl E_{j, j + \ml}} = \dg_{j + k, j}\hat E_{i, i + j} - \dg_{i, i + \ml}E_{j, j + \ml} = \sg{i, i + k, j}\hat E_{i, i + j} - \dg_{j + \ml, i}E_{j, j + \ml}$ hence after summing up over $i, j$, cancel everything. 
+	
+	If $k = -\ml$, then $\csb{\tl E_{i, i + k}, \tl E_{j, j -k}} = \dg_{i, j +, j}\hat E_{i, i} -\dg_{j + k, i}\hat E_{j, j} + \ag(E_{i, i + j}, E_{j, j - k})Id$. The value of $\ag$ is only nonzero if $i \neq k$. Then
+	; 
+	\[ \sum_{i, j}\csb{\tl E_{i, i + k}, \tl E_{j, j - k}} = I \sum_i \ag(E_{i, i + k}, E_{i + \ml, i}) = \pm Id\cl{\sum_{\substack{i > 0 \\ i + k \le 0}}(-1) - \sum_{\substack{i \le 0 \\ i + k > 0}}1} = Id \cdot k \]
+	
+	\textbf{Proposition. }the subalgebra of $\af_\infty$ spanned by $\lambda k \in k \in \Z$ and $C$ is isomorphic to the heisnberg algebra, the isomorphism sends $\af_\infty \ni \C \to K \in , A_k \mapsto a_k$. So $\asc \inc \af_\infty$, $\hat r_m \co \ag_\infty \to \gl(\fc^{(m)})$. 
+	
+	(the $\pm\ag$ sign may be wrong because Prof. Feigin got it wrong)
+	
+	\textbf{Cor. }$r_m \co \asc \to \gl(\fc^{(m)})$ is a reps. of $\asc$, $\hat r_m(\Lg_0) \co \fc^{(m)} \to \fc^{(m)}$. 
+	
+	\textbf{Remark. }$\hat r_m(\Lg_0) = m Id$ as a reps. of $\fc^{(m)}$. \begin{proof}
+		$\hat r_m(\lg _0)v_{i_0} \land v_{i_{-1}} \land \cdots = \sum \hat r_m(E_{ii})(v_{i_0} \land v_{i_{-1}} \land \cdots) = \cl{\sum_{i_a > 0} 1 - \sum_{j \le 0, j \neq i_a} 1}(v_{i_0} \land \cdots)$. 
+	\end{proof}
+	
+	\textbf{Proposition. }$\hat r_m \cong \pi_m$. \begin{proof}
+		We need to show three things. 
+		\begin{itemize}
+			\item $\hat r_m(\Lg_k) |m\ra = 0 \, \forall k > 0$: since $\Lg_k =E_{i, i + k}$
+			\item $\hat r_m(\Lg_0)|m \ra$: we've had a theorem that states that given $\pi \co \asc \to \gl(W)$ s.t. $\exists w \in W$ with $\pi(a_k)w = 0, k >  0, \pi(a_0)w = mw, \pi(k)w = W$, then $\pi_{a_{-k_1}} \dots \pi(a_{-k_r})$ are linearly independent. We had the decomposition $\fc^{(m)} = \bigoplus \fc^{(m)}_k$ and $\hat r_m(\Lg_k) \co \fc^{(m)}_k \to \fc^{(m)}_{n -k}$. Now $\dim \fc^{(m)}_n q^{n} = \frac{1}{\prod(1 - q^{i})}$ and the $q$-character of this ig given by the formula. Therefore the vectors $\hat r_m(\Lg_0) \dots \hat r_m(\Lg_k)$ are linearly independent by the theorem. 
+			\item $\fc^{(m)} = \C[\Lg_{-1}, \Lg_{-2}, \cdots ]\, |m \ra $
+			\item $\hat r_m(C) =Id$
+		\end{itemize}
+	\end{proof}
+	
+	\textbf{Notation. }let $\sg_m \co \F^{(m)} \to B^{(m)} = \C[x_1, x-2\dots]$. So $\sg_m$ is an isomorphism of vector spaces and the diagram thingy commutes: $\pi_m(\Lg) \circ \sg_m = \sg_m \circ \hat r_m(x)$. 
+	
+	\textbf{Def. }${\bf B} \cod \bigoplus_{m \in \Z} B^{(m)} \cong [z, z\op, x_1, x_2 \dots]$.  s.t. $B^{(m)} = z^{(m)}\C[x_1, x_2 \dots]$ ($z$ is just a formal variable that takes care of the charge). 
+	
+	Then $\sg \co \fc \to B, \sg = \bigoplus \sg_m, G|m \ra = z^{m}$. 
+	\begin{itemize}
+		\item The operators $\hat r(\Lg_k) \squig \pi(a_k) = \begin{cases}
+			\frac{\dd}{\dd x} \\
+			kx_k
+		\end{cases}$
+		\item On $\fc$ we have other operators, $\ag_\infty$. Question: what are the operators on $B$? 
+		
+		We have establish an isomorphism between the fermionic and bosonic space. $\sg$ is called the boson-fermion correspondence. 
+		
+		\item In $\fc$ we have distinguished basis of the wedge monomials $\psi = v_{i_0} \land v_{i_{-1}}\land \dots$. What is $\sg(\psi) =?$
+	\end{itemize}
+	
+	\subsection{Clifford Algebra}
+	well turns out we need more structure to inherit the structure of $\af_\infty$ into $B$. 
+	
+	$\fc = \bigoplus \fc^{(m)}$, wedging and constructing operators: 
+	\[ V = \Sp\{v_i, i \in \Z\}, \ V^* = \Sp(v_i^*, i \in \Z), \ v^*(v_j) = \dg_{ij} \]
+	We define operators $\hat v_i \co \fc \to \fc$ by $\hat v_ii \co (v_{i_0} \land v_{i_{-1}} \land \cdots) = v_{i} \land v_{i_0} \land v_{i_{1}} \land \cdots$. This work for every $v \in V$ (not necessary a basis vector. Just define $\hat v \psi = v \land \psi$. )
+	
+	We also have $\hat v^*_i \co \fc \to \fc$ for $v \in V^*$ in the dual defined as: 
+	\[ \hat v^*(v_{i_0} \land v_{i_{-1}} \land \cdots) = \begin{cases}
+		0 & i \neq i_a \ \forall a \\
+		(-1)^{a}v_{i_0} \land \cdots \land v_{i_{a + 1}} \land v_{i_{a - 1}} \land \cdots & i = i_a
+	\end{cases} \]
+	And $f \in V^*, \hat f \co \fc \to \fc$, $\hat f(v_{i_0}, v_{i_{-1}}) = \sum_{a = -\infty}^{\infty}(-1)^{a}f(i_{k}) v_{i_0} \land \cdots \land v_{i_{a -1}}$
+	
+	
+	\textbf{Lemma. }$\hat v_i \hat v_j + \hat v_j \hat v_i = 0 \iff [\hat v_i, \hat v_j]_+ = 0$, \ $\hat v_i^*\hat v_j^* + \hat v^*_j \hat v^*_i = 0 \iff [\hat v^*_i, \hat v^*_j]_+ = 0$, and 
+%	Compilation error: $\hat v^_i \hat v^*_j + \hat v^*_j\hat v_i = 0$
+	
+	\begin{proof}
+		Assume $i \neq j$, then:
+		\[ \hat v_i \hat v_j^*(v_{i_0} \land v_{i -1} \land \cdots) = (-1)^{a}v_i \land \cdots \cancel{v_{i_a}} \]
+		Same goes for $\hat v^*_j \hat v_i (v_{i_0} \land v_{i - 1} \land \cdots) = (-1)^{a + 1}v_i \land \cdots \cancel{v_{i_a}}$. 
+		
+		Assume that $i = j$. Then we have $(\hat v_i \hat v_i^* + \hat v^*_iv_i)(v_{i_0} \land v_{i - 1} \land \cdots) = v_{i_0} \land v_{i - 1} \land \cdots$ which somehow suppose to be fine
+	\end{proof}
+	
+	
+	\textbf{Conclusion. }$\fc$ is a module of the clifford algebra is an associative alg. $\asc$ by $\xi_i, \xi_i^*$ with the relation $[\xi_i, \xi_j]_+ = [\xi_i^*, \xi_j^*]  = 0, [\xi_i, \xi_j^*]= \dg_{ij}Id$	. 
+	
+	\textbf{Remark. }$\fc \ni | 0 \ra$ s.t. $\hat v_i | 0 \ra = 0$ for all $i \le 0$, and $\hat v^*_i|0\ra = 0 $ forall $i > 0$. Then $\fc = U | 0 \ra$. 
+	
+	\textbf{Remark. }$\hat v \co \fc^{(m)} \to \fc^{(m + 1)}$ for all $v \in V$ and $\hat f \co \fc^{(m)} \to \fc^{(m + 1)}, \ f \in V^*$
+	
+	\textbf{Lemma. }$\hat r_m (\Lg_k) = \sum_{i \in \Z} \hat v_i \hat v_{i + k}^*$  if $k \neq 0$, and $\hat r_m(\Lg_0) = \sum_{i > 0}\hat v_i\hat v_i^*$. \begin{proof}
+		In general $\hat r(\Lg_k) = \sum_{i \in \Z}\hat r(E_{i, i + k}) = \sum \hat v_i \hat v_{i + k}^{*}$ $(n \neq 0)$. For the edge case $\hat r(\Lg_0) = \sum_{i \in \Z} \hat r(E_{i, i}) = \sum_{i >0}r(E_{ii} + \sum_{i \le 0})(r_{ii} - I)$ $r_{E_{ii}} - Id= \hat v_i \hat v_i^* = -\hat v_i^*\hat v_i$. 
+	\end{proof}
+	
+	\textbf{Computation. }For $k \neq 0$: 
+	\[ [\hat r(\Lg_k), \hat v_j] = \hat v_{j - k} \]
+	\begin{proof}
+		Write $\Lg_k = \hat r\cl{\sum E_{i, i + k}} = \hat \sum_j \hat v_i \hat v_{i + k}^*$. Notice that: 
+		\[ \hat v_i \hat v_{i + k}^{*}\hat v_j = \hat v_i\cl{- \hat v_j \hat v_{i + k}^{*} + \dg_{i  + kj}\cdot 1} = \dg_{i + jk}\hat v_i + \hat v_j^* \hat v_i \hat v^*_{i - k} \]
+	\end{proof}
+	For $k = 0$, $[\hat r(\Lg_0), \hat v_j] = \hat v_j$, and the proof for this case ``is very simple'' because for $\psi \in \fc^{(m)}$: 
+	\[ \hat r(\Lg_0)\underbrace{\hat v_j \psi}_{\in \fc^{(m + 1)}} - \hat v_j \hat r(\Lg_0)\underbrace{\psi}_{\in \fc^{(m)}} = (m + 1)\hat v_j - m \hat v_j \psi - \hat v_j \psi \]
+	\textbf{Computation. }$[\hat r(\Lg_k), \hat v_j^*] = -\hat v_{j + k}^{*}$. \begin{proof}
+		For $k = 0$, $[\hat r(\Lg_0) \hat v_j^*] = -\hat v_j^*$, because $\hat v_j^*$ decreases the charge by $1$. For $k \neq 0$: 
+		\[ [\hat r(\Lg_k), \hat v_j^*] = \sum [\hat v_i \hat v_{i + k}^*, \hat v_j^*] \]
+		And: 
+		\[ \hat v_i\hat v_{i + k}^* \hat v_j^* = -v_i\hat v_i \hat v_{i + k}^{*} = \hat v_j^* \hat v_i \hat v_{i + k}^{*} - \dg_{ij}\hat v_{i + k}^{*} \]
+%		For $\dg_{ij} = 1, \hat v_{i + k}^{*} = v_{k- i}$
+	\end{proof}
+	
+	\subsection{Theory of Vertex operators algebra}
+	``We're not going to discuss it, at all''
+	
+	``Let me just give you the definition''
+	
+	\textbf{Definition. }$X(u)$ is a formal variable defined as $X(u) = \sum_{i \in \Z} \hat v_i u^{i}$. Mathematically, this is a (Larance) series in $[u, u\op]$ were the coefficients are operators in $\gl(F)$. 
+	
+	We define the dual $X^*(u) = \sum_{i \in \Z}\hat v_i^*u^{-i}$. 
+	
+	\textbf{Lemma. }$[\hat r(\Lg_k), X(u)] = u^{k}X(u)$
+	\begin{proof}
+		I'm tired boss
+		
+		Claude please fill that in for me
+	\end{proof}
+	
+	
+	
+	%	\ndoc
+\end{document}

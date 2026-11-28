@@ -1,0 +1,99 @@
+\documentclass[]{../../../../tex/classes/homework}
+\usepackage{../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/theoremsSupport}
+
+
+
+
+\author{שחר פרץ}
+\title{אנליזה נומרית $\sim$ \textit{תרגיל בית 2}}
+\begin{document}
+	\maketitle
+	\section{}
+	נקרב שת שורשי הפונקציה $f(x) = x^{2} - 2$. 
+	\begin{enumerate}[(A)]
+		\item תהי פונקציה יוצרת איטציה: 
+		\[ g(x) = x + A\frac{x^{2}- 2}{x} + B\frac{x^{2} - 2}{x^{3}} \]
+		נניח שהאיטציה אכן מתכנסת ל־$\sqrt 2$. נמצא את ה־$A, B$ עבורם קצב ההתכנסות גדול ככל האפשר. 
+		
+		\textbf{פתרון. }נגזור ונשתדל שכמה שיותר נגזרות יתאפסו. הנגזרת הראשונה: 
+		\[ g'(x) = 1 + A\frac{x^{2} + 2}{x^{2}} - B\frac{x^{2} - 6}{x^{4}} \]
+		מתאפס אמ''מ: 
+		\begin{gather*}
+			0 = x^{4} + A(x^{2} + 2)x^{2} - B(x^{2} - 6) \\
+			(1 + A)x^{4} + (2A - B)x^{2} + 6B = 0
+		\end{gather*} 
+		נבדוק מה קורה ב־$x = \sqrt 2$, נקבל: 
+		\begin{align*}
+			(1 + A)4 + (2A - B)2 + 6B &= 0 \\
+			8A + 4B + 4 &= 0 \\
+			2A + B &= -1
+		\end{align*}
+		נבדוק האם ייתכן שגם הנגזרת השנייה מתאפסת:
+		\begin{align*}
+			g''(x) &= 0 - A\frac{4}{x^{3}} + B\frac{2x^{2} - 24}{x^{5}} \\
+			0 &= -A\frac{4}{2\sqrt 2} + B\frac{2 \cdot 2 - 24}{4\sqrt 2}  \\
+			0 &= -A \sqrt 2 + B \frac{5}{\sqrt 2} \\
+			0 &= 5B- 2A
+		\end{align*}
+		סה''כ קיבלנו מערכת משוואות לינארית מראנק 2 ולכן פתרון יחיד והוא: 
+		\[ \begin{cases}
+			-5B = 2A \\
+			2A + B = -1 
+		\end{cases} \dequad \implies (-5B) + B = -1 \implies B = \frac{1}{4}, \ A = \frac{-5}{2} = -\frac{5}{8} \]
+		\item עבור $A = -5/8, B = 1/4$ , נמצא קטע סגור מהצורה $I_\eg = [\sqrt 2 - \eg, \sqrt 2 + \eg]$ עבור $\eg > 0$ כך שאיתחול בקטע הזה של איטציה הנוצרת ע''י $g$ תניב סדרה המתכנסת ל־$\sqrt 2$. 
+		
+		\textbf{פתרון. }נדרוש ש־$\sof{g'(x)} < 1$ בסביבת $\eg$ כלשהי. ראשית, נבחין ש־: 
+		\[ g'(x) = 1 - \frac{5}{8} \cdot \frac{x^{2} + 2}{x^{2}} - \frac{1}{4}\cdot \frac{x^{2} - 6}{x^{4}} \]
+		ידוע שב־$\sqrt 2$ מתקבלת נקודת האפס, וכן: 
+		\[ g'(x) \ge 0 \iff 0 \ge 8x^{4} - 5x^{2}(x^{2} + 2) + 2(x^{2} - 6) \]
+		לאחר הצבה בנוסחת השורשים נגלה שהאפסים של הסיפור לעיל ב־$x = \sqrt 2$ בלבד, ולכן מספיק להציב שתי נקודות מעל ומתחת ל־$\sqrt 2$ כדי להסיק לגבי חיוביות של כל הפונקציה. נדגום את $10$ ואת $0$ ונגלה שהפונקציה חיובית בשני הכיוונים (מחשבון). סה''כ $g'(x) \ge 0$. 
+		
+		נותר להראות חסם עליון $g'(x) < 1$ בסביבת $\eg = \frac{1}{2}$ של $\sqrt 2$. קל לראות שגבול הפונקציה באינסוף הוא: 
+		\[ g'(x) \to 1 - \frac{5}{8}\cdot \frac{x^{2}}{x^{2}} - \frac{1}{4}\cdot \frac{x^{2}}{x^{4}} \rrr{x \to \infty}1 - \frac{5}{8} < 1 \]
+		וכן שזו פונקציה מונוטונית עולה בתחום $[\sqrt 2, \infty)$: 
+		\[ g''(x) = \frac{5 \cdot 4}{8x^{3}} + \frac{1}{4}\cdot \frac{2x^{2} - 24}{x^{5}} \]
+		הנגזרת השנייה מתאפסת אמ''מ: 
+		\[ 0 = -\frac{20}{8}x^{2} + \frac{1}{4}(2x^{2} - 24) = \cl{\frac{-20}{8} + \frac{1}{4}}x^{2} - 24 \]
+		גם את זה אפשר להכניס לנוסחאת השורשים ולקבל 
+%		TODO
+		\item 
+		\item בעבור $-\sqrt 2$: הפונקציה $g$ אנטי־סימטרית ולכן התשובות לא ישתנו (שכן במונים יש $x^{2}$ שלא ישנו סימן, ובמכנים כל האקספוננטיים אי־זוגיים ולכן יחליפו סימן).  
+	\end{enumerate}
+	\section{}
+	\begin{enumerate}[(A)]
+		\item נפעיל את משפט תאלס פעמיים ונקבל: 
+		\[ \frac{\mathrm{BF}}{12} = \frac{\mathrm{BF}}{\mathrm{AE}} = \frac{\mathrm{FC}}{\mathrm{EC}} \quad\land \quad \frac{\mathrm{BF}}{\mathrm{EB}} = \frac{\mathrm{FC}}{\mathrm{DE}} = \frac{\mathrm{FC}}{10} \]
+		מפיתגורס פעמיים: 
+		\[ \mathrm{BE} = \sqrt{\mathrm{BF}^{2} - \mathrm{EF}^{2}} = \sqrt{\mathrm{BF}^{2} - 5^{2}} \quad\land\quad \mathrm{EC} = \sqrt{\mathrm{FC}^{2} - \mathrm{EF}^{2}} = \sqrt{\mathrm{FC}^{2} - 5^{2}} \]
+		נסמן $\mathrm{BF} = u$ ו־$\mathrm{FC} = v$. 
+		נציב ונקבל את שתי המשוואות הבאות: 
+		\begin{gather*}
+			\frac{u}{12} = \frac{v}{\sqrt{v^{2} - 25}}\quad\land\quad \frac{u}{\sqrt{u^{2} - 25}} = \frac{v}{10} \\
+			\frac{u}{v} = \frac{12}{\sqrt{v^{2} - 25}} \quad\land\quad \frac{10}{\sqrt{u^{2} - 25}} = \frac{v}{u}
+		\end{gather*}
+		אלו שתי משוואות בשני נעלמים ולכן זה פתיר. כדי להפוך אותן למשוואות ריבועיות נגדיר $t = \frac{u}{v}$ ואז נקבל: 
+		\[ t^{2}(v^{2} - 25) = 12 \quad\land\quad 10 = t^{2}(u^{2} - 25) \]
+		
+%		נוכל לחלק את המשוואות כדי למצוא את הקשר בין $u$ ל־$v$ אבל עדיף יהיה לחסר בינהן כדי למצוא ישירות את $t$ ולהציב אותו במשוואות שמצאנו מפיתגורס. כלומר: 
+%		\[ t^{2}\cl{v^{2} + u^{2} + 50} = 22 \]
+		
+		נחלק את שתי המשוואות: 
+		\[ \frac{10}{12} = \cancel{\frac{t^{2}}{t^{2}}} \cdot \frac{u^{2} - 25}{v^{2} - 25} \implies \frac{5}{6}v^{2} - 20\frac{5}{6} = u^{2} - 25 \implies v^{2} = u^{2} - 2\frac{5}{6} \implies t^{2} = 1 - \frac{17}{6u^{2}} \]
+		נציב במשוואות המקוריות: 
+		\[ 10 = \cl{1 - \frac{17}{6u^{2}}}(u^{2} - 25) = (u^{2} - 25) - 17\cl{\frac{1}{6} + \frac{25}{6u^{2}}} \]
+		דהיינו: 
+		\[ 0 = u^{4} + \cl{-10 - 25 - \frac{17}{6}}u^{2} - \frac{25}{6} \]
+		נסמן $b = \frac{-227}{6}, b= \frac{-25}{6}$ ואז 
+		\[ u = \frac{-b \pm \sqrt{b - 4c}}{2} \]
+		ולכן: 
+		\[ v = \frac{u}{v} \]
+		
+	\end{enumerate}
+	\section{}
+	
+	
+	
+	\ndoc
+\end{document}

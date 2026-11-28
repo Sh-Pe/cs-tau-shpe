@@ -1,0 +1,43 @@
+\documentclass[]{../../../../tex/classes/homework}
+\usepackage{../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/theoremsSupport}
+
+
+\author{שחר פרץ}
+\title{מבוא להסתברות $\sim$ תרגיל בית 3}
+\begin{document}
+	\maketitle
+	\section{}
+	\begin{enumerate}
+		\item \textbf{שאלה. }בשידה שלוש מגירות. באחת זוג גרביים שחורי םוגאב לבנה, בשנייה זוג גרביים לבנים, ובשלישית גרב שחור וגרב לבן. נניח שבחרנו מגירה באקראי והוצאנו גרב באקראי. נבדוק מה הסיכוי שהגרב לבנה. 
+		
+		\textbf{פתרון. }נסמן את מרחב המדגם ב־$\Og = \{b_1,b_2,w_1,w_2,w_3,b_3w_4\}$. נסמן ב־$A_1 = \{b_1, b_2, w_1\}$, $A_2 = w_2,w_3$ ו־$A_3 = b_3,w_4$. נבחין שהמאורעות $A_1, A_2, A_3$ מתאים בדיוק לכך שהמגירה ה־$i$ נפתחה. נסמן ב־$W$ את המאורע שהגרב לבנה (כלומר $x \in \Og$ מהצורה $x = w_i$) ו־$B$ אם היא שחורה ($B \ni x = b_i$). נניח שבחרנו מגירה בהסתברות אחידה, אז $\p(A_1) = \p(A_2) = \p(A_3) = \frac{1}{3}$, ונניח שהוצאנו ממגירה גרב באקראי. מהגדרת כל אחד מהאירועים: 
+		\begin{align*}
+			\p(B \mid A_1) = \frac{1}{3} && \p(B \mid A_2) = 0 && \p(B \mid A_3) = \frac{1}{2}
+		\end{align*}
+		ומהסתברות שלמה: 
+		\[ \p(B) = \p(B \mid A_1)\p(A_1) + \p(B \mid A_2)\p(A_2) + \p(B \mid A_3)\p(A_3) = \frac{1}{3} \cdot \frac{1}{3} + 0 + \frac{1}{2} \cdot \frac{1}{3} = \frac{1}{9} + \frac{1}{6} \]
+		\item נחשב את ההסתברות ששלהבת וחרדון עומדים בשורה ה־$k$ בהינתן שהמשחק הסתיים בתיקו. 
+		
+		נסמן ב־$A_k$ את המאורע בו שלהבת עומדת בשורה ה־$k$ וב־$B_k$ את המאורע בו חרדון עומד בשורה ה־$k$. נסמן ב־$C$ את המאורע בו המשחק הסתיים בתיקו, כלומר $C_k = \bigcup_{k = 1}^{n}A_k \cap B_k$. נחשב את: 
+		\[ \p(A_k \cap B_k \mid C) = \frac{\p(A_k \cap B_k \cap C)}{\p(C)} = \frac{\p(A_k \cap B_k)}{\p(C)} \]
+		שכן $A_k \cap B_k \subset C$. נזכר ששבוע שעבר חשבנו ומצאנו ש־$\p(C)= \frac{2n + 1}{6}$. עוד מצאנו ש־$\p(A_k \cap B_k) = \p(A_k)\p(B_k) = \cl{\frac{k}{n(n + 1)}}^{2}$ (כי $A_k, B_k$ בלתי־תלויים). סה''כ: 
+		\[ \p(A_k \cap B_k \mid C) = \frac{\frac{k^{2}}{(n^{2} + n)^{2}}}{\frac{2n + 1}{6}} = \frac{6k^{2}}{n(2n + 1)(n + 1)} \]
+		זו כמובן תוצאה לא הגיונית בעליל ואח''כ אבדוק את התשובה הזו שוב. 
+	\end{enumerate}
+	
+	\section{}
+	נאמר ש־$A$ \textit{מחזק את $B$} אם $\p(B \mid A) > \p(B)$. נסמן $A \to B$. וכיח ונפריך טענות. 
+	
+	\begin{enumerate}
+		\item נפריך שאם $A \to B \land B \to C$ אז $A \to C$. \begin{proof}[הפרכה]
+			נתבונן במרחב 
+		\end{proof}
+		\item נפריך שאם $A \to B$ אז $B \to A$. \begin{proof}
+			לדוגמה 
+		\end{proof}
+	\end{enumerate}
+	
+	\ndoc
+\end{document}

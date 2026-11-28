@@ -1,0 +1,64 @@
+\documentclass[]{../../../../tex/classes/styledArticle}
+\usepackage{../../../../tex/packages/hebrewSupport}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/theoremsSupport}
+
+
+\newcommand\og {\omega}
+
+\author{שחר פרץ}
+\title{מבוא להסתברות $\sim$ \textit{הרצאה 2}}
+\begin{document}
+	\maketitle
+	\textbf{מרצה: }לא יודע לא הייתי בהרצאה הראשונה
+	ניסינו להגדיר מה הוא מרחב הסתברות בדיד, וראינו שיש לנו קבוצה $\Og$ (בקורס שלנו – בת מנייה) שקוראים לה מרחב המידה. דיברנו על $\omega \in \Omega$ שהיא תוצאה אפשרית, ודיברנו על מאורע שהוא $A \subset \Og$. הגדרנו גם $\ac \subset 2^{\Omega}$ שלה קראנו מרחב המאורעות, וציינו שהיא \ס־אלגברה על $\Og$. בקורס שלנו, משום שהכל בדיד ונחמד, מרחב המאורעות בד''כ יהיה $A = 2^{\Omega}$. 
+	
+	בגישה האקסיומתית: 
+	\defi{מרחב $(\Omega, \ac, \rho)$ כך ש־$\ac \subset 2^{\Omega}$ היא \ס־אלגברה ו־$\rho \co \ac \to \Omega$ נקראת \textit{מרחב הסתברות בדיד} אם: 
+	\begin{enumerate}
+		\item אי־שליליות: \hfil $\forall A \in \ac \co \rho(A) \ge 0$ \\
+		\item מידת הסתברות: \hfil $\rho(\Omega) = 1$ \\
+		\item תת־\ס־אדטיביות: \hfil $\forall \{A_i\}_{i = 1}^{\infty} \co (A_i \cap A_{j} \neq \vn \iff i = j) \implies \rho\!\cl{\bigcup_{i = 1}^{\infty}A_i} = \sum_{i = 1}^{\infty}\rho(A_i)$
+	\end{enumerate}}
+	\rmark{בקורס שלנו תמיד נגדיר $\ac = 2^{\Omega}$ לצורך הפשטות, שכן מרחב ההסתברות שלנו בדיד ונחמדי. בעצם בכך שלושת ההגדרות לעיל הופכות להיות שקולות ל־: 
+	\begin{itemize}
+		\item \hfil $\rho(\Omega) = 1$ 
+		\item \hfil $\forall \wg \in \Omega \co \rho(\omega) \ge 0 $ \\
+		\item \hfil $\forall A \subset \Omega \co \rho(A) = \sum_{\omega \in A} \rho(\omega)$
+	\end{itemize}}
+	\clm{אם $A \subset B$, אז $\rho(A \setminus B) = \rho(B) - \rho(A)$. }
+	\begin{proof}
+		\[ \rho(B) = \rho(A \uplus B \setminus A) = \rho(A) + \rho(B \setminus A) \implies \rho(B \setminus A) = \rho(B) - \rho(A) \]
+	\end{proof}
+	\begin{Collary}[הכלה והדחה]
+		\[ \forall A, B \subset \Omega \co \rho(A \cup B) = \rho(A) + \rho(B ) - \rho(A \cap B) \]
+	\end{Collary}
+	\begin{proof}
+		\[ \rho(A \cup B) = \rho(A \uplus (B \setminus A)) = \rho(A \uplus (B \setminus (A \cap B))) \]
+	\end{proof}
+	באופן דומה נוכל לחשב הכלה והדחה ל־3 מאורעות:
+	\[ \rho(A \cup B \cup C) = \rho(A) + \rho(B) + \rho(C) - \rho(A \cap B) - \rho(B \cap C) - \rho (A \cap C) + \rho(A \cap B \cap C) \]
+	
+	ובאופן כללי יותר, כמו שראינו בבדידה 2: 
+	\[ \rho\!\cl{\bigcup_{i = 1}^{\infty}A_i} = \sum_{\mathclap{I \subset [n]} (-1)^{\sof I + 1} \rho\!\cl{\bigcap_{i \in I}A_i}} \]
+	
+	\begin{Claim}[חסם האיחוד]
+		לכל סדרה $\{A_i\}_{i = 1}^{\infty}$, מתקיים: 
+		\[ \rho\!\cl{\bigcup_{i = 1}^{\infty}A_i} \le \sum_{i =1}^{\infty}\rho(A_i) \]
+	\end{Claim}\begin{proof}
+		אותה ההוכחה של תת־\ס־אדטיביות מממשיות. כלומר נגדיר $B_1 = A_1$ ו־$B_i = A_i \setminus A_{i - 1}$ לכל $i \ge 2$. ואז: 
+		\[ \rho\!\cl{\bigcup_{i = 1}^{\infty}A_i} = \rho\!\cl{\biguplus_{i = 1}^{\infty}B_i} = \sum_{i = 1}^{\infty}\rho(B_i) \le \sum_{i = 1}^{\infty}\rho(A_i) \]
+		כאשר השוויון האחרון נכון כי $A_i \subset B_i \implies \rho(A_i) \le \rho(B_i)$
+	\end{proof}
+	
+	\textbf{דוגמה. }מטילים 2 קוביות וסוכמים את התוצאות. במקרה הזה מרחב המדרג הוא $\Omega = \{2 , 3 \dots 12\}$. מה ההסתברות שהסכום יהיה $5$? נרצה לבנות מרחב מדגם אחיד (סימטרי) שבו יהיה קל יותר לענות על התוצאה. נגדיר מרחב מדגם כזה ע''י $\Omega = \{(i, j) \mid i, j \in [6]\}$. נתאר מאורע $A$ שבו הסכום הוא $5$, ונבחין ש־$A = \{(1, 4), (2, 3), (3, 2), (4, 1)\}$. משום שזהו מרחב מדגם אחיד בבירור $\rho(A) = \frac{\sof A}{n} = \frac{4}{36}$
+	
+	\defi{מרחב מדגם \textit{אחיד} (או \textit{סמטרי}) הוא מרחב מדגם שבו $\sof \Omega = n$ וכן $\forall \omega \in \Og \co \rho(\omega) = \frac{1}{n}$}
+	
+	\subsubsection{מספרי רמזי}
+	בהינתן גרף $G = (V, E)$. רמזי שאל את השאלה הבאה: האם ניתן לייצר גרף בעל $5$ קודקודים בו לא קיים משולש (ת''ק של $3$ קודקודים) שכל הקשתות שבו נמצאות בגרף חסרות מן הגרף? 
+	
+	התשובה חיובית. יש גרף כזה. באופן כללי שואלים בגרף עם $n$ קודקודים האם יש משולש מונוכרומטי. 
+	
+	\ndoc
+\end{document}
