@@ -1,79 +1,24 @@
-%! ~~~ Packages Setup ~~~ 
 \documentclass[]{article}
-\usepackage{lipsum}
-\usepackage{rotating}
 
+% Legacy preamble: shared packages (see tex/packages/legacy)
+\usepackage{../../../../tex/packages/legacy/legacyDesign}
+\usepackage{../../../../tex/packages/legacy/legacyHebrewBabel}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/legacy/legacyMathShortcuts}
 
-% Math packages
-\usepackage[usenames]{color}
-\usepackage{forest}
-\usepackage{ifxetex,ifluatex,amssymb,amsmath,mathrsfs,amsthm,witharrows,mathtools,mathdots}
-\usepackage{amsmath}
-\WithArrowsOptions{displaystyle}
-\renewcommand{\qedsymbol}{$\blacksquare$} % end proofs with \blacksquare. Overwrites the defualts. 
-
-% Deisgn
-\usepackage[margin=0.6in]{geometry}
-\usepackage{multicol}
-\usepackage[skip=4pt, indent=0pt]{parskip}
-\usepackage[normalem]{ulem}
-\forestset{default}
-\renewcommand\labelitemi{$\bullet$}
-\usepackage{titlesec}
+% File-specific preamble
 \titleformat{\section}[block]
 {\fontsize{15}{15}}
 {\sen \dotfill (\thesection)\she}
 {0em}
 {\MakeUppercase}
-
-
-% Hebrew initialzing
-\usepackage[bidi=basic]{babel}
-\PassOptionsToPackage{no-math}{fontspec}
-\babelprovide[main, import, Alph=letters]{hebrew}
-\babelprovide[import]{english}
-\babelfont[hebrew]{rm}{David CLM}
-\babelfont[hebrew]{sf}{David CLM}
-%\babelfont[english]{tt}{Monaspace Xenon}
-\usepackage[shortlabels]{enumitem}
-\newlist{hebenum}{enumerate}{1}
-
-% Language Shortcuts
-\newcommand\en[1] {\begin{otherlanguage}{english}#1\end{otherlanguage}}
-\newcommand\he[1] {\she#1\sen}
-\newcommand\sen   {\begin{otherlanguage}{english}}
-    \newcommand\she   {\end{otherlanguage}}
-\newcommand\del   {$ \!\! $}
-
-\newcommand\npage {\vfil {\hfil \textbf{\textit{המשך בעמוד הבא}}} \hfil \vfil \pagebreak}
-\newcommand\ndoc  {\dotfill \\ \vfil {\begin{center}
+\let\ndoc\relax \newcommand\ndoc  {\dotfill \\ \vfil {\begin{center}
             {\textbf{\textit{שחר פרץ, 2025}} \\
                 \scriptsize \textit{קומפל ב־}\en{\LaTeX}\,\textit{ ונוצר באמצעות תוכנה חופשית בלבד}}
     \end{center}} \vfil	}
-
-\newcommand{\rn}[1]{
-    \textup{\uppercase\expandafter{\romannumeral#1}}
-}
-
-\makeatletter
-\newcommand{\skipitems}[1]{
-    \addtocounter{\@enumctr}{#1}
-}
-\makeatother
-
-%! ~~~ Math shortcuts ~~~
-\newcommand\rc    {\right\rceil}
-\newcommand\lc    {\left\lceil}
-\newcommand\rf    {\right\rfloor}
-\newcommand\lf    {\left\lfloor}
-\newcommand\ceil  [1] {\lc #1 \rc}
-\newcommand\floor [1] {\lf #1 \rf}
-\newcommand\logn  {\log n}
-
-%! ~~~ Document ~~~
-
 \author{שחר פרץ}
 \title{\textit{מבנ''ת 10}}
+
 \begin{document}
     \maketitle
     \textbf{מרצה: }עמית ווינשטיין

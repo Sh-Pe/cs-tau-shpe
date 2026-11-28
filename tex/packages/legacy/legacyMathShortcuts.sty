@@ -1,0 +1,152 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{legacyMathShortcuts}[2026/11/28 v1.0 Legacy math shortcuts that differ from, or are missing in, mathShortcuts (load AFTER mathShortcuts)]
+\makeatletter
+\let\sqw\relax \newcommand\sqw{1}
+\let\squ\relax \newcommand\squ[4][1]{\fill[#4] (#2*\sqw,#3*\sqw) rectangle +(#1*\sqw,#1*\sqw);}
+\let\he\relax \newcommand\he[1] {\she#1\sen}
+\let\One\relax \newcommand\One   {\mathit{1}}
+\let\prm\relax \newcommand\prm   {\mathrm{p}}
+\let\arm\relax \newcommand\arm   {\mathrm{a}} % x86
+\let\brm\relax \newcommand\brm   {\mathrm{b}}
+\let\crm\relax \newcommand\crm   {\mathrm{c}}
+\let\drm\relax \newcommand\drm   {\mathrm{d}}
+\let\erm\relax \newcommand\erm   {\mathrm{e}}
+\let\frm\relax \newcommand\frm   {\mathrm{f}}
+\let\nrm\relax \newcommand\nrm   {\mathrm{n}}
+\let\vrm\relax \newcommand\vrm   {\mathrm{v}}
+\let\srm\relax \newcommand\srm   {\mathrm{s}}
+\let\rrm\relax \newcommand\rrm   {\mathrm{r}}
+\let\epsi\relax \newcommand\epsi  {\epsilon}
+\let\vepsi\relax \newcommand\vepsi {\varepsilon}
+\let\vphi\relax \newcommand\vphi  {\varphi}
+\let\dom\relax \DeclareMathOperator\dom   {dom}
+\let\Img\relax \DeclareMathOperator\Img   {Im}
+\let\range\relax \DeclareMathOperator\range {range}
+\let\slh\relax \newcommand\slh   {\overset{LH}{=}}
+\let\h\relax \newcommand\h     {\hat}
+\let\ve\relax \newcommand\ve    {\vec}
+\let\lv\relax \newcommand\lv    {\overrightarrow}
+\let\ol\relax \newcommand\ol    {\overline}
+\let\dx\relax \newcommand\dx    {\,\mathrm{d}x}
+\let\dt\relax \newcommand\dt    {\,\mathrm{d}t}
+\let\dtt\relax \newcommand\dtt   {\,\mathrm{d}\theta}
+\let\du\relax \newcommand\du    {\,\mathrm{d}u}
+\let\dv\relax \newcommand\dv    {\,\mathrm{d}v}
+\let\df\relax \newcommand\df    {\mathrm{d}f}
+\let\dfdx\relax \newcommand\dfdx  {\diff{f}{x}}
+\let\dit\relax \newcommand\dit   {\limhz \frac{f(x + h) - f(x)}{h}}
+\let\limh\relax \newcommand\limh  {\lim_{x \to 0}}
+\renewcommand\inf {\infty}
+\let\ninf\relax \newcommand  \ninf{-\inf}
+\let\Sym\relax \DeclareMathOperator{\Sym}     {Sym}
+\let\Asym\relax \DeclareMathOperator{\Asym}    {ASym}
+\let\lra\relax \newcommand\lra       {\leftrightarrow}
+\let\co\relax \newcommand\co        {\colon}
+\let\mut\relax \newcommand\mut[2]    {\left \la #1 \,\middle\vert\, #2 \right \ra}
+\let\ag\relax \newcommand\ag        {\alpha}
+\let\bg\relax \newcommand\bg        {\beta}
+\let\cg\relax \newcommand\cg        {\gamma}
+\let\dg\relax \newcommand\dg        {\delta}
+\let\eg\relax \newcommand\eg        {\epsi}
+\let\zg\relax \newcommand\zg        {\zeta}
+\let\hg\relax \newcommand\hg        {\eta}
+\let\tg\relax \newcommand\tg        {\theta}
+\let\ig\relax \newcommand\ig        {\iota}
+\let\kg\relax \newcommand\kg        {\keppa}
+\let\og\relax \newcommand\og        {\omicron}
+\let\rg\relax \newcommand\rg        {\rho}
+\let\sg\relax \newcommand\sg        {\sigma}
+\let\yg\relax \newcommand\yg        {\usilon}
+\let\wg\relax \newcommand\wg        {\omega}
+\let\Ag\relax \newcommand\Ag        {\Alpha}
+\let\Bg\relax \newcommand\Bg        {\Beta}
+\let\Cg\relax \newcommand\Cg        {\Gamma}
+\let\Dg\relax \newcommand\Dg        {\Delta}
+\let\Eg\relax \newcommand\Eg        {\Epsi}
+\let\Zg\relax \newcommand\Zg        {\Zeta}
+\let\Hg\relax \newcommand\Hg        {\Eta}
+\let\Tg\relax \newcommand\Tg        {\Theta}
+\let\Ig\relax \newcommand\Ig        {\Iota}
+\let\Kg\relax \newcommand\Kg        {\Keppa}
+\let\Lg\relax \newcommand\Lg        {\Lambda}
+\let\Og\relax \newcommand\Og        {\Omicron}
+\let\Rg\relax \newcommand\Rg        {\Rho}
+\let\Sg\relax \newcommand\Sg        {\Sigma}
+\let\Yg\relax \newcommand\Yg        {\Usilon}
+\let\Wg\relax \newcommand\Wg        {\Omega}
+\let\tl\relax \newcommand\tl    {\tilde}
+\let\sof\relax \newcommand\sof[1]    {\left | #1 \right |}
+\let\bs\relax \newcommand\bs    {\blacksquare}
+\let\dequadd\relax \newcommand\dequadd   {\dequad\duquad}
+\renewcommand\phi     {\varphi}
+\let\theo\relax \newcommand\theo  [1] {\begin{Theorem}#1\end{Theorem}}
+\let\rmark\relax \newcommand\rmark [1] {\begin{Remark}#1\end{Remark}}
+\let\lem\relax \newcommand\lem   [1] {\begin{Lemma}#1\end{Lemma}}
+\let\noti\relax \newcommand\noti  [1] {\begin{Notion}#1\end{Notion}}
+\let\limsi\relax \newcommand\limsi     {\limsup_{n \to \inf}}
+\let\limfi\relax \newcommand\limfi     {\liminf_{n \to \inf}}
+\let\amort\relax \DeclareMathOperator\amort   {amort}
+\let\worst\relax \DeclareMathOperator\worst   {worst}
+\let\type\relax \DeclareMathOperator\type    {type}
+\let\tim\relax \DeclareMathOperator\tim     {time}
+\let\dsList\relax \newcommand\dsList{
+    \sFunc{List}
+    \sFunc{Retrieve}
+    \SetKwFunction{RetrieveFirst}{Retrieve-First}
+    \SetKwFunction{RetrieveLast}{Retrieve-Last}
+    \sFunc{Delete}
+    \SetKwFunction{DeleteFirst}{Delete-First}
+    \SetKwFunction{DeleteLast}{Delete-Last}
+    \sFunc{Insert}
+    \SetKwFunction{InsertFirst}{Insert-First}
+    \SetKwFunction{InsertLast}{Insert-Last}
+    \sFunc{Shift}
+    \sFunc{Length}
+    \sFunc{Concat}
+    \sFunc{Plant}
+    \sFunc{Split}
+}
+\let\dsQueue\relax \newcommand\dsQueue{
+    \sFunc{Queue}
+    \sFunc{Enqueue}
+    \sFunc{Head}
+    \sFunc{Dequeue}
+}
+\let\dsStack\relax \newcommand\dsStack{
+    \sFunc{Stack}
+    \sFunc{Push}
+    \sFunc{Top}
+    \sFunc{Pop}
+}
+\let\dsVector\relax \newcommand\dsVector{
+    \sFunc{Vector}
+    \sFunc{Get}
+    \sFunc{Set}
+}
+\let\dsGraph\relax \newcommand\dsGraph{
+    \sFunc{Graph}
+    \sFunc{Edge}
+    \SetKwFunction{AddEdge}{Add-Edge}
+    \SetKwFunction{RemoveEdge}{Remove-Edge}
+    \sFunc{InDeg} \sFunc{OutDeg}
+}
+\let\sFunc\relax \newcommand\sFunc [1] {\SetKwFunction{#1}{#1}}
+\let\sData\relax \newcommand\sData [1] {\SetKwData{#1}{#1}}
+\let\sIO\relax \newcommand\sIO   [1] {\SetKwInOut{#1}{#1}}
+\let\io\relax \newcommand\io    [2] {\Input{#1}\Output{#2}\BlankLine}
+\let\other\relax \newcommand\other {\text{else}}
+\let\defi\relax \newcommand\defi  {\text{ definition}}
+\let\cost\relax \newcommand\cost  {\cos \theta}
+\let\importDs\relax \newcommand\importDs{
+	\dsList
+	\dsQueue
+	\dsStack
+	\dsVector
+	\dsGraph
+	\SetKwData{error}{\color{codered}error}
+	\SetKwInOut{Input}{input}
+	\SetKwInOut{Output}{output}
+	\SetKwRepeat{Do}{do}{while}
+	\SetKwData{Null}{\color{codeblue}null}
+}
+\makeatother

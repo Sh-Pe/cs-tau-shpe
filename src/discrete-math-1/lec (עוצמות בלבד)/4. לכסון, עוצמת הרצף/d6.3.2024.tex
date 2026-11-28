@@ -1,105 +1,18 @@
 \documentclass[]{article}
 
-% Math packages
-\usepackage[usenames]{color}
-\usepackage{ifxetex,ifluatex,amsmath,amssymb,mathrsfs,amsthm,witharrows}
-\renewcommand{\qedsymbol}{$\blacksquare$} % end proofs with \blacksquare. Overwrites the defualts. 
-\usepackage{cancel,bm}
+% Legacy preamble: shared packages (see tex/packages/legacy)
+\def\LegacyGeometryOptions{legalpaper, margin=0.3in}
+\usepackage{../../../../tex/packages/legacy/legacyDesign}
+\usepackage{../../../../tex/packages/legacy/legacyHebrewPolyglossia}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/legacy/legacyMathShortcuts}
 
-% Deisgn
-\usepackage[legalpaper, margin=0.3in]{geometry}
-\usepackage[skip=4pt, indent=0pt]{parskip}
-\usepackage[normalem]{ulem}
-\renewcommand\labelitemi{$\bullet$}
-
-% Hebrew initialzing
-\usepackage{polyglossia}
-\setmainlanguage{hebrew}
-\setotherlanguage{english}
-\newfontfamily\hebrewfont[Script=Hebrew]{David CLM}
-
-% Math shortcuts
-
-\newcommand\N     {\mathbb{N}}
-\newcommand\Z     {\mathbb{Z}}
-\newcommand\R     {\mathbb{R}}
-\newcommand\Q     {\mathbb{Q}}
-
-\newcommand\ml    {\ell}
-\newcommand\mj    {\jmath}
-\newcommand\mi    {\imath}
-
-\newcommand\powerset {\mathcal{P}}
-\newcommand\ps    {\mathcal{P}}
-\newcommand\pc    {\mathcal{P}}
-\newcommand\ac    {\mathcal{A}}
-\newcommand\bc    {\mathcal{B}}
-\newcommand\cc    {\mathcal{C}}
-\newcommand\dc    {\mathcal{D}}
-\newcommand\ec    {\mathcal{E}}
-\newcommand\fc    {\mathcal{F}}
-\newcommand\nc    {\mathcal{N}}
-
-\newcommand\siff  {\longleftrightarrow}
-\newcommand\ssiff {\leftrightarrow}
-\newcommand\so    {\longrightarrow}
-\newcommand\sso   {\rightarrow}
-
-\newcommand\epsi  {\epsilon}
-\newcommand\vepsi {\varepsilon}
-\newcommand\vphi  {\varphi}
-
-\newcommand\Neven {\N_{\mathrm{even}}}
-\newcommand\Nodd  {\N_{\mathrm{odd }}}
-\newcommand\Zeven {\Z_{\mathrm{even}}}
-\newcommand\Zodd  {\Z_{\mathrm{odd }}}
-\newcommand\Np    {\N_+}
-
-\newcommand\open  {\big(}
-\newcommand\qopen {\quad\big(}
-\newcommand\close {\big)}
-\newcommand\also  {\text{, }}
-\newcommand\defi  {\text{ definition}}
-\newcommand\defis {\text{ definitions}}
-\newcommand\given {\text{given }}
-\newcommand\case  {\text{if }}
-\newcommand\syx   {\text{ syntax}}
-\newcommand\rle   {\text{ rule}}
-\newcommand\other {\text{else}}
-\newcommand\set   {\ell et \text{ }}
-
-\newcommand\ra    {\rangle}
-\newcommand\la    {\langle}
-
-\newcommand\oto   {\leftarrow}
-
-\newcommand\QED   {\quad\quad\mathscr{Q.E.D.}\;\;\blacksquare}
-\newcommand\QEF   {\quad\quad\mathscr{Q.E.F.}}
-\newcommand\eQED  {\mathscr{Q.E.D.}\;\;\blacksquare}
-\newcommand\eQEF  {\mathscr{Q.E.F.}}
-\newcommand\jQED  {\mathscr{Q.E.D.}}
-
-\newcommand\dom   {\text{dom}}
-\newcommand\Img   {\text{Im}}
-\newcommand\range {\text{range}}
-
-\newcommand\trio  {\triangle}
-
-\newcommand\rc    {\right\rceil}
-\newcommand\lc    {\left\lceil}
-\newcommand\rf    {\right\rfloor}
-\newcommand\lf    {\left\lfloor}
-
-\newcommand\lex   {<_{lex}}
-
-\newcommand\bs    {\blacksquare}
-
-\newcommand\az    {\aleph_0}
+% File-specific preamble
+\let\dom\relax \newcommand\dom   {\text{dom}}
+\let\Img\relax \newcommand\Img   {\text{Im}}
+\let\range\relax \newcommand\range {\text{range}}
 \newcommand\anz   {\aleph}
 \newcommand\azz   {2^{\aleph_0}}
-
-\newcommand\n     {$n$־יה\ }
-
 \title{מתמטיקה בדידה – עוצמות 4}
 \author{שחר פרץ}
 \date{6 למרץ 2024}

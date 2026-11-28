@@ -1,44 +1,24 @@
-%! ~~~ Packages Setup ~~~ 
 \documentclass[]{article}
-\usepackage{algorithm2e}
 
+% Legacy preamble: shared packages (see tex/packages/legacy)
+\usepackage{../../../../tex/packages/legacy/legacyDesign}
+\usepackage{../../../../tex/packages/legacy/legacyHebrewBabel}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/legacy/legacyMathShortcuts}
+\usepackage{../../../../tex/packages/legacy/legacyHyperref}
 
-% Math packages
-\usepackage[usenames]{color}
-\usepackage{forest}
-\usepackage{ifxetex,ifluatex,amssymb,amsmath,mathrsfs,amsthm,witharrows,mathtools,mathdots}
-\usepackage{amsmath}
-\WithArrowsOptions{displaystyle}
-\renewcommand{\qedsymbol}{$\blacksquare$} % end proofs with \blacksquare. Overwrites the defualts. 
-\usepackage{cancel,bm}
-\usepackage[thinc]{esdiff}
-
-
-% tikz
-\usepackage{tikz}
-\usetikzlibrary{graphs}
-
-% Deisgn
-\usepackage[labelfont=bf]{caption}
-\usepackage[margin=0.6in]{geometry}
-\usepackage{multicol}
-\usepackage[skip=4pt, indent=0pt]{parskip}
-\usepackage[normalem]{ulem}
-\forestset{default}
-\renewcommand\labelitemi{$\bullet$}
-\usepackage{titlesec}
+% File-specific preamble
+% Logic & sets shorcuts
+% Greek Letters
+% DS
+% Algorithems
 \titleformat{\section}[block]
 {\fontsize{15}{15}}
 {\sen \dotfill (\thesection)\dotfill\she}
 {0em}
 {\MakeUppercase}
-\usepackage{graphicx}
-\graphicspath{ {./} }
-
-\usepackage[colorlinks]{hyperref}
 \definecolor{mgreen}{RGB}{25, 160, 50}
 \definecolor{mblue}{RGB}{30, 60, 200}
-\usepackage{hyperref}
 \hypersetup{
 	colorlinks=true,
 	citecolor=mgreen,
@@ -46,147 +26,10 @@
 	urlcolor=mblue,
 	pdftitle={LaTeX document by Shahar Perets}
 }
-
-
-% Hebrew initialzing
-\usepackage[bidi=basic]{babel}
-\PassOptionsToPackage{no-math}{fontspec}
-\babelprovide[main, import, Alph=letters]{hebrew}
-\babelprovide[import]{english}
-\babelfont[hebrew]{rm}{David CLM}
-\babelfont[hebrew]{sf}{David CLM}
-%\babelfont[english]{tt}{Monaspace Xenon}
-\usepackage[shortlabels]{enumitem}
-\newlist{hebenum}{enumerate}{1}
-
-% Language Shortcuts
-\newcommand\en[1] {\begin{otherlanguage}{english}#1\end{otherlanguage}}
-\newcommand\he[1] {\she#1\sen}
-\newcommand\sen   {\begin{otherlanguage}{english}}
-	\newcommand\she   {\end{otherlanguage}}
-\newcommand\del   {$ \!\! $}
-
-\newcommand\npage {\vfil {\hfil \textbf{\textit{המשך בעמוד הבא}}} \hfil \vfil \pagebreak}
-\newcommand\ndoc  {\dotfill \\ \vfil {\begin{center}
+\let\ndoc\relax \newcommand\ndoc  {\dotfill \\ \vfil {\begin{center}
 			{\textbf{\textit{שחר פרץ, 2025}} \\
 				\scriptsize \textit{קומפל ב־}\en{\LaTeX}\,\textit{ ונוצר באמצעות תוכנה חופשית בלבד}}
 	\end{center}} \vfil	}
-
-\newcommand{\rn}[1]{
-	\textup{\uppercase\expandafter{\romannumeral#1}}
-}
-
-\makeatletter
-\newcommand{\skipitems}[1]{
-	\addtocounter{\@enumctr}{#1}
-}
-\makeatother
-
-%! ~~~ Math shortcuts ~~~
-
-% Letters shortcuts
-\newcommand\N     {\mathbb{N}}
-\newcommand\Z     {\mathbb{Z}}
-\newcommand\R     {\mathbb{R}}
-\newcommand\Q     {\mathbb{Q}}
-\newcommand\C     {\mathbb{C}}
-\newcommand\One   {\mathit{1}}
-
-\newcommand\ml    {\ell}
-\newcommand\mj    {\jmath}
-\newcommand\mi    {\imath}
-
-\newcommand\powerset {\mathcal{P}}
-\newcommand\ps    {\mathcal{P}}
-\newcommand\pc    {\mathcal{P}}
-\newcommand\ac    {\mathcal{A}}
-\newcommand\bc    {\mathcal{B}}
-\newcommand\cc    {\mathcal{C}}
-\newcommand\dc    {\mathcal{D}}
-\newcommand\ec    {\mathcal{E}}
-\newcommand\fc    {\mathcal{F}}
-\newcommand\nc    {\mathcal{N}}
-\newcommand\vc    {\mathcal{V}} % Vance
-\newcommand\sca   {\mathcal{S}} % \sc is already definded
-\newcommand\rca   {\mathcal{R}} % \rc is already definded
-
-\newcommand\prm   {\mathrm{p}}
-\newcommand\arm   {\mathrm{a}} % x86
-\newcommand\brm   {\mathrm{b}}
-\newcommand\crm   {\mathrm{c}}
-\newcommand\drm   {\mathrm{d}}
-\newcommand\erm   {\mathrm{e}}
-\newcommand\frm   {\mathrm{f}}
-\newcommand\nrm   {\mathrm{n}}
-\newcommand\vrm   {\mathrm{v}}
-\newcommand\srm   {\mathrm{s}}
-\newcommand\rrm   {\mathrm{r}}
-
-\newcommand\Si    {\Sigma}
-
-% Logic & sets shorcuts
-\newcommand\siff  {\longleftrightarrow}
-\newcommand\ssiff {\leftrightarrow}
-\newcommand\so    {\longrightarrow}
-\newcommand\sso   {\rightarrow}
-
-\newcommand\epsi  {\epsilon}
-\newcommand\vepsi {\varepsilon}
-\newcommand\vphi  {\varphi}
-\newcommand\Neven {\N_{\mathrm{even}}}
-\newcommand\Nodd  {\N_{\mathrm{odd }}}
-\newcommand\Zeven {\Z_{\mathrm{even}}}
-\newcommand\Zodd  {\Z_{\mathrm{odd }}}
-\newcommand\Np    {\N_+}
-
-% Set theory shortcuts
-\newcommand\ra    {\rangle}
-\newcommand\la    {\langle}
-
-\newcommand\QED   {\quad\quad\mathscr{Q.E.D.}\;\;\blacksquare}
-\newcommand\QEF   {\quad\quad\mathscr{Q.E.F.}}
-\newcommand\eQED  {\mathscr{Q.E.D.}\;\;\blacksquare}
-\newcommand\eQEF  {\mathscr{Q.E.F.}}
-\newcommand\jQED  {\mathscr{Q.E.D.}}
-
-\DeclareMathOperator\dom   {dom}
-\DeclareMathOperator\Img   {Im}
-\DeclareMathOperator\range {range}
-
-\newcommand\trio  {\triangle}
-
-\newcommand\rc    {\right\rceil}
-\newcommand\lc    {\left\lceil}
-\newcommand\rf    {\right\rfloor}
-\newcommand\lf    {\left\lfloor}
-\newcommand\ceil  [1] {\lc #1 \rc}
-\newcommand\floor [1] {\lf #1 \rf}
-
-\newcommand\lex   {<_{lex}}
-
-\newcommand\az    {\aleph_0}
-\newcommand\uaz   {^{\aleph_0}}
-\newcommand\al    {\aleph}
-\newcommand\ual   {^\aleph}
-\newcommand\taz   {2^{\aleph_0}}
-\newcommand\utaz  { ^{\left (2^{\aleph_0} \right )}}
-\newcommand\tal   {2^{\aleph}}
-\newcommand\utal  { ^{\left (2^{\aleph} \right )}}
-\newcommand\ttaz  {2^{\left (2^{\aleph_0}\right )}}
-
-\newcommand\n     {$n$־יה\ }
-
-% Math A&B shortcuts
-\newcommand\logn  {\log n}
-\newcommand\logx  {\log x}
-\newcommand\lnx   {\ln x}
-
-\newcommand\seq   {\overset{!}{=}}
-\newcommand\slh   {\overset{LH}{=}}
-\newcommand\sle   {\overset{!}{\le}}
-\newcommand\sge   {\overset{!}{\ge}}
-\newcommand\sll   {\overset{!}{<}}
-\newcommand\sgg   {\overset{!}{>}}
 \newcommand\sna   {\overset{(1)}{=}}
 \newcommand\snb   {\overset{(2)}{=}}
 \newcommand\snc   {\overset{(3)}{=}}
@@ -195,160 +38,14 @@
 \newcommand\snf   {\overset{(6)}{=}}
 \newcommand\sng   {\overset{(7)}{=}}
 \newcommand\snh   {\overset{(8)}{=}}
-
-\newcommand\h     {\hat}
-\newcommand\ve    {\vec}
-\newcommand\lv    {\overrightarrow}
-\newcommand\ol    {\overline}
-
-\DeclareMathOperator{\atant}  {atan2} 
-\DeclareMathOperator{\Sp}     {span} 
-\DeclareMathOperator{\sgn}    {sgn} 
-\DeclareMathOperator{\row}    {Row} 
-\DeclareMathOperator{\adj}    {adj} 
-\DeclareMathOperator{\rk}     {rank} 
-\DeclareMathOperator{\col}    {Col} 
-\DeclareMathOperator{\tr}     {tr}
-
-\newcommand\dx    {\,\mathrm{d}x}
-\newcommand\dt    {\,\mathrm{d}t}
-\newcommand\dtt   {\,\mathrm{d}\theta}
-\newcommand\du    {\,\mathrm{d}u}
-\newcommand\dv    {\,\mathrm{d}v}
-\newcommand\df    {\mathrm{d}f}
-\newcommand\dfdx  {\diff{f}{x}}
-\newcommand\dit   {\limhz \frac{f(x + h) - f(x)}{h}}
-
-\newcommand\nt[1] {\frac{#1}{#1}}
-
-\newcommand\limz  {\lim_{x \to 0}}
-\newcommand\limxz {\lim_{x \to x_0}}
-\newcommand\limi  {\lim_{x \to \infty}}
-\newcommand\limh  {\lim_{x \to 0}}
-\newcommand\limni {\lim_{x \to - \infty}}
-\newcommand\limpmi{\lim_{x \to \pm \infty}}
-
-\newcommand\ta    {\theta}
-\newcommand\ap    {\alpha}
-
-\renewcommand\inf {\infty}
-\newcommand  \ninf{-\inf}
-
-% Combinatorics shortcuts
-\newcommand\sumnk     {\sum_{k = 0}^{n}}
-\newcommand\sumni     {\sum_{i = 0}^{n}}
-\newcommand\sumnko    {\sum_{k = 1}^{n}}
-\newcommand\sumnio    {\sum_{i = 1}^{n}}
-\newcommand\sumai     {\sum_{i = 1}^{n} A_i}
-\newcommand\nsum[2]   {\reflectbox{\displaystyle\sum_{\reflectbox{\scriptsize$#1$}}^{\reflectbox{\scriptsize$#2$}}}}
-
-% Greek Letters
-\newcommand\ag        {\alpha}
-\newcommand\bg        {\beta}
-\newcommand\cg        {\gamma}
-\newcommand\dg        {\delta}
-\newcommand\eg        {\epsi}
-\newcommand\zg        {\zeta}
-\newcommand\hg        {\eta}
-\newcommand\tg        {\theta}
-\newcommand\ig        {\iota}
-\newcommand\kg        {\keppa}
-\renewcommand\lg      {\lambda}
-\newcommand\og        {\omicron}
-\newcommand\rg        {\rho}
-\newcommand\sg        {\sigma}
-\newcommand\yg        {\usilon}
-\newcommand\wg        {\omega}
-
-\newcommand\Ag        {\Alpha}
-\newcommand\Bg        {\Beta}
-\newcommand\Cg        {\Gamma}
-\newcommand\Dg        {\Delta}
-\newcommand\Eg        {\Epsi}
-\newcommand\Zg        {\Zeta}
-\newcommand\Hg        {\Eta}
-\newcommand\Tg        {\Theta}
-\newcommand\Ig        {\Iota}
-\newcommand\Kg        {\Keppa}
-\newcommand\Lg        {\Lambda}
-\newcommand\Og        {\Omicron}
-\newcommand\Rg        {\Rho}
-\newcommand\Sg        {\Sigma}
-\newcommand\Yg        {\Usilon}
-\newcommand\Wg        {\Omega}
-
-% Other shortcuts
-\newcommand\tl    {\tilde}
-\newcommand\op    {^{-1}}
-
-\newcommand\sof[1]    {\left | #1 \right |}
-\newcommand\cl [1]    {\left ( #1 \right )}
-\newcommand\csb[1]    {\left [ #1 \right ]}
-\newcommand\ccb[1]    {\left \{ #1 \right \}}
-
-\newcommand\bs        {\blacksquare}
-\newcommand\dequad    {\!\!\!\!\!\!}
-\newcommand\dequadd   {\dequad\duquad}
-
-% DS
 \definecolor{codegreen}{rgb}{0,0.35,0}
 \definecolor{codegray}{rgb}{0.5,0.5,0.5}
 \definecolor{codenumber}{rgb}{0.1,0.3,0.5}
 \definecolor{codeblue}{rgb}{0,0,0.5}
 \definecolor{codered}{rgb}{0.5,0.03,0.02}
 \definecolor{codegray}{rgb}{0.96,0.96,0.96}
-
-\newcommand\limsi     {\limsup_{n \to \inf}}
-\newcommand\limfi     {\liminf_{n \to \inf}}
-
-\DeclareMathOperator\amort   {amort}
-\DeclareMathOperator\worst   {worst}
-\DeclareMathOperator\type    {type}
-\DeclareMathOperator\cost    {cost}
-\DeclareMathOperator\tim     {time}
+\let\cost\relax \DeclareMathOperator\cost    {cost}
 \DeclareMathOperator\BF      {BF}
-
-\newcommand\dsList{
-	\sFunc{List}
-	\sFunc{Retrieve}
-	\SetKwFunction{RetrieveFirst}{Retrieve-First}
-	\SetKwFunction{RetrieveLast}{Retrieve-Last}
-	\sFunc{Delete}
-	\SetKwFunction{DeleteFirst}{Delete-First}
-	\SetKwFunction{DeleteLast}{Delete-Last}
-	\sFunc{Insert}
-	\SetKwFunction{InsertFirst}{Insert-First}
-	\SetKwFunction{InsertLast}{Insert-Last}
-	\sFunc{Shift}
-	\sFunc{Length}
-	\sFunc{Concat}
-	\sFunc{Plant}
-	\sFunc{Split}
-}
-\newcommand\dsQueue{
-	\sFunc{Queue}
-	\sFunc{Enqueue}
-	\sFunc{Head}
-	\sFunc{Dequeue}
-}
-\newcommand\dsStack{
-	\sFunc{Stack}
-	\sFunc{Push}
-	\sFunc{Top}
-	\sFunc{Pop}
-}
-\newcommand\dsVector{
-	\sFunc{Vector}
-	\sFunc{Get}
-	\sFunc{Set}
-}
-\newcommand\dsGraph{
-	\sFunc{Graph}
-	\sFunc{Edge}
-	\SetKwFunction{AddEdge}{Add-Edge}
-	\SetKwFunction{RemoveEdge}{Remove-Edge}
-	\sFunc{InDeg} \sFunc{OutDeg}
-}
 \newcommand\dsDict{
     \SetKwFunction{Dict}{Dictionary}
     \sFunc{Search}
@@ -358,7 +55,7 @@
     \sFunc{Predecessor}
 %    exists: Insert, Delete
 }
-\newcommand\importDs{
+\let\importDs\relax \newcommand\importDs{
     \DontPrintSemicolon
 	\dsList
 	\dsQueue
@@ -375,16 +72,7 @@
     \SetKwData{True}{\color{codeblue}true}
     \SetKwData{False}{\color{codeblue}false}
 }
-
-
-% Algorithems
-\newcommand\sFunc [1] {\SetKwFunction{#1}{#1}}
-\newcommand\sData [1] {\SetKwData{#1}{#1}}
-\newcommand\sIO   [1] {\SetKwInOut{#1}{#1}}
 \newcommand\ttt   [1] {\sen \texttt{#1} \she\,}
-\newcommand\io    [2] {\Input{#1}\Output{#2}\BlankLine}
-\newcommand\ans   {\mathscr{A}\!\mathit{nswer}}
-
 \newcommand\alg[1]          {\sen\begin{algorithm}
         \importDs
         #1
@@ -392,11 +80,9 @@
 \newcommand\centerenv[1]    {\sen\begin{center}
         #1
     \end{center}\she}
-
-%! ~~~ Document ~~~
-
 \author{Shahar Perets}
 \title{Data Stractures $\sim$ Homework 3 $\sim$ \textit{2025B}}
+
 \begin{document}
 	\sen\maketitle\she
     \subsection*{הערות ומידע אישי}
