@@ -6,7 +6,7 @@
 \newcommand\q{\one}
 
 \author{שחר פרץ}
-\title{פונקציות ממשיות $\sim$ תרגיל בית 5}
+\title{פונקציות ממשיות $\sim$ \textit{תרגיל בית 5} $\sim$ פתרון חלקי}
 \begin{document}
 	\maketitle
 	\section{}
@@ -34,22 +34,29 @@
 		סה''כ $\mu_f$ מידת לבג־סטלטייס שמסכימה עם $\mu$ על ת''ק שיוצרת את ה־\ס־אלגברה (``אלמנטריות'') ולכן הן שוות. 
 	\end{proof}
 	
-	\section{}
-	נגדיר $f \co \R \to \R$ ע''י: 
-	\[ f(x) = \begin{cases}
-		0 & x \le 0 \\
-		x + 1 & 0 < x \le 1 \\
-		(x + 1)^{2} & x > 1
-	\end{cases} \]
-	\begin{enumerate}[(A)]
-		\item נחשב את $\mu_f\cl{\cl{\frac{1}{2}, \frac{3}{2}}}$. נבחין ש־: 
-		\[ \mu_f\cl{\cl{\frac{1}{2}, \frac{3}{2}}} = \sum_{n = 1}^{\infty}\mu_f \cl{} \]
-	\end{enumerate}
-	
+	\stepcounter{section}
+%	\section{}
+%	נגדיר $f \co \R \to \R$ ע''י: 
+%	\[ f(x) = \begin{cases}
+%		0 & x \le 0 \\
+%		x + 1 & 0 < x \le 1 \\
+%		(x + 1)^{2} & x > 1
+%	\end{cases} \]
+%	\begin{enumerate}[(A)]
+%		\item נחשב את $\mu_f\cl{\cl{\frac{1}{2}, \frac{3}{2}}}$. נבחין ש־: 
+%		\[ \mu_f\cl{\cl{\frac{1}{2}, \frac{3}{2}}} = \sum_{n = 1}^{\infty}\mu_f \cl{} \]
+%	\end{enumerate}
+%	
 	\section{}
 	יהי $(X, \Sg)$ מרחב מדיד. נוכיח שכל פונקציה מדידה $f \co X \to \R_{\ge 0}$ ניתן להצגה כסכום $\sum \frac{1}{n} \q_{A_n}$. 
 	\begin{proof}
-		content
+		נוכיח בשלבים. 
+		\begin{itemize}
+			\item \textbf{אינדיקטורים: }עבור האינדיקטורים של $A$, נוכל לבחור $A_{n \ge 2} = \vn$ ו־$A_1 = A$, ואז $\q_A = \sum_{n = 1}^{\infty}\frac{1}{n}A_n$. 
+%			\item \textbf{צירוף לינארי סופי: }עבור צירוף לינארי סופי של אינדיקטורים $\sum_{n = 1}^{N}a_n\q_{A_n}$ 
+			\item \textbf{פונקציות פשוטות: }בעבור פונקציות פשוטות: 
+			\[ \sum_{k = 1}^{\infty}a_k\q_{A_k} = \sum_{k = 1}^{\infty}a_k\sum_{n = 1}^{\infty}\frac{1}{n}\q_{A_n^{k}} = \sum_{n =1}^{\infty}\sum_{k= 1}^{\infty}\frac{a_k}{n}\q_{A_n^{k}} = \sum_{n = 1}^{\infty}\cl{\sum_{k= 1}^{\infty}\frac{a_k}{n}}\q_{\bigcup_{}} \]
+		\end{itemize}
 	\end{proof}
 	
 	\section{}
@@ -67,8 +74,31 @@
 	תהיינה $\mu, \nu$ מדיות בורל \ס־סופיות על $\R$. נוכיח ונפריך את הטענות הבאות. 
 	\begin{enumerate}[(A)]
 		\item \hfil $\cl{\forall a, b \in \Q\co \mu([a, b]) = \nu([a, b])} \implies \mu \equiv v$
-		\item \hfil $\cl{\forall t \in \R\co \mu([t, t + 1]) = \mu([t, t + 1])} \implies \mu \equiv v$
+		\begin{proof}
+			נוכיח שניתן ליצור באמצעות פעולות של \ס־אלגברה על מלבנים רציונליים, מלבנים אי רציונליים. אכן, לכל $p, q \in \R$ ניתן לבחור סדרות $a_n, b_n \in \Q$ כך ש־$a_n \to p, b_n \to q$ ו־$a_n \le p, b_n \ge q$ (זוהי תוצאה מחדו''א 1א). ואז: 
+			\[ [p, q] = \bigcap_{n = 1}^{\infty}[a_n, \, b_n] \]
+			כלומר ניתן ליצור את קבוצת המלבנים מתוך קבוצת המלבנים הרציונליים. לכן קבוצת המלבנים הרציונליים יוצרת את קבוצת המלבנים, דהיינו המלבנים הרציונליים יוצרים את ה־\ס־אלגברה של בורל. ממשפט (תוצאה של קרתאודורי),  משום שהן מסכימות על קבוצה שיוצרת ה־\ס־אלגברה של בורל, הן מסכימות על כל בורל. 
+		\end{proof}
+		\item \hfil $\cl{\forall t \in \R\co \mu([t, t + 1]) = \mu([t, t + 1])} \implies \mu \equiv v$\begin{proof}[הפרכה]
+			נתבונן במידת הצפיפות הבאה: 
+			\begin{align*}
+				f(x) = x - \floor{x} && \mu_f(f) \cod \begin{cases}
+					\int_A f \dd m & A \in \Lq(\R) \\
+					+\infty & \other
+				\end{cases}
+			\end{align*}
+			ובמידה $m_2 = \frac{1}{2}m$ כאשר $m$ מידת לבג על $\R$. נבחין ששתיהן מידות בורל, והמידה של הקבוצות $[t, t + 1]$ היא $\frac{1}{2}$ בשתי המידות. 
+		\end{proof}
 	\end{enumerate}
+	
+%	\section{}
+%	יהי $x \in [0, 1]$ הנתון בייצוג טראנרי $x = \sum_{k = 1}^{\infty} x_k3^{-k}$ עם $x_k \in \{0, 1, 2\}$. נגדיר: 
+%	\[ N(x) \cod \min\{k\ge 1, x_k = 1\} \]
+%	כאשר $N(x) = +\infty$ הקבוצה הריקה. נוכיח שפונקציית קנטור $f$ שווה ל־: 
+%	\[ f(x) = \frac{1}{2^{N(x)}} \cdot \sum_{k = 1}^{\mathclap{N(x) - 1}}\frac{x_k}{2^{k + 1}} \]
+%	\begin{proof}
+%		content
+%	\end{proof}
 	
 	\ndoc
 \end{document}

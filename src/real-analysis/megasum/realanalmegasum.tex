@@ -10,8 +10,6 @@
 \newcommand \eqs        {\vspace{-13pt}}
 \newcommand \eqsw       {\vspace{-3pt}}
 \newcommand\q   {\one}
-\newcommand\Lq          {L^{1}}
-\newcommand\Lp          {L^{p}}
 
 
 \author{שחר פרץ}
@@ -582,7 +580,7 @@
 	\end{itemize}}
 	
 	
-	\subsubsection{בניית קבוצה לא מדידה}
+	\subsubsection{בניית קבוצת ויטאלי}
 	\begin{Theorem}
 		קיימת קבוצה לא־מדידה (לבג) אמ''מ אקסיומת הבחירה (הרציפה). 
 	\end{Theorem}
@@ -1927,7 +1925,37 @@
 	
 	\npage
 	\section[אינטגרל ונגזרת]{\en{Integration and Differentiation}}
+	הגרסה המקבילה של ניוטון־לייבניץ לפונקציות אינטגרביליות לא דורשת רציפות, אלא רק אינטגרביליות לבג. זה מוביל אותנו למשפט הבא: 
+	\begin{Theorem}[משפט הגזירות של לבג]\label{theo:lebgdiff}
+		תהי $f \co [a, b] \to \R$ פונקציה אינטגרבילית לבג. נסמן: 
+		\[ \forall x \in [a, b] \co F(x) \cod \int_{[a, x]}\dequad f \dd m \]
+		אזי $F$ גזירה כב''מ ב־$[a, b]$ ו־$F' = f$ כב''מ. 
+	\end{Theorem}
+	\textbf{שאלה. }האם בהכרח $F$ גזירה בכל מקום? לאו דווקא. לדוגמה עבור פונקציית המדרגות הבאה: $f([0, 1]) = 1, f((1, 2)) = 0, f([2, 3]) = 1$ נקבל של־$F$ יש נקודות אי־גזירות ב־$1, 2$. באופן דומה אפשר לקחת לסדר דברים כך ש־$F$ לא תהיה גזירה בכל הרציונליים. 
 	
+	\exe{לכל קבוצה ממידה $0$, ישנה $f$ אינטגרבילית כך ש־$F(x)$ לא גזירה בקבוצה הנתונה. }
+	
+	\begin{proof}[הוכחת \ref{theo:lebgdiff}]
+		כדי להוכיח את המשפט נראה שכמעט לכל $x \in (a, b)$ מתקיים: 
+		\begin{gather*}
+			h  0, \ \frac{F(x + h) - F(x)}{h} \rrr{h \to 0^{+}}
+		\end{gather*}
+		אכן: 
+		\[  \frac{F(x + h) - F(x)}{h} = \frac{1}{h}\cl{\int_{[0, x + h]}\dequad f - \int_{[0, x]}\dequad f} = \int_{[x, x + h]}\dequad f \]
+		כלומר נרצה להראות ש־: 
+		\[ (1)\quad \quad\lim_{h \to 0^{+}} \frac{1}{h}\int_{[x, x + h]}\dequad f = f(x) \]
+		בנוסף, נרצה להראות שמטיעונים דומים ש־: 
+		\[ (2)\quad\quad \lim_{h \to 0^{-}} = \int f_{[x - h, x]} = f(x) \]
+		כדי לדון ב־$(1)$ וב־$(2)$ ביחד, נוכיח טענה יותר כללית. נוכיח שכמעט לכל $x \in [a, b]$, מתקיים:
+		\[ \lim_{\substack{\text{קטע} \ I \ni x \\ m(I) \to 0}} \frac{1}{m(I)}\int_I \! f = f(x) \]
+		כלומר, לכל $\eg > 0$, קיימת $\dg > 0$ כך שכל קטע $I \subset \R$ שמגיל את $x$ מקיים: 
+		\[ m(I) < \dg \implies \sof{\frac{1}{m(I)}\int_I \! f - f(x)} < \eg \]
+		הטענה הזו תהיה נכונה מהמשפט הבא: 
+		\begin{Theorem}
+			תהי $f \co \R^{d} \to \R$ אינטגרבילית. אז כמעט לכל $x \in \R^{d}$, מתקיים: 
+			\[ \lim_{\substack{B(y, r) \to x, \\ m(B) \to 0}}\frac{1}{m(B)}\int_B f = f(x) \]\eqsw
+		\end{Theorem}
+	\end{proof}
 	
 	\textbf{ההמשך יבוא} $\sim$ \nthlec{9}{10}
 	
