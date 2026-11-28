@@ -1,0 +1,30 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{legacyDesign}[2026/11/28 v1.0 Legacy page design and math/graphics packages (from the old baked-in preambles)]
+
+% Math packages
+\RequirePackage[usenames]{color}
+\RequirePackage{forest}
+\RequirePackage{ifxetex,ifluatex,amssymb,amsmath,mathrsfs,amsthm,witharrows,mathtools,mathdots,centernot}
+\WithArrowsOptions{displaystyle}
+\renewcommand{\qedsymbol}{$\blacksquare$} % end proofs with \blacksquare. Overwrites the defaults.
+\RequirePackage{cancel,bm}
+\RequirePackage[thinc]{esdiff}
+\RequirePackage{tikz}
+\usetikzlibrary{graphs}
+\RequirePackage{xcolor}
+\RequirePackage{lipsum}
+\RequirePackage{rotating}
+\RequirePackage{algorithm2e}
+
+% Page design
+\RequirePackage[labelfont=bf]{caption}
+\RequirePackage[margin=0.6in]{geometry}
+\RequirePackage{multicol}
+\RequirePackage[skip=4pt, indent=0pt]{parskip}
+\RequirePackage[normalem]{ulem}
+\forestset{default}
+\renewcommand\labelitemi{$\bullet$}
+\RequirePackage{titlesec}
+\RequirePackage{graphicx}
+\graphicspath{ {./} }
+

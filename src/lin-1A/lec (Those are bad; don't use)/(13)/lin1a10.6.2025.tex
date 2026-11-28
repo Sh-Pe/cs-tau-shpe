@@ -1,98 +1,22 @@
-%! ~~~ Packages Setup ~~~ 
 \documentclass[]{article}
-\usepackage{lipsum}
-\usepackage{rotating}
 
+% Legacy preamble: shared packages (see tex/packages/legacy)
+\usepackage{../../../../tex/packages/legacy/legacyDesign}
+\usepackage{../../../../tex/packages/legacy/legacyHebrewBabel}
+\usepackage{../../../../tex/packages/mathShortcuts}
+\usepackage{../../../../tex/packages/legacy/legacyMathShortcuts}
+\usepackage{../../../../tex/packages/legacy/legacyCode}
+\usepackage{../../../../tex/packages/legacy/legacyHyperref}
+\usepackage{../../../../tex/packages/legacy/legacyGothic}
+\usepackage{../../../../tex/packages/legacy/legacyCodeJava}
 
-% Math packages
-\usepackage[usenames]{color}
-\usepackage{forest}
-\usepackage{ifxetex,ifluatex,amssymb,amsmath,mathrsfs,amsthm,witharrows,mathtools,mathdots}
-\usepackage{amsmath}
-\WithArrowsOptions{displaystyle}
-\renewcommand{\qedsymbol}{$\blacksquare$} % end proofs with \blacksquare. Overwrites the defualts. 
-\usepackage{cancel,bm}
-\usepackage[thinc]{esdiff}
-
-
-% tikz
-\usepackage{tikz}
-\usetikzlibrary{graphs}
-\newcommand\sqw{1}
-\newcommand\squ[4][1]{\fill[#4] (#2*\sqw,#3*\sqw) rectangle +(#1*\sqw,#1*\sqw);}
-
-
-% code 
-\usepackage{algorithm2e}
-\usepackage{listings}
-\usepackage{xcolor}
-
-\definecolor{codegreen}{rgb}{0,0.35,0}
-\definecolor{codegray}{rgb}{0.5,0.5,0.5}
-\definecolor{codenumber}{rgb}{0.1,0.3,0.5}
-\definecolor{codeblue}{rgb}{0,0,0.5}
-\definecolor{codered}{rgb}{0.5,0.03,0.02}
-\definecolor{codegray}{rgb}{0.96,0.96,0.96}
-
-\lstdefinestyle{pythonstylesheet}{
-    language=Java,
-    emphstyle=\color{deepred},
-    backgroundcolor=\color{codegray},
-    keywordstyle=\color{deepblue}\bfseries\itshape,
-    numberstyle=\scriptsize\color{codenumber},
-    basicstyle=\ttfamily\footnotesize,
-    commentstyle=\color{codegreen}\itshape,
-    breakatwhitespace=false, 
-    breaklines=true, 
-    captionpos=b, 
-    keepspaces=true, 
-    numbers=left, 
-    numbersep=5pt, 
-    showspaces=false,                
-    showstringspaces=false,
-    showtabs=false, 
-    tabsize=4, 
-    morekeywords={as,assert,nonlocal,with,yield,self,True,False,None,AssertionError,ValueError,in,else},              % Add keywords here
-    keywordstyle=\color{codeblue},
-    emph={var, List, Iterable, Iterator},          % Custom highlighting
-    emphstyle=\color{codered},
-    stringstyle=\color{codegreen},
-    showstringspaces=false,
-    abovecaptionskip=0pt,belowcaptionskip =0pt,
-    framextopmargin=-\topsep, 
-}
-\newcommand\pythonstyle{\lstset{pythonstylesheet}}
-\newcommand\pyl[1]     {{\lstinline!#1!}}
-\lstset{style=pythonstylesheet}
-
-\usepackage[style=1,skipbelow=\topskip,skipabove=\topskip,framemethod=TikZ]{mdframed}
-\definecolor{bggray}{rgb}{0.85, 0.85, 0.85}
-\mdfsetup{leftmargin=0pt,rightmargin=0pt,innerleftmargin=15pt,backgroundcolor=codegray,middlelinewidth=0.5pt,skipabove=5pt,skipbelow=0pt,middlelinecolor=black,roundcorner=5}
-\BeforeBeginEnvironment{lstlisting}{\begin{mdframed}\vspace{-0.4em}}
-    \AfterEndEnvironment{lstlisting}{\vspace{-0.8em}\end{mdframed}}
-
-
-% Design
-\usepackage[labelfont=bf]{caption}
-\usepackage[margin=0.6in]{geometry}
-\usepackage{multicol}
-\usepackage[skip=4pt, indent=0pt]{parskip}
-\usepackage[normalem]{ulem}
-\forestset{default}
-\renewcommand\labelitemi{$\bullet$}
-\usepackage{titlesec}
+% File-specific preamble
+	%	pdfpagemode=FullScreen,
 \titleformat{\section}[block]
 {\fontsize{15}{15}}
 {\sen \dotfill (\thesection)\dotfill\she}
 {0em}
 {\MakeUppercase}
-\usepackage{graphicx}
-\graphicspath{ {./} }
-
-\usepackage[colorlinks]{hyperref}
-\definecolor{mgreen}{RGB}{25, 160, 50}
-\definecolor{mblue}{RGB}{30, 60, 200}
-\usepackage{hyperref}
 \hypersetup{
 <<<<<<<< HEAD:lin1A/lec/(13)/lin1a10.6.2025.tex
     colorlinks=true,
@@ -102,59 +26,25 @@
     pdftitle={Document by Shahar Perets},
     %	pdfpagemode=FullScreen,
 }
-\usepackage{yfonts}
-\def\gothstart#1{\noindent\smash{\lower3ex\hbox{\llap{\Huge\gothfamily#1}}}
-    \parshape=3 3.1em \dimexpr\hsize-3.4em 3.4em \dimexpr\hsize-3.4em 0pt \hsize}
-\def\frakstart#1{\noindent\smash{\lower3ex\hbox{\llap{\Huge\frakfamily#1}}}
-    \parshape=3 1.5em \dimexpr\hsize-1.5em 2em \dimexpr\hsize-2em 0pt \hsize}
 ========
 	colorlinks=true,
 	citecolor=mgreen,
 	linkcolor=black,
 	urlcolor=mblue,
 	pdftitle={Document by Shahar Perets},
-	%	pdfpagemode=FullScreen,
 }
 \usepackage{yfonts}
 \def\gothstart#1{\noindent\smash{\lower3ex\hbox{\llap{\Huge\gothfamily#1}}}
 	\parshape=3 3.1em \dimexpr\hsize-3.4em 3.4em \dimexpr\hsize-3.4em 0pt \hsize}
 \def\frakstart#1{\noindent\smash{\lower3ex\hbox{\llap{\Huge\frakfamily#1}}}
-	\parshape=3 1.5em \dimexpr\hsize-1.5em 2em \dimexpr\hsize-2em 0pt \hsize}
->>>>>>>> master:lin2A/lec/(20)/lin2a22.6.2025.tex
-
-
-
-% Hebrew initialzing
-\usepackage[bidi=basic]{babel}
-\PassOptionsToPackage{no-math}{fontspec}
-\babelprovide[main, import, Alph=letters]{hebrew}
-\babelprovide[import]{english}
-\babelfont[hebrew]{rm}{David CLM}
-\babelfont[hebrew]{sf}{David CLM}
-%\babelfont[english]{tt}{Monaspace Xenon}
-\usepackage[shortlabels]{enumitem}
-\newlist{hebenum}{enumerate}{1}
-
-% Language Shortcuts
-\newcommand\en[1] {\begin{otherlanguage}{english}#1\end{otherlanguage}}
-\newcommand\he[1] {\she#1\sen}
-\newcommand\sen   {\begin{otherlanguage}{english}}
-    \newcommand\she   {\end{otherlanguage}}
-\newcommand\del   {$ \!\! $}
-
-\newcommand\npage {\vfil {\hfil \textbf{\textit{המשך בעמוד הבא}}} \hfil \vfil \pagebreak}
-\newcommand\ndoc  {\dotfill \\ \vfil {\begin{center}
-            {\textbf{\textit{שחר פרץ, 2025}} \\
-                \scriptsize \textit{קומפל ב־}\en{\LaTeX}\,\textit{ ונוצר באמצעות תוכנה חופשית בלבד}}
-    \end{center}} \vfil	}
-
-\newcommand{\rn}[1]{
     \textup{\uppercase\expandafter{\romannumeral#1}}
 }
 
 \makeatletter
 \newcommand{\skipitems}[1]{
+\makeatletter
     \addtocounter{\@enumctr}{#1}
+\makeatother
 }
 \makeatother
 
@@ -392,6 +282,7 @@
 \newcommand\tomat     {\, \dequad \longrightarrow}
 \newcommand\pms[1]    {\begin{pmatrix}
         #1
+\makeatletter
 \end{pmatrix}}
 
 \newcommand\norm[1]   {\left \vert \left \vert #1 \right \vert \right \vert}
@@ -403,15 +294,30 @@
 \makeatletter
 \newlength\min@xx
 \newcommand*\xxrightarrow[1]{\begingroup
+\makeatother
+\makeatletter
     \settowidth\min@xx{$\m@th\scriptstyle#1$}
+\makeatother
+\makeatletter
     \@xxrightarrow}
 \newcommand*\@xxrightarrow[2][]{
+\makeatother
+\makeatletter
     \sbox8{$\m@th\scriptstyle#1$}  % subscript
+\makeatother
+\makeatletter
     \ifdim\wd8>\min@xx \min@xx=\wd8 \fi
+\makeatother
+\makeatletter
     \sbox8{$\m@th\scriptstyle#2$} % superscript
+\makeatother
+\makeatletter
     \ifdim\wd8>\min@xx \min@xx=\wd8 \fi
+\makeatother
+\makeatletter
     \xrightarrow[{\mathmakebox[\min@xx]{\scriptstyle#1}}]
     {\mathmakebox[\min@xx]{\scriptstyle#2}}
+\makeatother
     \endgroup}
 \makeatother
 
@@ -562,6 +468,7 @@
 
 \author{שחר פרץ}
 \title{\textit{אלגברה לינארית 1א $\sim$ מרחבים דואליים}}
+
 \begin{document}
     \maketitle
     

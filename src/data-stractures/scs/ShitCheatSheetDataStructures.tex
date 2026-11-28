@@ -1,84 +1,49 @@
+\documentclass[]{article}
+
+% Legacy preamble: shared packages (see tex/packages/legacy)
+\usepackage[paper=portrait,pagesize]{typearea}
+\def\LegacyGeometryOptions{margin=0.1in}
+\def\LegacyParskipOptions{skip=2pt, indent=0pt}
+\usepackage{../../../tex/packages/legacy/legacyDesign}
+\usepackage{../../../tex/packages/mathShortcuts}
+\usepackage{../../../tex/packages/legacy/legacyMathShortcuts}
+\usepackage{../../../tex/packages/legacy/legacyHyperref}
+
+% File-specific preamble
 % This program is free software: you can redistribute it and/or modify it under the te-
 % ms of the GNU General Public License as published by the Free Software Foundation, e-
 % ither version 3 of the License, or (at your option) any later version.
-% 
 % This program is distributed in the hope that it will be useful, but WITHOUT ANY WARR-
 % ANTY without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
 % PURPOSE. See the GNU General Public License for more details.
-% 
 % You should have received a copy of the GNU General Public License along with this pr- 
 % ogram. If not, see https://www.gnu.org/licenses/. 
-
-
-%! ~~~ Packages Setup ~~~ 
-\documentclass[]{article}
-\usepackage{lipsum}
-\usepackage[paper=portrait,pagesize]{typearea}
-
-
-% Math packages
-\usepackage[usenames]{color}
-\usepackage{forest}
-\usepackage{ifxetex,ifluatex,amssymb,amsmath,mathrsfs,amsthm,witharrows,mathtools,mathdots}
-\usepackage{amsmath}
-\WithArrowsOptions{displaystyle}
-\renewcommand{\qedsymbol}{$\blacksquare$} % end proofs with \blacksquare. Overwrites the defualts. 
-\usepackage{cancel,bm}
-\usepackage[thinc]{esdiff}
-
-
-% tikz
-\usepackage{tikz}
-\usetikzlibrary{graphs}
-\newcommand\sqw{1}
-\newcommand\squ[4][1]{\fill[#4] (#2*\sqw,#3*\sqw) rectangle +(#1*\sqw,#1*\sqw);}
-
-
-% code 
-\usepackage{algorithm2e}
-
-% Design
-\usepackage[labelfont=bf]{caption}
-\usepackage[margin=0.1in]{geometry}
+% Greek Letters
+% DS
+% Algorithms
 \usepackage{wrapfig,multicol}
-\usepackage[skip=2pt, indent=0pt]{parskip}
-\usepackage[normalem]{ulem}
-\forestset{default}
-
-\usepackage{titlesec}
 	\definecolor{secblue}{RGB}{0, 50, 180}
 	\titleformat{\section}[block]
 		{\fontsize{11}{11}}
 		{\regFont (\thesubsection) \!\!\dotfill}
 		{0em}
 		{\color{secblue}\fontsize{7}{6}\rmfamily\bfseries}
-	
 	\definecolor{subsecblue}{RGB}{10, 100, 180}
 	\titleformat{\subsection}[block]
 		{\fontsize{11}{11}}
 		{\regFont(\thesubsection) \hfill}
 		{0.5em}
 		{\bf\color{subsecblue}\regFont\bfseries}
-\usepackage{graphicx}
-\graphicspath{ {./} }
-
-\usepackage[colorlinks]{hyperref}
-\usepackage{hyperref}
 \hypersetup{pdftitle={SCS by Shahar Perets}}
-
-%\BeforeBeginEnvironment{alignat*}{\vspace{-17pt}}
-%\AfterEndEnvironment{alignat*}{\vspace{-19pt}}
 \BeforeBeginEnvironment{alignat}{\vspace{-17pt}}
 \AfterEndEnvironment{alignat}{\vspace{-27pt}}
 \BeforeBeginEnvironment{forest}{\vspace{-12pt}}
 \AfterEndEnvironment{forest}{\vspace{-7pt}}
 \BeforeBeginEnvironment{algorithm}{\vspace{-5pt}}
 \AfterEndEnvironment{algorithm}{\vspace{-5pt}}
-
 \newcommand\compactsubsection[1]        {\vspace{-10pt}\subsection{#1}\vspace{-6pt}}
 \newcommand\compactsection   [1]        {\vspace{-10pt}\section{#1}\vspace{-6pt}}
 \newcommand\subsectionrightaftersection {\vspace{10pt}}
-
 \theoremstyle{definition}
 \definecolor{theoColor}{RGB}{10, 100, 30}
 \newtheorem{Theorem}{\color{theoColor}Theorm}
@@ -87,116 +52,12 @@
 \definecolor{lemColor}{RGB}{90, 90, 10}
 \newtheorem{Lemma}{\color{lemColor}Lemma}
 \newtheorem{Remark}{\textit{Remark}}
-
-
-\newcommand\theo  [1] {\begin{Theorem}#1\end{Theorem}}
-\newcommand\defi  [1] {\begin{Definition}#1\end{Definition}}
-\newcommand\rmark [1] {\begin{Remark}#1\end{Remark}}
-\newcommand\lem   [1] {\begin{Lemma}#1\end{Lemma}}
-
-%! ~~~ Math shortcuts ~~~
-
-% Letters shortcuts
-\newcommand\N     {\mathbb{N}}
-\newcommand\Z     {\mathbb{Z}}
-\newcommand\R     {\mathbb{R}}
-\newcommand\Q     {\mathbb{Q}}
-\newcommand\C     {\mathbb{C}}
-\newcommand\E     {\mathbb{E}}
-
-\newcommand\powerset {\mathcal{P}}
-\newcommand\oc    {\mathcal{O}}
-\newcommand\zc    {\mathcal{Z}}
-
-\newcommand\Si    {\Sigma}
-
-\newcommand\epsi  {\epsilon}
-\newcommand\vepsi {\varepsilon}
-\newcommand\vphi  {\varphi}
-
-\newcommand\other {\mathrm{else}}
-\newcommand\set   {\ell et \text{ }}
-
-\newcommand\ra    {\rangle}
-\newcommand\la    {\langle}
-
-\newcommand\rc    {\right\rceil}
-\newcommand\lc    {\left\lceil}
-\newcommand\rf    {\right\rfloor}
-\newcommand\lf    {\left\lfloor}
-\newcommand\ceil  [1] {\lc #1 \rc}
-\newcommand\floor [1] {\lf #1 \rf}
-
-\newcommand\seq   {\overset{!}{=}}
-\newcommand\slh   {\overset{LH}{=}}
-\newcommand\sle   {\overset{!}{\le}}
-\newcommand\sge   {\overset{!}{\ge}}
-\newcommand\sll   {\overset{!}{<}}
-\newcommand\sgg   {\overset{!}{>}}
-
-\newcommand\ol    {\overline}
-
-\newcommand\ta    {\theta}
-\newcommand\ap    {\alpha}
-
-\renewcommand\inf {\infty}
-\newcommand  \ninf{-\inf}
-
-\newcommand\sumnk     {\sum_{k = 0}^{n}}
-\newcommand\sumni     {\sum_{i = 0}^{n}}
-\newcommand\sumnio    {\sum_{i = 1}^{n}}
-\newcommand\sumai     {\sum_{i = 1}^{n} A_i}
-\newcommand\co        {\colon}
-
-
-% Greek Letters
-\newcommand\ag        {\alpha}
-\newcommand\bg        {\beta}
-\newcommand\cg        {\gamma}
-\newcommand\dg        {\delta}
-\newcommand\eg        {\epsi}
-\newcommand\zg        {\zeta}
-\newcommand\hg        {\eta}
-\newcommand\tg        {\theta}
-\newcommand\ig        {\iota}
-\newcommand\kg        {\keppa}
-\renewcommand\lg      {\lambda}
-\newcommand\og        {\omicron}
-\newcommand\rg        {\rho}
-\newcommand\sg        {\sigma}
-\newcommand\yg        {\usilon}
-\newcommand\wg        {\omega}
-
-\newcommand\Dg        {\Delta}
-\newcommand\Wg        {\Omega}
-
-\newcommand\logn      {\log n}
-
-% Other shortcuts
-\newcommand\op    {^{-1}}
-
-\newcommand\sof[1]    {\left | #1 \right |}
-\newcommand\cl [1]    {\left ( #1 \right )}
-\newcommand\csb[1]    {\left [ #1 \right ]}
-\newcommand\ccb[1]    {\left \{ #1 \right \}}
-
-\newcommand\bs        {\blacksquare}
-\newcommand\dequad    {\!\!\!\!\!\!}
-\newcommand\dequadd   {\dequad\duquad}
-
-% DS
-\newcommand\limsi     {\limsup_{n \to \inf}}
-\newcommand\limfi     {\liminf_{n \to \inf}}
-
-\DeclareMathOperator\amort   {amort}
-\DeclareMathOperator\worst   {worst}
-\DeclareMathOperator\type    {type}
-\DeclareMathOperator\cost    {cost}
-\DeclareMathOperator\tim     {time}
-
+\let\defi\relax \newcommand\defi  [1] {\begin{Definition}#1\end{Definition}}
+\let\other\relax \newcommand\other {\mathrm{else}}
+\let\cost\relax \DeclareMathOperator\cost    {cost}
 \definecolor{codeblue}{rgb}{0,0,0.5}
 \definecolor{codegreen}{rgb}{0,0.35,0}
-\newcommand\importDs{
+\let\importDs\relax \newcommand\importDs{
 	\SetKwProg{Fn}{function}{ is}{end}
 	\SetKwData{error}{\color{codered}error}
 	\SetKwInOut{Input}{input}
@@ -206,23 +67,13 @@
 	\SetKwData{True}{\color{codeblue}true}
 	\SetKwData{False}{\color{codeblue}false}
 }
-
-
-% Algorithms
-\newcommand\sFunc [1] {\SetKwFunction{#1}{#1}}
-\newcommand\sData [1] {\SetKwData{#1}{#1}}
-\newcommand\sIO   [1] {\SetKwInOut{#1}{#1}}
-\newcommand\io    [2] {\Input{#1}\Output{#2}\BlankLine}
-
-%! ~~~ Document ~~~
-
 \newcommand\regFont   {\fontsize{5}{6}\rmfamily}
 \newcommand\tableFont {\fontsize{5}{4}\rmfamily}
 \DeclareMathOperator  {\midText}{mid}
 \newcommand\tline[2]  {$\overset{\text{#1}}{\text{#2}}$}
-
 \author{Shahar Perets}
 \title{Shit Cheat Sheet $\sim$ Data Structures $\sim$ \textit{2025B}}
+
 \begin{document}
 %	\setlength{\columnseprule}{0.2pt}
 	\setlength{\intextsep}{0pt}

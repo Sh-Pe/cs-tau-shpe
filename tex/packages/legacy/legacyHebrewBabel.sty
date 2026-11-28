@@ -1,0 +1,54 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{legacyHebrewBabel}[2026/11/28 v1.0 Legacy Hebrew support using babel (LuaLaTeX), reproduces the old baked-in Hebrew preambles]
+% Options:
+%   noalph      do not use Alph=letters for Hebrew numbering
+%   globalfont  \babelfont{rm/sf} apply to all languages and there is no explicit english provide (oldest documents)
+%   ttxenon / ttneon / ttargon   Monaspace font used for \texttt  (default: none)
+%   selectlang  \en / \sen / \she are implemented with \selectlanguage (instead of otherlanguage)
+\newif\iflegacy@alph      \legacy@alphtrue
+\newif\iflegacy@global    \legacy@globalfalse
+\newif\iflegacy@selectlang \legacy@selectlangfalse
+\def\legacy@tt{}
+\DeclareOption{noalph}{\legacy@alphfalse}
+\DeclareOption{globalfont}{\legacy@globaltrue}
+\DeclareOption{selectlang}{\legacy@selectlangtrue}
+\DeclareOption{ttxenon}{\def\legacy@tt{Monaspace Xenon}}
+\DeclareOption{ttneon}{\def\legacy@tt{Monaspace Neon}}
+\DeclareOption{ttargon}{\def\legacy@tt{Monaspace Argon}}
+\ProcessOptions\relax
+
+% Hebrew initializing
+\RequirePackage[bidi=basic]{babel}
+\PassOptionsToPackage{no-math}{fontspec}
+\iflegacy@alph
+	\babelprovide[main, import, Alph=letters]{hebrew}
+\else
+	\babelprovide[main, import]{hebrew}
+\fi
+\iflegacy@global
+	\babelfont{rm}{David CLM}
+	\babelfont{sf}{David CLM}
+	\ifx\legacy@tt\@empty\else\babelfont{tt}{\legacy@tt}\fi
+\else
+	\babelprovide[import]{english}
+	\babelfont[hebrew]{rm}{David CLM}
+	\babelfont[hebrew]{sf}{David CLM}
+	\ifx\legacy@tt\@empty\else\babelfont[english]{tt}{\legacy@tt}\fi
+\fi
+\RequirePackage[shortlabels]{enumitem}
+\newlist{hebenum}{enumerate}{1}
+
+% Language shortcuts
+\iflegacy@selectlang
+	\newcommand\en[1] {\selectlanguage{english}#1\selectlanguage{hebrew}}
+	\newcommand\sen   {\selectlanguage{english}}
+	\newcommand\she   {\selectlanguage{hebrew}}
+\else
+	\newcommand\en[1] {\begin{otherlanguage}{english}#1\end{otherlanguage}}
+	\newcommand\sen   {\begin{otherlanguage}{english}}
+	\newcommand\she   {\end{otherlanguage}}
+\fi
+\newcommand\del   {$ \!\! $}
+\makeatletter
+\RequirePackage{\CurrentFilePath/legacyHebrewMacros}
+\makeatother
